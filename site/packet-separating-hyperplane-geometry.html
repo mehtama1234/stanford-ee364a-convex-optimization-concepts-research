@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Disjoint Convex Shapes Can Always Be Split by a Flat Wall — Stanford EE364A (Convex Opt)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">Stanford EE364A (Convex Opt)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:ee364a-separating-hyperplane · boundary_constraint</div>
+      <h1>Why Disjoint Convex Shapes Can Always Be Split by a Flat Wall</h1>
+      <p class="sd-lead">When can you separate two groups of points with a single straight fence?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> shape, fence, touch, straight, wrap</p>
+        <p>If two solid shapes never touch and neither shape bends inward to wrap around the other, you can always place a straight fence between them. Every point of the first shape stays on one side and every point of the second stays on the other. That straight fence also serves as proof that the two shapes never overlap.</p>
+        <p><strong>What flips the answer:</strong> If one shape curls around the other like a horseshoe, no straight fence can keep them on opposite sides.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>The separating hyperplane theorem proves that any two non-overlapping convex sets admit a linear function that is smaller on one set than on the other.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Finding a flat dividing wall turns geometric separation and infeasibility into a single linear inequality certificate.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (boundary_constraint)</div><p>This geometric separation is the foundation of duality, support vector classifiers, and proving that no feasible solution exists.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Two non-overlapping convex islands on a flat lake can always have a straight rope stretched across the water between them without touching either shore.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>Curve one island into a C-shape surrounding the other, and no straight rope can separate them without crossing land.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Sliding a stiff sheet of cardboard cleanly between two apples sitting on a table without bruising either one.</p>
+        <p><strong>What the analogy does not preserve:</strong> Physical apples have a visible gap, whereas in math two open convex sets can touch at a boundary point and still allow a separating plane.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A scheduler tries to prove that a set of linear resource budgets cannot all be met simultaneously. How can a single vector of shadow prices prove impossibility?</p>
+        <p><strong>Same mechanism:</strong> A separating plane between the reachable set and the target set produces a linear certificate of infeasibility.</p>
+        <p><strong>Strong answer:</strong> Constructs a linear combination (separating plane) that is strictly positive on every reachable schedule yet negative on the required target, proving no overlap exists.</p>
+        <p><strong>Partial answer:</strong> Tests several schedules and concludes none worked without giving a certificate.</p>
+        <p><strong>Misconception:</strong> Assumes any two non-overlapping regions can be separated by a straight line regardless of shape.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Separating hyperplane</strong></td><td>A flat linear boundary putting one convex set on each side.</td></tr><tr><td><strong>Supporting hyperplane</strong></td><td>A flat wall touching a convex boundary point while keeping the entire set on one side.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/ch01_02_convex_sets.txt</code> (SHA-256: <code>c7bf0ccfc7fb09b3...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers finite-dimensional Euclidean convex sets from Boyd &amp; Vandenberghe Ch. 2.</p>
+        <ul><li><code>raw-material/sources/ch01_02_convex_sets.txt: Chapter 2 Convex sets and separating hyperplanes</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>Stanford EE364A: Convex Optimization I (Stephen Boyd)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

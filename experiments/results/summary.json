@@ -1,0 +1,85 @@
+{
+  "experiments": [
+    {
+      "id": "convex_vs_nonconvex",
+      "title": "Experiment 1: Distinct Stopping Points From 5 Initializations",
+      "limit": "boundary_constraint",
+      "finding": "From 5 spread starting points, the convex bowl converges to 1 unique global minimum (x=2.0), while the non-convex ripple traps descent in 4 distinct local minima.",
+      "chart_title": "Distinct Stopping Valleys Found Across 5 Starts (1 = unique global)",
+      "bars": [
+        {
+          "label": "Convex bowl (x-2)^2",
+          "value": 1,
+          "display": "1 unique minimum",
+          "highlight": true
+        },
+        {
+          "label": "Non-convex ripple",
+          "value": 4,
+          "display": "4 trapped valleys",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "duality_gap_kkt",
+      "title": "Experiment 2: Dual Lower Bound Closes Duality Gap to Zero at KKT Point",
+      "limit": "information",
+      "finding": "Primal optimum is p*=2.00. A suboptimal price (lambda=0.5) certifies gap=1.125, while the KKT price (lambda*=2.0) hits g*=2.00 with gap=0.0000.",
+      "chart_title": "Primal Ceiling vs Dual Floor (gap = 0 proves exact optimality)",
+      "bars": [
+        {
+          "label": "Primal optimal cost p*",
+          "value": 2.0,
+          "display": "p* = 2.00",
+          "highlight": true
+        },
+        {
+          "label": "Dual floor at KKT lambda*=2",
+          "value": 2.0,
+          "display": "g* = 2.00 (gap 0.00)",
+          "highlight": true
+        },
+        {
+          "label": "Dual floor at lambda=0.5",
+          "value": 0.875,
+          "display": "g = 0.88 (gap 1.12)",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "log_barrier_path",
+      "title": "Experiment 3: Log-Barrier Central Path Shrinks Gap Exactly as 1/t",
+      "limit": "boundary_constraint",
+      "finding": "Increasing the barrier weight t by 10x shrinks the smooth interior solution's distance to the hard boundary x=0 by exactly 10x (gap = m/t).",
+      "chart_title": "Optimality Gap m/t Along the Central Path (lower is better)",
+      "bars": [
+        {
+          "label": "Barrier weight t = 1",
+          "value": 1.0,
+          "display": "x*(t) = gap = 1.0000",
+          "highlight": false
+        },
+        {
+          "label": "Barrier weight t = 10",
+          "value": 0.1,
+          "display": "x*(t) = gap = 0.1000",
+          "highlight": false
+        },
+        {
+          "label": "Barrier weight t = 100",
+          "value": 0.01,
+          "display": "x*(t) = gap = 0.0100",
+          "highlight": false
+        },
+        {
+          "label": "Barrier weight t = 1000",
+          "value": 0.001,
+          "display": "x*(t) = gap = 0.0010",
+          "highlight": true
+        }
+      ]
+    }
+  ]
+}

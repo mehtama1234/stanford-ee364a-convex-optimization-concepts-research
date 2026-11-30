@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Active Constraints Carry Price While Slack Constraints Cost Zero — Stanford EE364A (Convex Opt)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">Stanford EE364A (Convex Opt)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:ee364a-kkt-complementary-slackness · boundary_constraint</div>
+      <h1>Why Active Constraints Carry Price While Slack Constraints Cost Zero</h1>
+      <p class="sd-lead">When a project has ten limits, how do you know which limits are actually holding you back?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> wall, room, push, price, zero</p>
+        <p>At the best feasible point, any limit with extra room left over does not hold you back, so its shadow price is zero. Only a wall you are pressed tightly against can exert a push to balance your downhill pull. Paying to move a wall you are not touching cannot improve the answer.</p>
+        <p><strong>What flips the answer:</strong> If you move a tight wall far enough that you hit a different limit first, the old wall gains room and a new bottleneck takes over.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>The KKT optimality conditions pair stationarity of the penalized objective with complementary slackness: either a constraint is tight at the boundary or its multiplier is zero.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Complementary slackness immediately identifies which limits actually bind the solution and quantifies the exact marginal cost savings from relaxing each tight limit.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (boundary_constraint)</div><p>Resources with unused slack have zero marginal value at the optimum, preventing wasted spending on expanding non-bottleneck limits.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>A marble resting against the left wall of a tilted box feels a push only from the left wall; the far right wall it never touches exerts zero force.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If a solver claims a constraint has a positive shadow price while the solution still has unused headroom away from that wall, the candidate violates optimality.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Expanding a highway lane before a narrow bridge does not speed up traffic because only the bridge bottleneck is tight.</p>
+        <p><strong>What the analogy does not preserve:</strong> Traffic has nonlinear congestion waves, whereas in convex optimization the exact rate of improvement per unit of wall movement equals the dual multiplier.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A factory optimization shows 80% warehouse use (slack) and 100% oven use (tight). Management is offered a cheap warehouse expansion. Should they buy it?</p>
+        <p><strong>Same mechanism:</strong> A slack constraint has zero marginal value at the optimum; only tightening or relaxing active constraints changes optimal profit.</p>
+        <p><strong>Strong answer:</strong> Declines the warehouse expansion because slack constraints have zero shadow price, and directs budget to expanding oven capacity.</p>
+        <p><strong>Partial answer:</strong> Notes the oven is full without linking slackness to zero marginal value.</p>
+        <p><strong>Misconception:</strong> Assumes expanding any cheap resource always improves the optimal objective.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Complementary slackness</strong></td><td>The rule that for every inequality limit, either unused slack is zero or its shadow price is zero.</td></tr><tr><td><strong>KKT conditions</strong></td><td>The four algebraic checks (primal/dual feasibility, complementary slackness, zero combined slope) that certify optimality for convex problems.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/ch05_duality_kkt.txt</code> (SHA-256: <code>ef5747c51c117a36...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Necessary and sufficient for differentiable convex problems with strong duality; only necessary for non-convex smooth problems.</p>
+        <ul><li><code>raw-material/sources/ch05_duality_kkt.txt: Section 5.5 Optimality conditions and KKT</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>Stanford EE364A: Convex Optimization I (Stephen Boyd)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

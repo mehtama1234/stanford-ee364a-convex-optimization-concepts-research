@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Smooth Barrier Walls Let Newton&#x27;s Method Solve Hard-Constrained Problems — Stanford EE364A (Convex Opt)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">Stanford EE364A (Convex Opt)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:ee364a-log-barrier-interior-point · boundary_constraint</div>
+      <h1>Why Smooth Barrier Walls Let Newton&#x27;s Method Solve Hard-Constrained Problems</h1>
+      <p class="sd-lead">How can a smooth downhill solver respect hard walls without crashing into sharp corners?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> wall, cushion, shrink, path, corner</p>
+        <p>Hard walls create sharp corners where smooth downhill steps stall. Instead, line every wall with a gentle push-back cushion that grows infinite right at the edge. Find the smooth center, then shrink the cushion step by step along a smooth path until you settle right into the exact winning corner.</p>
+        <p><strong>What flips the answer:</strong> If you shrink the cushion all at once in a single jump, the surface becomes too sharp and smooth steps overshoot.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Interior-point methods replace hard inequality walls with a smooth logarithmic barrier penalty weighted by 1/t and follow the central path as t increases.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Each fixed-t subproblem is smooth and unconstrained inside the feasible interior, allowing fast Newton steps while guaranteeing a duality gap of exactly m/t.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (boundary_constraint)</div><p>Hard inequality corners break smooth curvature methods, whereas a shrinking smooth barrier reaches the true boundary optimum in O(sqrt(m)) outer steps.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Guiding a ship into a narrow dock using soft rubber bumpers that gradually deflate as you pull closer, instead of slamming straight into the concrete pier.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If you jump t from 1 to 10^9 in one giant leap instead of stepping smoothly along the central path, Newton&#x27;s local bowl approximation breaks down and stalls.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Parking a car by centering it in the lane first, then tightening closer to the curb as you slow down.</p>
+        <p><strong>What the analogy does not preserve:</strong> Parking uses visual feedback, whereas the logarithmic barrier gives an exact closed-form guarantee that the remaining optimality gap equals the number of walls divided by the sharpness weight.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A portfolio optimizer must keep 500 asset weights non-negative while minimizing risk. Why does adding a shrinking log push-back term solve it reliably in ~30 Newton steps?</p>
+        <p><strong>Same mechanism:</strong> The smooth log barrier keeps every iterate strictly inside the feasible interior while driving the gap m/t exponentially toward zero.</p>
+        <p><strong>Strong answer:</strong> Explains that the shrinking log barrier converts hard corners into smooth interior subproblems with an exact m/t gap guarantee.</p>
+        <p><strong>Partial answer:</strong> Says the barrier keeps weights positive without explaining why shrinking it along a path converges to the true boundary optimum.</p>
+        <p><strong>Misconception:</strong> Thinks the barrier permanently biases the final answer away from zero weights.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Logarithmic barrier</strong></td><td>A smooth penalty equal to -sum log(-f_i(x)) that repels iterates from inequality boundaries.</td></tr><tr><td><strong>Central path</strong></td><td>The smooth curve of barrier-optimal interior points converging to the exact constrained optimum as t grows.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/ch11_interior_point.txt</code> (SHA-256: <code>a00ef294cd70f2d6...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers barrier interior-point methods for convex problems with strictly feasible interior points from Boyd &amp; Vandenberghe Ch. 11.</p>
+        <ul><li><code>raw-material/sources/ch11_interior_point.txt: Section 11.2–11.3 Logarithmic barrier and central path</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>Stanford EE364A: Convex Optimization I (Stephen Boyd)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

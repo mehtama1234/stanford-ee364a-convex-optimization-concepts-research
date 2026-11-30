@@ -1,0 +1,14 @@
+{
+  "files": {
+    "experiments.html": "836f41d42c22c7831735839177337ed9e72af966aa838bbd16719b0972341541",
+    "index.html": "c191f363e6f949a089882a38232d16e96a45d0e2ad46bcaa0afc8fcac8fed0e9",
+    "packet-convex-local-implies-global.html": "e5d1c5564927746c9042eabe618ea9fd54e38b8006bfc80fd38eda68e43c05ee",
+    "packet-kkt-complementary-slackness.html": "2dafee5a01795381d4ea78882abd236a21d1f26258cc37ae1d1ee66dcd907d48",
+    "packet-lagrange-duality-and-slater.html": "a1891ab55a48040244a091ef4e24ac32d7ed687771dbb8797a360c825b99f740",
+    "packet-log-barrier-interior-point.html": "094aa856d8d8e66e206f4fedac506e549dcaced00b93d5c86f7e444bb8d3a668",
+    "packet-newton-curvature-vs-steepest-descent.html": "53840e781631443396f018b77eba695f6c8e4524c6634ce0d10983d085421233",
+    "packet-separating-hyperplane-geometry.html": "3f4d6ba6a95fb43949029a2214fde14d7290133c3945555b57b2398a57a76809",
+    "reader.css": "8f93542a2dbec9e5918fa3e70fadcbccf3dc567144299d2aa50d0d5a3fdb962f",
+    "sources.html": "de5c1e6e5ef1f1614a198ec4498998895a53528d1c94ccc12e00098036ab7992"
+  }
+}

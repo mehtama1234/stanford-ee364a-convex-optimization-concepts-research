@@ -1,0 +1,1217 @@
+--- PDF Page 141 ---
+Chapter 4
+Convex optimization problems
+4.1 Optimization problems
+4.1.1 Basic terminology
+We use the notation
+minimize f0(x)
+subject to fi(x) ≤ 0, i = 1,...,m
+hi(x) = 0, i = 1,...,p
+(4.1)
+to describe the problem of ﬁnding an x that minimizes f0(x) among all x that satisfy
+the conditions fi(x) ≤ 0, i = 1,...,m, and hi(x) = 0, i = 1,...,p. We call x ∈ Rn
+the optimization variable and the function f0 : Rn → R the objective function or
+cost function. The inequalities fi(x) ≤ 0 are called inequality constraints, and the
+corresponding functions fi : Rn → R are called the inequality constraint functions.
+The equations hi(x) = 0 are called the equality constraints, and the functions
+hi : Rn → R are the equality constraint functions. If there are no constraints (i.e.,
+m = p = 0) we say the problem (4.1) is unconstrained.
+The set of points for which the objective and all constraint functions are deﬁned,
+D =
+m⋂
+i=0
+dom fi ∩
+p⋂
+i=1
+dom hi,
+is called the domain of the optimization problem (4.1). A point x ∈ D is feasible
+if it satisﬁes the constraints fi(x) ≤ 0, i = 1,...,m, and hi(x) = 0, i = 1,...,p.
+The problem (4.1) is said to be feasible if there exists at least one feasible point,
+and infeasible otherwise. The set of all feasible points is called the feasible set or
+the constraint set.
+The optimal value p⋆ of the problem (4.1) is deﬁned as
+p⋆ = inf {f0(x) | fi(x) ≤ 0, i = 1,...,m, hi(x) = 0, i = 1,...,p} .
+We allow p⋆ to take on the extended values ±∞. If the problem is infeasible, we
+have p⋆ = ∞ (following the standard convention that the inﬁmum of the empty set
+
+--- PDF Page 142 ---
+128 4 Convex optimization problems
+is ∞). If there are feasible points xk with f0(xk) → −∞ as k → ∞, then p⋆ = −∞,
+and we say the problem (4.1) is unbounded below.
+Optimal and locally optimal points
+We say x⋆ is an optimal point, or solves the problem (4.1), if x⋆ is feasible and
+f0(x⋆) = p⋆. The set of all optimal points is the optimal set, denoted
+Xopt = {x | fi(x) ≤ 0, i = 1,...,m, hi(x) = 0, i = 1,...,p, f0(x) = p⋆}.
+If there exists an optimal point for the problem (4.1), we say the optimal value
+is attained or achieved, and the problem is solvable. If Xopt is empty, we say
+the optimal value is not attained or not achieved. (This always occurs when the
+problem is unbounded below.) A feasible point x with f0(x) ≤ p⋆ + ǫ (where
+ǫ > 0) is called ǫ-suboptimal, and the set of all ǫ-suboptimal points is called the
+ǫ-suboptimal set for the problem (4.1).
+We say a feasible point x is locally optimal if there is an R> 0 such that
+f0(x) = inf{f0(z) | fi(z) ≤ 0, i = 1,...,m,
+hi(z) = 0, i = 1,...,p, ‖z − x‖2 ≤ R},
+or, in other words, x solves the optimization problem
+minimize f0(z)
+subject to fi(z) ≤ 0, i = 1,...,m
+hi(z) = 0, i = 1,...,p
+‖z − x‖2 ≤ R
+with variable z. Roughly speaking, this means x minimizes f0 over nearby points
+in the feasible set. The term ‘globally optimal’ is sometimes used for ‘optimal’
+to distinguish between ‘locally optimal’ and ‘optimal’. Throughout this book,
+however, optimal will mean globally optimal.
+If x is feasible and fi(x) = 0, we say the ith inequality constraint fi(x) ≤ 0 is
+active at x. If fi(x) < 0, we say the constraint fi(x) ≤ 0 is inactive. (The equality
+constraints are active at all feasible points.) We say that a constraint is redundant
+if deleting it does not change the feasible set.
+Example 4.1 We illustrate these deﬁnitions with a few simple unconstrained opti-
+mization problems with variable x ∈ R, and dom f0 = R++.
+• f0(x) = 1/x: p⋆ = 0, but the optimal value is not achieved.
+• f0(x) = − log x: p⋆ = −∞, so this problem is unbounded below.
+• f0(x) = x log x: p⋆ = −1/e, achieved at the (unique) optimal point x⋆ = 1/e.
+Feasibility problems
+If the objective function is identically zero, the optimal value is either zero (if the
+feasible set is nonempty) or ∞ (if the feasible set is empty). We call this the
+
+--- PDF Page 143 ---
+4.1 Optimization problems 129
+feasibility problem, and will sometimes write it as
+ﬁnd x
+subject to fi(x) ≤ 0, i = 1,...,m
+hi(x) = 0, i = 1,...,p.
+The feasibility problem is thus to determine whether the constraints are consistent,
+and if so, ﬁnd a point that satisﬁes them.
+4.1.2 Expressing problems in standard form
+We refer to (4.1) as an optimization problem in standard form. In the standard
+form problem we adopt the convention that the righthand side of the inequality
+and equality constraints are zero. This can always be arranged by subtracting any
+nonzero righthand side: we represent the equality constraint gi(x) = ˜gi(x), for
+example, as hi(x) = 0, where hi(x) = gi(x) − ˜gi(x). In a similar way we express
+inequalities of the form fi(x) ≥ 0 as −fi(x) ≤ 0.
+Example 4.2 Box constraints. Consider the optimization problem
+minimize f0(x)
+subject to li ≤ xi ≤ ui, i = 1,...,n,
+where x ∈ Rn is the variable. The constraints are called variable bounds (since they
+give lower and upper bounds for each xi) or box constraints (since the feasible set is
+a box).
+We can express this problem in standard form as
+minimize f0(x)
+subject to li − xi ≤ 0, i = 1,...,n
+xi − ui ≤ 0, i = 1,...,n.
+There are 2n inequality constraint functions:
+fi(x) = li − xi, i = 1,...,n,
+and
+fi(x) = xi−n − ui−n, i = n + 1,..., 2n.
+Maximization problems
+We concentrate on the minimization problem by convention. We can solve the
+maximization problem
+maximize f0(x)
+subject to fi(x) ≤ 0, i = 1,...,m
+hi(x) = 0, i = 1,...,p
+(4.2)
+
+--- PDF Page 144 ---
+130 4 Convex optimization problems
+by minimizing the function −f0 subject to the constraints. By this correspondence
+we can deﬁne all the terms above for the maximization problem (4.2). For example
+the optimal value of (4.2) is deﬁned as
+p⋆ = sup{f0(x) | fi(x) ≤ 0, i = 1,...,m, hi(x) = 0, i = 1,...,p},
+and a feasible point x is ǫ-suboptimal if f0(x) ≥ p⋆ − ǫ. When the maximization
+problem is considered, the objective is sometimes called the utility or satisfaction
+level instead of the cost.
+4.1.3 Equivalent problems
+In this book we will use the notion of equivalence of optimization problems in an
+informal way. We call two problems equivalent if from a solution of one, a solution
+of the other is readily found, and vice versa. (It is possible, but complicated, to
+give a formal deﬁnition of equivalence.)
+As a simple example, consider the problem
+minimize ˜f (x) = α0f0(x)
+subject to ˜fi(x) = αifi(x) ≤ 0, i = 1,...,m
+˜hi(x) = βihi(x) = 0, i = 1,...,p,
+(4.3)
+where αi > 0, i = 0,...,m, and βi ⁄= 0, i = 1,...,p. This problem is obtained from
+the standard form problem (4.1) by scaling the objective and inequality constraint
+functions by positive constants, and scaling the equality constraint functions by
+nonzero constants. As a result, the feasible sets of the problem (4.3) and the original
+problem (4.1) are identical. A point x is optimal for the original problem (4.1) if
+and only if it is optimal for the scaled problem (4.3), so we say the two problems are
+equivalent. The two problems (4.1) and (4.3) are not, however, the same (unless
+αi and βi are all equal to one), since the objective and constraint functions diﬀer.
+We now describe some general transformations that yield equivalent problems.
+Change of variables
+Suppose φ : Rn → Rn is one-to-one, with image covering the problem domain D,
+i.e., φ(dom φ) ⊇ D. We deﬁne functions ˜fi and ˜hi as
+˜fi(z) = fi(φ(z)), i = 0,...,m, ˜hi(z) = hi(φ(z)), i = 1,...,p.
+Now consider the problem
+minimize ˜f0(z)
+subject to ˜fi(z) ≤ 0, i = 1,...,m
+˜hi(z) = 0, i = 1,...,p,
+(4.4)
+with variable z. We say that the standard form problem (4.1) and the problem (4.4)
+are related by the change of variable or substitution of variable x = φ(z).
+The two problems are clearly equivalent: if x solves the problem (4.1), then
+z = φ−1(x) solves the problem (4.4); if z solves the problem (4.4), then x = φ(z)
+solves the problem (4.1).
+
+--- PDF Page 145 ---
+4.1 Optimization problems 131
+Transformation of objective and constraint functions
+Suppose that ψ0 : R → R is monotone increasing, ψ1,...,ψm : R → R satisfy
+ψi(u) ≤ 0 if and only if u ≤ 0, and ψm+1,...,ψm+p : R → R satisfy ψi(u) = 0 if
+and only if u = 0. We deﬁne functions ˜fi and ˜hi as the compositions
+˜fi(x) = ψi(fi(x)), i = 0,...,m, ˜hi(x) = ψm+i(hi(x)), i = 1,...,p.
+Evidently the associated problem
+minimize ˜f0(x)
+subject to ˜fi(x) ≤ 0, i = 1,...,m
+˜hi(x) = 0, i = 1,...,p
+and the standard form problem (4.1) are equivalent; indeed, the feasible sets are
+identical, and the optimal points are identical. (The example (4.3) above, in which
+the objective and constraint functions are scaled by appropriate constants, is the
+special case when all ψi are linear.)
+Example 4.3 Least-norm and least-norm-squared problems. As a simple example
+consider the unconstrained Euclidean norm minimization problem
+minimize ‖Ax − b‖2, (4.5)
+with variable x ∈ Rn. Since the norm is always nonnegative, we can just as well solve
+the problem
+minimize ‖Ax − b‖2 2 = (Ax − b)T (Ax − b), (4.6)
+in which we minimize the square of the Euclidean norm. The problems (4.5) and (4.6)
+are clearly equivalent; the optimal points are the same. The two problems are not
+the same, however. For example, the objective in (4.5) is not diﬀerentiable at any
+x with Ax − b = 0, whereas the objective in (4.6) is diﬀerentiable for all x (in fact,
+quadratic).
+Slack variables
+One simple transformation is based on the observation that fi(x) ≤ 0 if and only if
+there is an si ≥ 0 that satisﬁes fi(x) + si = 0. Using this transformation we obtain
+the problem
+minimize f0(x)
+subject to si ≥ 0, i = 1,...,m
+fi(x) + si = 0, i = 1,...,m
+hi(x) = 0, i = 1,...,p,
+(4.7)
+where the variables are x ∈ Rn and s ∈ Rm. This problem has n + m variables,
+m inequality constraints (the nonnegativity constraints on si), and m + p equality
+constraints. The new variable si is called the slack variable associated with the
+original inequality constraint fi(x) ≤ 0. Introducing slack variables replaces each
+inequality constraint with an equality constraint, and a nonnegativity constraint.
+The problem (4.7) is equivalent to the original standard form problem (4.1).
+Indeed, if (x,s) is feasible for the problem (4.7), then x is feasible for the original
+
+--- PDF Page 146 ---
+132 4 Convex optimization problems
+problem, since si = −fi(x) ≥ 0. Conversely, if x is feasible for the original problem,
+then (x,s) is feasible for the problem (4.7), where we take si = −fi(x). Similarly,
+x is optimal for the original problem (4.1) if and only if (x,s) is optimal for the
+problem (4.7), where si = −fi(x).
+Eliminating equality constraints
+If we can explicitly parametrize all solutions of the equality constraints
+hi(x) = 0, i = 1,...,p, (4.8)
+using some parameter z ∈ Rk, then we can eliminate the equality constraints
+from the problem, as follows. Suppose the function φ : Rk → Rn is such that
+x satisﬁes (4.8) if and only if there is some z ∈ Rk such that x = φ(z). The
+optimization problem
+minimize ˜f0(z) = f0(φ(z))
+subject to ˜fi(z) = fi(φ(z)) ≤ 0, i = 1,...,m
+is then equivalent to the original problem (4.1). This transformed problem has
+variable z ∈ Rk, m inequality constraints, and no equality constraints. If z is
+optimal for the transformed problem, then x = φ(z) is optimal for the original
+problem. Conversely, if x is optimal for the original problem, then (since x is
+feasible) there is at least one z such that x = φ(z). Any such z is optimal for the
+transformed problem.
+Eliminating linear equality constraints
+The process of eliminating variables can be described more explicitly, and easily
+carried out numerically, when the equality constraints are all linear, i.e., have the
+form Ax = b. If Ax = b is inconsistent, i.e., b ⁄∈ R(A), then the original problem is
+infeasible. Assuming this is not the case, let x0 denote any solution of the equality
+constraints. Let F ∈ Rn×k be any matrix with R(F ) = N (A), so the general
+solution of the linear equations Ax = b is given by Fz + x0, where z ∈ Rk. (We
+can choose F to be full rank, in which case we have k = n − rank A.)
+Substituting x = Fz + x0 into the original problem yields the problem
+minimize f0(Fz + x0)
+subject to fi(Fz + x0) ≤ 0, i = 1,...,m,
+with variable z, which is equivalent to the original problem, has no equality con-
+straints, and rank A fewer variables.
+Introducing equality constraints
+We can also introduce equality constraints and new variables into a problem. In-
+stead of describing the general case, which is complicated and not very illuminating,
+we give a typical example that will be useful later. Consider the problem
+minimize f0(A0x + b0)
+subject to fi(Aix + bi) ≤ 0, i = 1,...,m
+hi(x) = 0, i = 1,...,p,
+
+--- PDF Page 147 ---
+4.1 Optimization problems 133
+where x ∈ Rn, Ai ∈ Rki×n, and fi : Rki → R. In this problem the objective
+and constraint functions are given as compositions of the functions fi with aﬃne
+transformations deﬁned by Aix + bi.
+We introduce new variables yi ∈ Rki , as well as new equality constraints yi =
+Aix + bi, for i = 0,...,m, and form the equivalent problem
+minimize f0(y0)
+subject to fi(yi) ≤ 0, i = 1,...,m
+yi = Aix + bi, i = 0,...,m
+hi(x) = 0, i = 1,...,p.
+This problem has k0 + · · · + km new variables,
+y0 ∈ Rk0 , ..., ym ∈ Rkm ,
+and k0 + · · · + km new equality constraints,
+y0 = A0x + b0, ..., ym = Amx + bm.
+The objective and inequality constraints in this problem are independent, i.e., in-
+volve diﬀerent optimization variables.
+Optimizing over some variables
+We always have
+inf
+x,y
+f (x,y) = inf
+x
+˜f (x)
+where ˜f (x) = inf y f (x,y). In other words, we can always minimize a function by
+ﬁrst minimizing over some of the variables, and then minimizing over the remaining
+ones. This simple and general principle can be used to transform problems into
+equivalent forms. The general case is cumbersome to describe and not illuminating,
+so we describe instead an example.
+Suppose the variable x ∈ Rn is partitioned as x = (x1,x2), with x1 ∈ Rn1 ,
+x2 ∈ Rn2 , and n1 + n2 = n. We consider the problem
+minimize f0(x1,x2)
+subject to fi(x1) ≤ 0, i = 1,...,m1
+˜fi(x2) ≤ 0, i = 1,...,m2,
+(4.9)
+in which the constraints are independent, in the sense that each constraint function
+depends on x1 or x2. We ﬁrst minimize over x2. Deﬁne the function ˜f0 of x1 by
+˜f0(x1) = inf{f0(x1,z) | ˜fi(z) ≤ 0, i = 1,...,m2}.
+The problem (4.9) is then equivalent to
+minimize ˜f0(x1)
+subject to fi(x1) ≤ 0, i = 1,...,m1. (4.10)
+
+--- PDF Page 148 ---
+134 4 Convex optimization problems
+Example 4.4 Minimizing a quadratic function with constraints on some variables.
+Consider a problem with strictly convex quadratic objective, with some of the vari-
+ables unconstrained:
+minimize xT 1 P11x1 + 2xT 1 P12x2 + xT 2 P22x2
+subject to fi(x1) ≤ 0, i = 1,...,m,
+where P11 and P22 are symmetric. Here we can analytically minimize over x2:
+inf
+x2
+(
+xT 1 P11x1 + 2xT 1 P12x2 + xT 2 P22x2 ) = xT 1 ( P11 − P12P −1 22 P T 12 ) x1
+(see §A.5.5). Therefore the original problem is equivalent to
+minimize xT 1 ( P11 − P12P −1 22 P T 12 ) x1
+subject to fi(x1) ≤ 0, i = 1,...,m.
+Epigraph problem form
+The epigraph form of the standard problem (4.1) is the problem
+minimize t
+subject to f0(x) − t ≤ 0
+fi(x) ≤ 0, i = 1,...,m
+hi(x) = 0, i = 1,...,p,
+(4.11)
+with variables x ∈ Rn and t ∈ R. We can easily see that it is equivalent to the
+original problem: (x,t) is optimal for (4.11) if and only if x is optimal for (4.1)
+and t = f0(x). Note that the objective function of the epigraph form problem is a
+linear function of the variables x, t.
+The epigraph form problem (4.11) can be interpreted geometrically as an op-
+timization problem in the ‘graph space’ (x,t): we minimize t over the epigraph of
+f0, subject to the constraints on x. This is illustrated in ﬁgure 4.1.
+Implicit and explicit constraints
+By a simple trick already mentioned in §3.1.2, we can include any of the constraints
+implicitly in the objective function, by redeﬁning its domain. As an extreme ex-
+ample, the standard form problem can be expressed as the unconstrained problem
+minimize F (x), (4.12)
+where we deﬁne the function F as f0, but with domain restricted to the feasible
+set:
+dom F = {x ∈ dom f0 | fi(x) ≤ 0, i = 1,...,m, hi(x) = 0, i = 1,...,p},
+and F (x) = f0(x) for x ∈ dom F . (Equivalently, we can deﬁne F (x) to have value
+∞ for x not feasible.) The problems (4.1) and (4.12) are clearly equivalent: they
+have the same feasible set, optimal points, and optimal value.
+Of course this transformation is nothing more than a notational trick. Making
+the constraints implicit has not made the problem any easier to analyze or solve,
+
+--- PDF Page 149 ---
+4.1 Optimization problems 135
+t
+x
+epi f0
+(x⋆,t⋆)
+Figure 4.1 Geometric interpretation of epigraph form problem, for a prob-
+lem with no constraints. The problem is to ﬁnd the point in the epigraph
+(shown shaded) that minimizes t, i.e., the ‘lowest’ point in the epigraph.
+The optimal point is (x⋆,t⋆).
+even though the problem (4.12) is, at least nominally, unconstrained. In some ways
+the transformation makes the problem more diﬃcult. Suppose, for example, that
+the objective f0 in the original problem is diﬀerentiable, so in particular its domain
+is open. The restricted objective function F is probably not diﬀerentiable, since
+its domain is likely not to be open.
+Conversely, we will encounter problems with implicit constraints, which we can
+then make explicit. As a simple example, consider the unconstrained problem
+minimize f (x) (4.13)
+where the function f is given by
+f (x) =
+{
+xT x Ax = b
+∞ otherwise.
+Thus, the objective function is equal to the quadratic form xT x on the aﬃne set
+deﬁned by Ax = b, and ∞ oﬀ the aﬃne set. Since we can clearly restrict our
+attention to points that satisfy Ax = b, we say that the problem (4.13) has an
+implicit equality constraint Ax = b hidden in the objective. We can make the
+implicit equality constraint explicit, by forming the equivalent problem
+minimize xT x
+subject to Ax = b. (4.14)
+While the problems (4.13) and (4.14) are clearly equivalent, they are not the same.
+The problem (4.13) is unconstrained, but its objective function is not diﬀerentiable.
+The problem (4.14), however, has an equality constraint, but its objective and
+constraint functions are diﬀerentiable.
+
+--- PDF Page 150 ---
+136 4 Convex optimization problems
+4.1.4 Parameter and oracle problem descriptions
+For a problem in the standard form (4.1), there is still the question of how the
+objective and constraint functions are speciﬁed. In many cases these functions
+have some analytical or closed form, i.e., are given by a formula or expression that
+involves the variable x as well as some parameters. Suppose, for example, the
+objective is quadratic, so it has the form f0(x) = (1/2)xT Px + qT x + r. To specify
+the objective function we give the coeﬃcients (also called problem parameters or
+problem data) P ∈ Sn, q ∈ Rn, and r ∈ R. We call this a parameter problem
+description, since the speciﬁc problem to be solved (i.e., the problem instance) is
+speciﬁed by giving the values of the parameters that appear in the expressions for
+the objective and constraint functions.
+In other cases the objective and constraint functions are described by oracle
+models (which are also called black box or subroutine models). In an oracle model,
+we do not know f explicitly, but can evaluate f (x) (and usually also some deriva-
+tives) at any x ∈ dom f . This is referred to as querying the oracle, and is usually
+associated with some cost, such as time. We are also given some prior information
+about the function, such as convexity and a bound on its values. As a concrete
+example of an oracle model, consider an unconstrained problem, in which we are
+to minimize the function f . The function value f (x) and its gradient ∇f (x) are
+evaluated in a subroutine. We can call the subroutine at any x ∈ dom f , but do
+not have access to its source code. Calling the subroutine with argument x yields
+(when the subroutine returns) f (x) and ∇f (x). Note that in the oracle model,
+we never really know the function; we only know the function value (and some
+derivatives) at the points where we have queried the oracle. (We also know some
+given prior information about the function, such as diﬀerentiability and convexity.)
+In practice the distinction between a parameter and oracle problem description
+is not so sharp. If we are given a parameter problem description, we can construct
+an oracle for it, which simply evaluates the required functions and derivatives when
+queried. Most of the algorithms we study in part III work with an oracle model, but
+can be made more eﬃcient when they are restricted to solve a speciﬁc parametrized
+family of problems.
+4.2 Convex optimization
+4.2.1 Convex optimization problems in standard form
+A convex optimization problem is one of the form
+minimize f0(x)
+subject to fi(x) ≤ 0, i = 1,...,m
+aT i x = bi, i = 1,...,p,
+(4.15)
+where f0,...,fm are convex functions. Comparing (4.15) with the general standard
+form problem (4.1), the convex problem has three additional requirements:
+
+--- PDF Page 151 ---
+4.2 Convex optimization 137
+• the objective function must be convex,
+• the inequality constraint functions must be convex,
+• the equality constraint functions hi(x) = aT i x − bi must be aﬃne.
+We immediately note an important property: The feasible set of a convex optimiza-
+tion problem is convex, since it is the intersection of the domain of the problem
+D =
+m⋂
+i=0
+dom fi,
+which is a convex set, with m (convex) sublevel sets {x | fi(x) ≤ 0} and p hyper-
+planes {x | aT i x = bi}. (We can assume without loss of generality that ai ⁄= 0: if
+ai = 0 and bi = 0 for some i, then the ith equality constraint can be deleted; if
+ai = 0 and bi ⁄= 0, the ith equality constraint is inconsistent, and the problem is in-
+feasible.) Thus, in a convex optimization problem, we minimize a convex objective
+function over a convex set.
+If f0 is quasiconvex instead of convex, we say the problem (4.15) is a (standard
+form) quasiconvex optimization problem. Since the sublevel sets of a convex or
+quasiconvex function are convex, we conclude that for a convex or quasiconvex
+optimization problem the ǫ-suboptimal sets are convex. In particular, the optimal
+set is convex. If the objective is strictly convex, then the optimal set contains at
+most one point.
+Concave maximization problems
+With a slight abuse of notation, we will also refer to
+maximize f0(x)
+subject to fi(x) ≤ 0, i = 1,...,m
+aT i x = bi, i = 1,...,p,
+(4.16)
+as a convex optimization problem if the objective function f0 is concave, and the
+inequality constraint functions f1,...,fm are convex. This concave maximization
+problem is readily solved by minimizing the convex objective function −f0. All
+of the results, conclusions, and algorithms that we describe for the minimization
+problem are easily transposed to the maximization case. In a similar way the
+maximization problem (4.16) is called quasiconvex if f0 is quasiconcave.
+Abstract form convex optimization problem
+It is important to note a subtlety in our deﬁnition of convex optimization problem.
+Consider the example with x ∈ R2,
+minimize f0(x) = x2 1 + x2 2
+subject to f1(x) = x1/(1 + x2 2) ≤ 0
+h1(x) = (x1 + x2)2 = 0,
+(4.17)
+which is in the standard form (4.1). This problem is not a convex optimization
+problem in standard form since the equality constraint function h1 is not aﬃne, and
+
+--- PDF Page 152 ---
+138 4 Convex optimization problems
+the inequality constraint function f1 is not convex. Nevertheless the feasible set,
+which is {x | x1 ≤ 0, x1 + x2 = 0}, is convex. So although in this problem we are
+minimizing a convex function f0 over a convex set, it is not a convex optimization
+problem by our deﬁnition.
+Of course, the problem is readily reformulated as
+minimize f0(x) = x2 1 + x2 2
+subject to ˜f1(x) = x1 ≤ 0
+˜h1(x) = x1 + x2 = 0,
+(4.18)
+which is in standard convex optimization form, since f0 and ˜f1 are convex, and ˜h1
+is aﬃne.
+Some authors use the term abstract convex optimization problem to describe the
+(abstract) problem of minimizing a convex function over a convex set. Using this
+terminology, the problem (4.17) is an abstract convex optimization problem. We
+will not use this terminology in this book. For us, a convex optimization problem is
+not just one of minimizing a convex function over a convex set; it is also required
+that the feasible set be described speciﬁcally by a set of inequalities involving
+convex functions, and a set of linear equality constraints. The problem (4.17) is
+not a convex optimization problem, but the problem (4.18) is a convex optimization
+problem. (The two problems are, however, equivalent.)
+Our adoption of the stricter deﬁnition of convex optimization problem does not
+matter much in practice. To solve the abstract problem of minimizing a convex
+function over a convex set, we need to ﬁnd a description of the set in terms of
+convex inequalities and linear equality constraints. As the example above suggests,
+this is usually straightforward.
+4.2.2 Local and global optima
+A fundamental property of convex optimization problems is that any locally optimal
+point is also (globally) optimal. To see this, suppose that x is locally optimal for
+a convex optimization problem, i.e., x is feasible and
+f0(x) = inf{f0(z) | z feasible, ‖z − x‖2 ≤ R}, (4.19)
+for some R> 0. Now suppose that x is not globally optimal, i.e., there is a feasible
+y such that f0(y) <f0(x). Evidently ‖y − x‖2 >R, since otherwise f0(x) ≤ f0(y).
+Consider the point z given by
+z = (1 − θ)x + θy, θ = R 2‖y − x‖2 .
+Then we have ‖z − x‖2 = R/2 < R, and by convexity of the feasible set, z is
+feasible. By convexity of f0 we have
+f0(z) ≤ (1 − θ)f0(x) + θf0(y) <f0(x),
+which contradicts (4.19). Hence there exists no feasible y with f0(y) <f0(x), i.e.,
+x is globally optimal.
+
+--- PDF Page 153 ---
+4.2 Convex optimization 139
+−∇f0(x)
+X x
+Figure 4.2 Geometric interpretation of the optimality condition (4.21). The
+feasible set X is shown shaded. Some level curves of f0 are shown as dashed
+lines. The point x is optimal: −∇f0(x) deﬁnes a supporting hyperplane
+(shown as a solid line) to X at x.
+It is not true that locally optimal points of quasiconvex optimization problems
+are globally optimal; see §4.2.5.
+4.2.3 An optimality criterion for diﬀerentiable f0
+Suppose that the objective f0 in a convex optimization problem is diﬀerentiable,
+so that for all x,y ∈ dom f0,
+f0(y) ≥ f0(x) + ∇f0(x)T (y − x) (4.20)
+(see §3.1.3). Let X denote the feasible set, i.e.,
+X = {x | fi(x) ≤ 0, i = 1,...,m, hi(x) = 0, i = 1,...,p}.
+Then x is optimal if and only if x ∈ X and
+∇f0(x)T (y − x) ≥ 0 for all y ∈ X. (4.21)
+This optimality criterion can be understood geometrically: If ∇f0(x) ⁄= 0, it means
+that −∇f0(x) deﬁnes a supporting hyperplane to the feasible set at x (see ﬁg-
+ure 4.2).
+Proof of optimality condition
+First suppose x ∈ X and satisﬁes (4.21). Then if y ∈ X we have, by (4.20),
+f0(y) ≥ f0(x). This shows x is an optimal point for (4.1).
+Conversely, suppose x is optimal, but the condition (4.21) does not hold, i.e.,
+for some y ∈ X we have
+∇f0(x)T (y − x) < 0.
+
+--- PDF Page 154 ---
+140 4 Convex optimization problems
+Consider the point z(t) = ty + (1 − t)x, where t ∈ [0, 1] is a parameter. Since z(t) is
+on the line segment between x and y, and the feasible set is convex, z(t) is feasible.
+We claim that for small positive t we have f0(z(t)) <f0(x), which will prove that
+x is not optimal. To show this, note that
+d
+dtf0(z(t))
+⏐⏐⏐⏐
+t=0
+= ∇f0(x)T (y − x) < 0,
+so for small positive t, we have f0(z(t)) <f0(x).
+We will pursue the topic of optimality conditions in much more depth in chap-
+ter 5, but here we examine a few simple examples.
+Unconstrained problems
+For an unconstrained problem (i.e., m = p = 0), the condition (4.21) reduces to
+the well known necessary and suﬃcient condition
+∇f0(x) = 0 (4.22)
+for x to be optimal. While we have already seen this optimality condition, it is
+useful to see how it follows from (4.21). Suppose x is optimal, which means here
+that x ∈ dom f0, and for all feasible y we have ∇f0(x)T (y − x) ≥ 0. Since f0 is
+diﬀerentiable, its domain is (by deﬁnition) open, so all y suﬃciently close to x are
+feasible. Let us take y = x − t∇f0(x), where t ∈ R is a parameter. For t small and
+positive, y is feasible, and so
+∇f0(x)T (y − x) = −t‖∇f0(x)‖2 2 ≥ 0,
+from which we conclude ∇f0(x) = 0.
+There are several possible situations, depending on the number of solutions
+of (4.22). If there are no solutions of (4.22), then there are no optimal points; the
+optimal value of the problem is not attained. Here we can distinguish between
+two cases: the problem is unbounded below, or the optimal value is ﬁnite, but not
+attained. On the other hand we can have multiple solutions of the equation (4.22),
+in which case each such solution is a minimizer of f0.
+Example 4.5 Unconstrained quadratic optimization. Consider the problem of mini-
+mizing the quadratic function
+f0(x) = (1/2)xT Px + qT x + r,
+where P ∈ Sn + (which makes f0 convex). The necessary and suﬃcient condition for
+x to be a minimizer of f0 is
+∇f0(x) = Px + q = 0.
+Several cases can occur, depending on whether this (linear) equation has no solutions,
+one solution, or many solutions.
+• If q ⁄∈ R(P ), then there is no solution. In this case f0 is unbounded below.
+• If P ≻ 0 (which is the condition for f0 to be strictly convex), then there is a
+unique minimizer, x⋆ = −P −1q.
+
+--- PDF Page 155 ---
+4.2 Convex optimization 141
+• If P is singular, but q ∈ R(P ), then the set of optimal points is the (aﬃne) set
+Xopt = −P †q + N (P ), where P † denotes the pseudo-inverse of P (see §A.5.4).
+Example 4.6 Analytic centering. Consider the (unconstrained) problem of minimiz-
+ing the (convex) function f0 : Rn → R, deﬁned as
+f0(x) = −
+m∑
+i=1
+log(bi − aT i x), dom f0 = {x | Ax ≺ b},
+where aT 1 ,...,aT m are the rows of A. The function f0 is diﬀerentiable, so the necessary
+and suﬃcient conditions for x to be optimal are
+Ax ≺ b, ∇f0(x) =
+m∑
+i=1
+1
+bi − aT i xai = 0. (4.23)
+(The condition Ax ≺ b is just x ∈ dom f0.) If Ax ≺ b is infeasible, then the domain
+of f0 is empty. Assuming Ax ≺ b is feasible, there are still several possible cases (see
+exercise 4.2):
+• There are no solutions of (4.23), and hence no optimal points for the problem.
+This occurs if and only if f0 is unbounded below.
+• There are many solutions of (4.23). In this case it can be shown that the
+solutions form an aﬃne set.
+• There is a unique solution of (4.23), i.e., a unique minimizer of f0. This occurs
+if and only if the open polyhedron {x | Ax ≺ b} is nonempty and bounded.
+Problems with equality constraints only
+Consider the case where there are equality constraints but no inequality constraints,
+i.e.,
+minimize f0(x)
+subject to Ax = b.
+Here the feasible set is aﬃne. We assume that it is nonempty; otherwise the
+problem is infeasible. The optimality condition for a feasible x is that
+∇f0(x)T (y − x) ≥ 0
+must hold for all y satisfying Ay = b. Since x is feasible, every feasible y has the
+form y = x + v for some v ∈ N (A). The optimality condition can therefore be
+expressed as:
+∇f0(x)T v ≥ 0 for all v ∈ N (A).
+If a linear function is nonnegative on a subspace, then it must be zero on the
+subspace, so it follows that ∇f0(x)T v = 0 for all v ∈ N (A). In other words,
+∇f0(x) ⊥ N (A).
+
+--- PDF Page 156 ---
+142 4 Convex optimization problems
+Using the fact that N (A)⊥ = R(AT ), this optimality condition can be expressed
+as ∇f0(x) ∈ R(AT ), i.e., there exists a ν ∈ Rp such that
+∇f0(x) + AT ν = 0.
+Together with the requirement Ax = b (i.e., that x is feasible), this is the classical
+Lagrange multiplier optimality condition, which we will study in greater detail in
+chapter 5.
+Minimization over the nonnegative orthant
+As another example we consider the problem
+minimize f0(x)
+subject to x ≽ 0,
+where the only inequality constraints are nonnegativity constraints on the variables.
+The optimality condition (4.21) is then
+x ≽ 0, ∇f0(x)T (y − x) ≥ 0 for all y ≽ 0.
+The term ∇f0(x)T y, which is a linear function of y, is unbounded below on y ≽ 0,
+unless we have ∇f0(x) ≽ 0. The condition then reduces to −∇f0(x)T x ≥ 0. But
+x ≽ 0 and ∇f0(x) ≽ 0, so we must have ∇f0(x)T x = 0, i.e.,
+n∑
+i=1
+(∇f0(x))ixi = 0.
+Now each of the terms in this sum is the product of two nonnegative numbers, so
+we conclude that each term must be zero, i.e., (∇f0(x))i xi = 0 for i = 1,...,n.
+The optimality condition can therefore be expressed as
+x ≽ 0, ∇f0(x) ≽ 0, xi (∇f0(x))i = 0, i = 1,...,n.
+The last condition is called complementarity, since it means that the sparsity pat-
+terns (i.e., the set of indices corresponding to nonzero components) of the vectors x
+and ∇f0(x) are complementary (i.e., have empty intersection). We will encounter
+complementarity conditions again in chapter 5.
+4.2.4 Equivalent convex problems
+It is useful to see which of the transformations described in §4.1.3 preserve convex-
+ity.
+Eliminating equality constraints
+For a convex problem the equality constraints must be linear, i.e., of the form
+Ax = b. In this case they can be eliminated by ﬁnding a particular solution x0 of
+
+--- PDF Page 157 ---
+4.2 Convex optimization 143
+Ax = b, and a matrix F whose range is the nullspace of A, which results in the
+problem
+minimize f0(Fz + x0)
+subject to fi(Fz + x0) ≤ 0, i = 1,...,m,
+with variable z. Since the composition of a convex function with an aﬃne func-
+tion is convex, eliminating equality constraints preserves convexity of a problem.
+Moreover, the process of eliminating equality constraints (and reconstructing the
+solution of the original problem from the solution of the transformed problem)
+involves standard linear algebra operations.
+At least in principle, this means we can restrict our attention to convex opti-
+mization problems which have no equality constraints. In many cases, however, it
+is better to retain the equality constraints, since eliminating them can make the
+problem harder to understand and analyze, or ruin the eﬃciency of an algorithm
+that solves it. This is true, for example, when the variable x has very large dimen-
+sion, and eliminating the equality constraints would destroy sparsity or some other
+useful structure of the problem.
+Introducing equality constraints
+We can introduce new variables and equality constraints into a convex optimization
+problem, provided the equality constraints are linear, and the resulting problem
+will also be convex. For example, if an objective or constraint function has the form
+fi(Aix + bi), where Ai ∈ Rki ×n, we can introduce a new variable yi ∈ Rki , replace
+fi(Aix + bi) with fi(yi), and add the linear equality constraint yi = Aix + bi.
+Slack variables
+By introducing slack variables we have the new constraints fi(x) + si = 0. Since
+equality constraint functions must be aﬃne in a convex problem, we must have fi
+aﬃne. In other words: introducing slack variables for linear inequalities preserves
+convexity of a problem.
+Epigraph problem form
+The epigraph form of the convex optimization problem (4.15) is
+minimize t
+subject to f0(x) − t ≤ 0
+fi(x) ≤ 0, i = 1,...,m
+aT i x = bi, i = 1,...,p.
+The objective is linear (hence convex) and the new constraint function f0(x) − t is
+also convex in (x,t), so the epigraph form problem is convex as well.
+It is sometimes said that a linear objective is universal for convex optimization,
+since any convex optimization problem is readily transformed to one with linear
+objective. The epigraph form of a convex problem has several practical uses. By
+assuming the objective of a convex optimization problem is linear, we can simplify
+theoretical analysis. It can also simplify algorithm development, since an algo-
+rithm that solves convex optimization problems with linear objective can, using
+
+--- PDF Page 158 ---
+144 4 Convex optimization problems
+the transformation above, solve any convex optimization problem (provided it can
+handle the constraint f0(x) − t ≤ 0).
+Minimizing over some variables
+Minimizing a convex function over some variables preserves convexity. Therefore,
+if f0 in (4.9) is jointly convex in x1 and x2, and fi, i = 1,...,m1, and ˜fi, i =
+1,...,m2, are convex, then the equivalent problem (4.10) is convex.
+4.2.5 Quasiconvex optimization
+Recall that a quasiconvex optimization problem has the standard form
+minimize f0(x)
+subject to fi(x) ≤ 0, i = 1,...,m
+Ax = b,
+(4.24)
+where the inequality constraint functions f1,...,fm are convex, and the objective
+f0 is quasiconvex (instead of convex, as in a convex optimization problem). (Qua-
+siconvex constraint functions can be replaced with equivalent convex constraint
+functions, i.e., constraint functions that are convex and have the same 0-sublevel
+set, as in §3.4.5.)
+In this section we point out some basic diﬀerences between convex and quasicon-
+vex optimization problems, and also show how solving a quasiconvex optimization
+problem can be reduced to solving a sequence of convex optimization problems.
+Locally optimal solutions and optimality conditions
+The most important diﬀerence between convex and quasiconvex optimization is
+that a quasiconvex optimization problem can have locally optimal solutions that
+are not (globally) optimal. This phenomenon can be seen even in the simple case
+of unconstrained minimization of a quasiconvex function on R, such as the one
+shown in ﬁgure 4.3.
+Nevertheless, a variation of the optimality condition (4.21) given in §4.2.3 does
+hold for quasiconvex optimization problems with diﬀerentiable objective function.
+Let X denote the feasible set for the quasiconvex optimization problem (4.24). It
+follows from the ﬁrst-order condition for quasiconvexity (3.20) that x is optimal if
+x ∈ X, ∇f0(x)T (y − x) > 0 for all y ∈ X \ {x}. (4.25)
+There are two important diﬀerences between this criterion and the analogous
+one (4.21) for convex optimization:
+• The condition (4.25) is only suﬃcient for optimality; simple examples show
+that it need not hold for an optimal point. In contrast, the condition (4.21)
+is necessary and suﬃcient for x to solve the convex problem.
+• The condition (4.25) requires the gradient of f0 to be nonzero, whereas the
+condition (4.21) does not. Indeed, when ∇f0(x) = 0 in the convex case, the
+condition (4.21) is satisﬁed, and x is optimal.
+
+--- PDF Page 159 ---
+4.2 Convex optimization 145
+(x,f (x))
+Figure 4.3 A quasiconvex function f on R, with a locally optimal point x
+that is not globally optimal. This example shows that the simple optimality
+condition f ′(x) = 0, valid for convex functions, does not hold for quasiconvex
+functions.
+Quasiconvex optimization via convex feasibility problems
+One general approach to quasiconvex optimization relies on the representation of
+the sublevel sets of a quasiconvex function via a family of convex inequalities, as
+described in §3.4.5. Let φt : Rn → R, t ∈ R, be a family of convex functions that
+satisfy
+f0(x) ≤ t ⇐⇒ φt(x) ≤ 0,
+and also, for each x, φt(x) is a nonincreasing function of t, i.e., φs(x) ≤ φt(x)
+whenever s ≥ t.
+Let p⋆ denote the optimal value of the quasiconvex optimization problem (4.24).
+If the feasibility problem
+ﬁnd x
+subject to φt(x) ≤ 0
+fi(x) ≤ 0, i = 1,...,m
+Ax = b,
+(4.26)
+is feasible, then we have p⋆ ≤ t. Conversely, if the problem (4.26) is infeasible, then
+we can conclude p⋆ ≥ t. The problem (4.26) is a convex feasibility problem, since
+the inequality constraint functions are all convex, and the equality constraints
+are linear. Thus, we can check whether the optimal value p⋆ of a quasiconvex
+optimization problem is less than or more than a given value t by solving the
+convex feasibility problem (4.26). If the convex feasibility problem is feasible then
+we have p⋆ ≤ t, and any feasible point x is feasible for the quasiconvex problem
+and satisﬁes f0(x) ≤ t. If the convex feasibility problem is infeasible, then we know
+that p⋆ ≥ t.
+This observation can be used as the basis of a simple algorithm for solving the
+quasiconvex optimization problem (4.24) using bisection, solving a convex feasi-
+bility problem at each step. We assume that the problem is feasible, and start
+with an interval [l,u] known to contain the optimal value p⋆. We then solve the
+convex feasibility problem at its midpoint t = (l + u)/2, to determine whether the
+
+--- PDF Page 160 ---
+146 4 Convex optimization problems
+optimal value is in the lower or upper half of the interval, and update the interval
+accordingly. This produces a new interval, which also contains the optimal value,
+but has half the width of the initial interval. This is repeated until the width of
+the interval is small enough:
+Algorithm 4.1 Bisection method for quasiconvex optimization.
+given l ≤ p⋆, u ≥ p⋆, tolerance ǫ> 0.
+repeat
+1. t := (l + u)/2.
+2. Solve the convex feasibility problem (4.26).
+3. if (4.26) is feasible, u := t; else l := t.
+until u − l ≤ ǫ.
+The interval [l,u] is guaranteed to contain p⋆, i.e., we have l ≤ p⋆ ≤ u at
+each step. In each iteration the interval is divided in two, i.e., bisected, so the
+length of the interval after k iterations is 2−k(u − l), where u − l is the length of
+the initial interval. It follows that exactly ⌈log2((u − l)/ǫ)⌉ iterations are required
+before the algorithm terminates. Each step involves solving the convex feasibility
+problem (4.26).
+4.3 Linear optimization problems
+When the objective and constraint functions are all aﬃne, the problem is called a
+linear program (LP). A general linear program has the form
+minimize cT x + d
+subject to Gx ≼ h
+Ax = b,
+(4.27)
+where G ∈ Rm×n and A ∈ Rp×n. Linear programs are, of course, convex opti-
+mization problems.
+It is common to omit the constant d in the objective function, since it does not
+aﬀect the optimal (or feasible) set. Since we can maximize an aﬃne objective cT x+
+d, by minimizing −cT x − d (which is still convex), we also refer to a maximization
+problem with aﬃne objective and constraint functions as an LP.
+The geometric interpretation of an LP is illustrated in ﬁgure 4.4. The feasible
+set of the LP (4.27) is a polyhedron P; the problem is to minimize the aﬃne
+function cT x + d (or, equivalently, the linear function cT x) over P.
+Standard and inequality form linear programs
+Two special cases of the LP (4.27) are so widely encountered that they have been
+given separate names. In a standard form LP the only inequalities are componen-
+
+--- PDF Page 161 ---
+4.3 Linear optimization problems 147
+P x⋆
+−c
+Figure 4.4 Geometric interpretation of an LP. The feasible set P, which
+is a polyhedron, is shaded. The objective cT x is linear, so its level curves
+are hyperplanes orthogonal to c (shown as dashed lines). The point x⋆ is
+optimal; it is the point in P as far as possible in the direction −c.
+twise nonnegativity constraints x ≽ 0:
+minimize cT x
+subject to Ax = b
+x ≽ 0.
+(4.28)
+If the LP has no equality constraints, it is called an inequality form LP, usually
+written as
+minimize cT x
+subject to Ax ≼ b. (4.29)
+Converting LPs to standard form
+It is sometimes useful to transform a general LP (4.27) to one in standard form (4.28)
+(for example in order to use an algorithm for standard form LPs). The ﬁrst step
+is to introduce slack variables si for the inequalities, which results in
+minimize cT x + d
+subject to Gx + s = h
+Ax = b
+s ≽ 0.
+The second step is to express the variable x as the diﬀerence of two nonnegative
+variables x+ and x−, i.e., x = x+ − x−, x+, x− ≽ 0. This yields the problem
+minimize cT x+ − cT x− + d
+subject to Gx+ − Gx− + s = h
+Ax+ − Ax− = b
+x+ ≽ 0, x− ≽ 0, s ≽ 0,
+
+--- PDF Page 162 ---
+148 4 Convex optimization problems
+which is an LP in standard form, with variables x+, x−, and s. (For equivalence
+of this problem and the original one (4.27), see exercise 4.10.)
+These techniques for manipulating problems (along with many others we will
+see in the examples and exercises) can be used to formulate many problems as linear
+programs. With some abuse of terminology, it is common to refer to a problem
+that can be formulated as an LP as an LP, even if it does not have the form (4.27).
+4.3.1 Examples
+LPs arise in a vast number of ﬁelds and applications; here we give a few typical
+examples.
+Diet problem
+A healthy diet contains m diﬀerent nutrients in quantities at least equal to b1, . . . ,
+bm. We can compose such a diet by choosing nonnegative quantities x1,...,xn of
+n diﬀerent foods. One unit quantity of food j contains an amount aij of nutrient
+i, and has a cost of cj . We want to determine the cheapest diet that satisﬁes the
+nutritional requirements. This problem can be formulated as the LP
+minimize cT x
+subject to Ax ≽ b
+x ≽ 0.
+Several variations on this problem can also be formulated as LPs. For example,
+we can insist on an exact amount of a nutrient in the diet (which gives a linear
+equality constraint), or we can impose an upper bound on the amount of a nutrient,
+in addition to the lower bound as above.
+Chebyshev center of a polyhedron
+We consider the problem of ﬁnding the largest Euclidean ball that lies in a poly-
+hedron described by linear inequalities,
+P = {x ∈ Rn | aT i x ≤ bi, i = 1,...,m}.
+(The center of the optimal ball is called the Chebyshev center of the polyhedron;
+it is the point deepest inside the polyhedron, i.e., farthest from the boundary;
+see §8.5.1.) We represent the ball as
+B = {xc + u | ‖u‖2 ≤ r}.
+The variables in the problem are the center xc ∈ Rn and the radius r; we wish to
+maximize r subject to the constraint B ⊆ P.
+We start by considering the simpler constraint that B lies in one halfspace
+aT i x ≤ bi, i.e.,
+‖u‖2 ≤ r =⇒ aT i (xc + u) ≤ bi. (4.30)
+Since
+sup{aT i u | ‖u‖2 ≤ r} = r‖ai‖2
+
+--- PDF Page 163 ---
+4.3 Linear optimization problems 149
+we can write (4.30) as
+aT i xc + r‖ai‖2 ≤ bi, (4.31)
+which is a linear inequality in xc and r. In other words, the constraint that the
+ball lies in the halfspace determined by the inequality aT i x ≤ bi can be written as
+a linear inequality.
+Therefore B ⊆ P if and only if (4.31) holds for all i = 1,...,m. Hence the
+Chebyshev center can be determined by solving the LP
+maximize r
+subject to aT i xc + r‖ai‖2 ≤ bi, i = 1,...,m,
+with variables r and xc. (For more on the Chebyshev center, see §8.5.1.)
+Dynamic activity planning
+We consider the problem of choosing, or planning, the activity levels of n activities,
+or sectors of an economy, over N time periods. We let xj (t) ≥ 0, t = 1,...,N ,
+denote the activity level of sector j, in period t. The activities both consume and
+produce products or goods in proportion to their activity levels. The amount of
+good i produced per unit of activity j is given by aij . Similarly, the amount of good i
+consumed per unit of activity j is bij . The total amount of goods produced in period
+t is given by Ax(t) ∈ Rm, and the amount of goods consumed is Bx(t) ∈ Rm.
+(Although we refer to these products as ‘goods’, they can also include unwanted
+products such as pollutants.)
+The goods consumed in a period cannot exceed those produced in the previous
+period: we must have Bx(t + 1) ≼ Ax(t) for t = 1,...,N . A vector g0 ∈ Rm of
+initial goods is given, which constrains the ﬁrst period activity levels: Bx(1) ≼ g0.
+The (vectors of) excess goods not consumed by the activities are given by
+s(0) = g0 − Bx(1)
+s(t) = Ax(t) − Bx(t + 1), t = 1,...,N − 1
+s(N ) = Ax(N ).
+The objective is to maximize a discounted total value of excess goods:
+cT s(0) + γcT s(1) + · · · + γN cT s(N ),
+where c ∈ Rm gives the values of the goods, and γ > 0 is a discount factor. (The
+value ci is negative if the ith product is unwanted, e.g., a pollutant; |ci| is then the
+cost of disposal per unit.)
+Putting it all together we arrive at the LP
+maximize cT s(0) + γcT s(1) + · · · + γN cT s(N )
+subject to x(t) ≽ 0, t = 1,...,N
+s(t) ≽ 0, t = 0,...,N
+s(0) = g0 − Bx(1)
+s(t) = Ax(t) − Bx(t + 1), t = 1,...,N − 1
+s(N ) = Ax(N ),
+with variables x(1),...,x(N ), s(0),...,s(N ). This problem is a standard form LP;
+the variables s(t) are the slack variables associated with the constraints Bx(t+1) ≼
+Ax(t).
+
+--- PDF Page 164 ---
+150 4 Convex optimization problems
+Chebyshev inequalities
+We consider a probability distribution for a discrete random variable x on a set
+{u1,...,un} ⊆ R with n elements. We describe the distribution of x by a vector
+p ∈ Rn, where
+pi = prob(x = ui),
+so p satisﬁes p ≽ 0 and 1T p = 1. Conversely, if p satisﬁes p ≽ 0 and 1T p = 1, then
+it deﬁnes a probability distribution for x. We assume that ui are known and ﬁxed,
+but the distribution p is not known.
+If f is any function of x, then
+E f =
+n∑
+i=1
+pif (ui)
+is a linear function of p. If S is any subset of R, then
+prob(x ∈ S) =
+∑
+ui ∈S
+pi
+is a linear function of p.
+Although we do not know p, we are given prior knowledge of the following form:
+We know upper and lower bounds on expected values of some functions of x, and
+probabilities of some subsets of R. This prior knowledge can be expressed as linear
+inequality constraints on p,
+αi ≤ aT i p ≤ βi, i = 1,...,m.
+The problem is to give lower and upper bounds on E f0(x) = aT 0 p, where f0 is some
+function of x.
+To ﬁnd a lower bound we solve the LP
+minimize aT 0 p
+subject to p ≽ 0, 1T p = 1
+αi ≤ aT i p ≤ βi, i = 1,...,m,
+with variable p. The optimal value of this LP gives the lowest possible value of
+E f0(X) for any distribution that is consistent with the prior information. More-
+over, the bound is sharp: the optimal solution gives a distribution that is consistent
+with the prior information and achieves the lower bound. In a similar way, we can
+ﬁnd the best upper bound by maximizing aT 0 p subject to the same constraints. (We
+will consider Chebyshev inequalities in more detail in §7.4.1.)
+Piecewise-linear minimization
+Consider the (unconstrained) problem of minimizing the piecewise-linear, convex
+function
+f (x) = max
+i=1,...,m
+(aT i x + bi).
+This problem can be transformed to an equivalent LP by ﬁrst forming the epigraph
+problem,
+minimize t
+subject to maxi=1,...,m(aT i x + bi) ≤ t,
+
+--- PDF Page 165 ---
+4.3 Linear optimization problems 151
+and then expressing the inequality as a set of m separate inequalities:
+minimize t
+subject to aT i x + bi ≤ t, i = 1,...,m.
+This is an LP (in inequality form), with variables x and t.
+4.3.2 Linear-fractional programming
+The problem of minimizing a ratio of aﬃne functions over a polyhedron is called a
+linear-fractional program:
+minimize f0(x)
+subject to Gx ≼ h
+Ax = b
+(4.32)
+where the objective function is given by
+f0(x) = cT x + d eT x + f, dom f0 = {x | eT x + f > 0}.
+The objective function is quasiconvex (in fact, quasilinear) so linear-fractional pro-
+grams are quasiconvex optimization problems.
+Transforming to a linear program
+If the feasible set
+{x | Gx ≼ h, Ax = b, eT x + f > 0}
+is nonempty, the linear-fractional program (4.32) can be transformed to an equiv-
+alent linear program
+minimize cT y + dz
+subject to Gy − hz ≼ 0
+Ay − bz = 0
+eT y + fz = 1
+z ≥ 0
+(4.33)
+with variables y, z.
+To show the equivalence, we ﬁrst note that if x is feasible in (4.32) then the
+pair
+y = x eT x + f, z = 1 eT x + f
+is feasible in (4.33), with the same objective value cT y + dz = f0(x). It follows that
+the optimal value of (4.32) is greater than or equal to the optimal value of (4.33).
+Conversely, if (y,z) is feasible in (4.33), with z ⁄= 0, then x = y/z is feasible
+in (4.32), with the same objective value f0(x) = cT y + dz. If (y,z) is feasible
+in (4.33) with z = 0, and x0 is feasible for (4.32), then x = x0 + ty is feasible
+in (4.32) for all t ≥ 0. Moreover, limt→∞ f0(x0 + ty) = cT y + dz, so we can ﬁnd
+feasible points in (4.32) with objective values arbitrarily close to the objective value
+of (y,z). We conclude that the optimal value of (4.32) is less than or equal to the
+optimal value of (4.33).
+
+--- PDF Page 166 ---
+152 4 Convex optimization problems
+Generalized linear-fractional programming
+A generalization of the linear-fractional program (4.32) is the generalized linear-
+fractional program in which
+f0(x) = max i=1,...,r
+cT i x + di
+eT i x + fi , dom f0 = {x | eT i x + fi > 0, i = 1,...,r}.
+The objective function is the pointwise maximum of r quasiconvex functions, and
+therefore quasiconvex, so this problem is quasiconvex. When r = 1 it reduces to
+the standard linear-fractional program.
+Example 4.7 Von Neumann growth problem. We consider an economy with n
+sectors, and activity levels xi > 0 in the current period, and activity levels x+ i > 0 in
+the next period. (In this problem we only consider one period.) There are m goods
+which are consumed, and also produced, by the activity: An activity level x consumes
+goods Bx ∈ Rm, and produces goods Ax. The goods consumed in the next period
+cannot exceed the goods produced in the current period, i.e., Bx+ ≼ Ax. The growth
+rate in sector i, over the period, is given by x+ i /xi.
+Von Neumann’s growth problem is to ﬁnd an activity level vector x that maximizes
+the minimum growth rate across all sectors of the economy. This problem can be
+expressed as a generalized linear-fractional problem
+maximize mini=1,...,n x+ i /xi
+subject to x+ ≽ 0
+Bx+ ≼ Ax
+with domain {(x,x+) | x ≻ 0}. Note that this problem is homogeneous in x and x+,
+so we can replace the implicit constraint x ≻ 0 by the explicit constraint x ≽ 1.
+4.4 Quadratic optimization problems
+The convex optimization problem (4.15) is called a quadratic program (QP) if the
+objective function is (convex) quadratic, and the constraint functions are aﬃne. A
+quadratic program can be expressed in the form
+minimize (1/2)xT Px + qT x + r
+subject to Gx ≼ h
+Ax = b,
+(4.34)
+where P ∈ Sn +, G ∈ Rm×n, and A ∈ Rp×n. In a quadratic program, we minimize
+a convex quadratic function over a polyhedron, as illustrated in ﬁgure 4.5.
+If the objective in (4.15) as well as the inequality constraint functions are (con-
+vex) quadratic, as in
+minimize (1/2)xT P0x + qT 0 x + r0
+subject to (1/2)xT Pix + qT i x + ri ≤ 0, i = 1,...,m
+Ax = b,
+(4.35)
+
+--- PDF Page 167 ---
+4.4 Quadratic optimization problems 153
+P
+x⋆
+−∇f0(x⋆)
+Figure 4.5 Geometric illustration of QP. The feasible set P, which is a poly-
+hedron, is shown shaded. The contour lines of the objective function, which
+is convex quadratic, are shown as dashed curves. The point x⋆ is optimal.
+where Pi ∈ Sn +, i = 0, 1 ...,m, the problem is called a quadratically constrained
+quadratic program (QCQP). In a QCQP, we minimize a convex quadratic function
+over a feasible region that is the intersection of ellipsoids (when Pi ≻ 0).
+Quadratic programs include linear programs as a special case, by taking P = 0
+in (4.34). Quadratically constrained quadratic programs include quadratic pro-
+grams (and therefore also linear programs) as a special case, by taking Pi = 0
+in (4.35), for i = 1,...,m.
+4.4.1 Examples
+Least-squares and regression
+The problem of minimizing the convex quadratic function
+‖Ax − b‖2 2 = xT AT Ax − 2bT Ax + bT b
+is an (unconstrained) QP. It arises in many ﬁelds and has many names, e.g., re-
+gression analysis or least-squares approximation. This problem is simple enough to
+have the well known analytical solution x = A†b, where A† is the pseudo-inverse
+of A (see §A.5.4).
+When linear inequality constraints are added, the problem is called constrained
+regression or constrained least-squares, and there is no longer a simple analytical
+solution. As an example we can consider regression with lower and upper bounds
+on the variables, i.e.,
+minimize ‖Ax − b‖2 2
+subject to li ≤ xi ≤ ui, i = 1,...,n,
+
+--- PDF Page 168 ---
+154 4 Convex optimization problems
+which is a QP. (We will study least-squares and regression problems in far more
+depth in chapters 6 and 7.)
+Distance between polyhedra
+The (Euclidean) distance between the polyhedra P1 = {x | A1x ≼ b1} and P2 =
+{x | A2x ≼ b2} in Rn is deﬁned as
+dist(P1, P2) = inf{‖x1 − x2‖2 | x1 ∈ P1, x2 ∈ P2}.
+If the polyhedra intersect, the distance is zero.
+To ﬁnd the distance between P1 and P2, we can solve the QP
+minimize ‖x1 − x2‖2 2
+subject to A1x1 ≼ b1, A2x2 ≼ b2,
+with variables x1, x2 ∈ Rn. This problem is infeasible if and only if one of the
+polyhedra is empty. The optimal value is zero if and only if the polyhedra intersect,
+in which case the optimal x1 and x2 are equal (and is a point in the intersection
+P1 ∩P2). Otherwise the optimal x1 and x2 are the points in P1 and P2, respectively,
+that are closest to each other. (We will study geometric problems involving distance
+in more detail in chapter 8.)
+Bounding variance
+We consider again the Chebyshev inequalities example (page 150), where the vari-
+able is an unknown probability distribution given by p ∈ Rn, about which we have
+some prior information. The variance of a random variable f (x) is given by
+E f 2 − (E f )2 =
+n∑
+i=1
+f 2 i pi −
+( n∑
+i=1
+fipi
+)2
+,
+(where fi = f (ui)), which is a concave quadratic function of p.
+It follows that we can maximize the variance of f (x), subject to the given prior
+information, by solving the QP
+maximize ∑n i=1 f 2 i pi − (∑n i=1 fipi)2
+subject to p ≽ 0, 1T p = 1
+αi ≤ aT i p ≤ βi, i = 1,...,m.
+The optimal value gives the maximum possible variance of f (x), over all distribu-
+tions that are consistent with the prior information; the optimal p gives a distri-
+bution that achieves this maximum variance.
+Linear program with random cost
+We consider an LP,
+minimize cT x
+subject to Gx ≼ h
+Ax = b,
+
+--- PDF Page 169 ---
+4.4 Quadratic optimization problems 155
+with variable x ∈ Rn. We suppose that the cost function (vector) c ∈ Rn is
+random, with mean value c and covariance E(c −c)(c −c)T = Σ. (We assume
+for simplicity that the other problem parameters are deterministic.) For a given
+x ∈ Rn, the cost cT x is a (scalar) random variable with mean E cT x = cT x and
+variance
+var(cT x) = E(cT x − E cT x)2 = xT Σx.
+In general there is a trade-oﬀ between small expected cost and small cost vari-
+ance. One way to take variance into account is to minimize a linear combination
+of the expected value and the variance of the cost, i.e.,
+E cT x + γ var(cT x),
+which is called the risk-sensitive cost. The parameter γ ≥ 0 is called the risk-
+aversion parameter, since it sets the relative values of cost variance and expected
+value. (For γ > 0, we are willing to trade oﬀ an increase in expected cost for a
+suﬃciently large decrease in cost variance).
+To minimize the risk-sensitive cost we solve the QP
+minimize cT x + γxT Σx
+subject to Gx ≼ h
+Ax = b.
+Markowitz portfolio optimization
+We consider a classical portfolio problem with n assets or stocks held over a period
+of time. We let xi denote the amount of asset i held throughout the period, with
+xi in dollars, at the price at the beginning of the period. A normal long position
+in asset i corresponds to xi > 0; a short position in asset i (i.e., the obligation to
+buy the asset at the end of the period) corresponds to xi < 0. We let pi denote
+the relative price change of asset i over the period, i.e., its change in price over
+the period divided by its price at the beginning of the period. The overall return
+on the portfolio is r = pT x (given in dollars). The optimization variable is the
+portfolio vector x ∈ Rn.
+A wide variety of constraints on the portfolio can be considered. The simplest
+set of constraints is that xi ≥ 0 (i.e., no short positions) and 1T x = B (i.e., the
+total budget to be invested is B, which is often taken to be one).
+We take a stochastic model for price changes: p ∈ Rn is a random vector, with
+known mean p and covariance Σ. Therefore with portfolio x ∈ Rn, the return r
+is a (scalar) random variable with mean pT x and variance xT Σx. The choice of
+portfolio x involves a trade-oﬀ between the mean of the return, and its variance.
+The classical portfolio optimization problem, introduced by Markowitz, is the
+QP
+minimize xT Σx
+subject to pT x ≥ rmin
+1T x = 1, x ≽ 0,
+where x, the portfolio, is the variable. Here we ﬁnd the portfolio that minimizes
+the return variance (which is associated with the risk of the portfolio) subject to
+
+--- PDF Page 170 ---
+156 4 Convex optimization problems
+achieving a minimum acceptable mean return rmin, and satisfying the portfolio
+budget and no-shorting constraints.
+Many extensions are possible. One standard extension, for example, is to allow
+short positions, i.e., xi < 0. To do this we introduce variables xlong and xshort,
+with
+xlong ≽ 0, xshort ≽ 0, x = xlong − xshort, 1T xshort ≤ η1T xlong.
+The last constraint limits the total short position at the beginning of the period to
+some fraction η of the total long position at the beginning of the period.
+As another extension we can include linear transaction costs in the portfolio
+optimization problem. Starting from a given initial portfolio xinit we buy and sell
+assets to achieve the portfolio x, which we then hold over the period as described
+above. We are charged a transaction fee for buying and selling assets, which is
+proportional to the amount bought or sold. To handle this, we introduce variables
+ubuy and usell, which determine the amount of each asset we buy and sell before
+the holding period. We have the constraints
+x = xinit + ubuy − usell, ubuy ≽ 0, usell ≽ 0.
+We replace the simple budget constraint 1T x = 1 with the condition that the initial
+buying and selling, including transaction fees, involves zero net cash:
+(1 − fsell)1T usell = (1 + fbuy)1T ubuy
+Here the lefthand side is the total proceeds from selling assets, less the selling
+transaction fee, and the righthand side is the total cost, including transaction fee,
+of buying assets. The constants fbuy ≥ 0 and fsell ≥ 0 are the transaction fee rates
+for buying and selling (assumed the same across assets, for simplicity).
+The problem of minimizing return variance, subject to a minimum mean return,
+and the budget and trading constraints, is a QP with variables x, ubuy, usell.
+4.4.2 Second-order cone programming
+A problem that is closely related to quadratic programming is the second-order
+cone program (SOCP):
+minimize f T x
+subject to ‖Aix + bi‖2 ≤ cT i x + di, i = 1,...,m
+Fx = g,
+(4.36)
+where x ∈ Rn is the optimization variable, Ai ∈ Rni ×n, and F ∈ Rp×n. We call a
+constraint of the form
+‖Ax + b‖2 ≤ cT x + d,
+where A ∈ Rk×n, a second-order cone constraint, since it is the same as requiring
+the aﬃne function (Ax + b,cT x + d) to lie in the second-order cone in Rk+1.
+When ci = 0, i = 1,...,m, the SOCP (4.36) is equivalent to a QCQP (which
+is obtained by squaring each of the constraints). Similarly, if Ai = 0, i = 1,...,m,
+then the SOCP (4.36) reduces to a (general) LP. Second-order cone programs are,
+however, more general than QCQPs (and of course, LPs).

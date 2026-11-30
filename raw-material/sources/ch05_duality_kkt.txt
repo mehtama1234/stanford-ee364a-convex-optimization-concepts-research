@@ -1,0 +1,1676 @@
+--- PDF Page 229 ---
+Chapter 5
+Duality
+5.1 The Lagrange dual function
+5.1.1 The Lagrangian
+We consider an optimization problem in the standard form (4.1):
+minimize f0(x)
+subject to fi(x) ≤ 0, i = 1,...,m
+hi(x) = 0, i = 1,...,p,
+(5.1)
+with variable x ∈ Rn. We assume its domain D = ⋂m i=0 dom fi ∩ ⋂p i=1 dom hi
+is nonempty, and denote the optimal value of (5.1) by p⋆. We do not assume the
+problem (5.1) is convex.
+The basic idea in Lagrangian duality is to take the constraints in (5.1) into
+account by augmenting the objective function with a weighted sum of the constraint
+functions. We deﬁne the Lagrangian L : Rn × Rm × Rp → R associated with the
+problem (5.1) as
+L(x,λ,ν) = f0(x) +
+m∑
+i=1
+λifi(x) +
+p∑
+i=1
+νihi(x),
+with dom L = D × Rm × Rp. We refer to λi as the Lagrange multiplier associated
+with the ith inequality constraint fi(x) ≤ 0; similarly we refer to νi as the Lagrange
+multiplier associated with the ith equality constraint hi(x) = 0. The vectors λ and
+ν are called the dual variables or Lagrange multiplier vectors associated with the
+problem (5.1).
+
+--- PDF Page 230 ---
+216 5 Duality
+5.1.2 The Lagrange dual function
+We deﬁne the Lagrange dual function (or just dual function) g : Rm × Rp → R as
+the minimum value of the Lagrangian over x: for λ ∈ Rm, ν ∈ Rp,
+g(λ,ν) = inf
+x∈D
+L(x,λ,ν) = inf
+x∈D
+(
+f0(x) +
+m∑
+i=1
+λifi(x) +
+p∑
+i=1
+νihi(x)
+)
+.
+When the Lagrangian is unbounded below in x, the dual function takes on the
+value −∞. Since the dual function is the pointwise inﬁmum of a family of aﬃne
+functions of (λ,ν), it is concave, even when the problem (5.1) is not convex.
+5.1.3 Lower bounds on optimal value
+The dual function yields lower bounds on the optimal value p⋆ of the problem (5.1):
+For any λ ≽ 0 and any ν we have
+g(λ,ν) ≤ p⋆. (5.2)
+This important property is easily veriﬁed. Suppose ˜x is a feasible point for the
+problem (5.1), i.e., fi(˜x) ≤ 0 and hi(˜x) = 0, and λ ≽ 0. Then we have
+m∑
+i=1
+λifi(˜x) +
+p∑
+i=1
+νihi(˜x) ≤ 0,
+since each term in the ﬁrst sum is nonpositive, and each term in the second sum is
+zero, and therefore
+L(˜x,λ,ν) = f0(˜x) +
+m∑
+i=1
+λifi(˜x) +
+p∑
+i=1
+νihi(˜x) ≤ f0(˜x).
+Hence
+g(λ,ν) = inf
+x∈D
+L(x,λ,ν) ≤ L(˜x,λ,ν) ≤ f0(˜x).
+Since g(λ,ν) ≤ f0(˜x) holds for every feasible point ˜x, the inequality (5.2) follows.
+The lower bound (5.2) is illustrated in ﬁgure 5.1, for a simple problem with x ∈ R
+and one inequality constraint.
+The inequality (5.2) holds, but is vacuous, when g(λ,ν) = −∞. The dual
+function gives a nontrivial lower bound on p⋆ only when λ ≽ 0 and (λ,ν) ∈ dom g,
+i.e., g(λ,ν) > −∞. We refer to a pair (λ,ν) with λ ≽ 0 and (λ,ν) ∈ dom g as dual
+feasible, for reasons that will become clear later.
+5.1.4 Linear approximation interpretation
+The Lagrangian and lower bound property can be given a simple interpretation,
+based on a linear approximation of the indicator functions of the sets {0} and −R+.
+
+--- PDF Page 231 ---
+5.1 The Lagrange dual function 217
+x−1 −0.5 0 0.5 1−2
+−1
+0
+1
+2
+3
+4
+5
+Figure 5.1 Lower bound from a dual feasible point. The solid curve shows the
+objective function f0, and the dashed curve shows the constraint function f1.
+The feasible set is the interval [−0.46, 0.46], which is indicated by the two
+dotted vertical lines. The optimal point and value are x⋆ = −0.46, p⋆ = 1.54
+(shown as a circle). The dotted curves show L(x,λ) for λ = 0.1, 0.2,..., 1.0.
+Each of these has a minimum value smaller than p⋆, since on the feasible set
+(and for λ ≥ 0) we have L(x,λ) ≤ f0(x).
+λ
+g(λ)
+0 0.2 0.4 0.6 0.8 11
+1.1
+1.2
+1.3
+1.4
+1.5
+1.6
+Figure 5.2 The dual function g for the problem in ﬁgure 5.1. Neither f0 nor
+f1 is convex, but the dual function is concave. The horizontal dashed line
+shows p⋆, the optimal value of the problem.
+
+--- PDF Page 232 ---
+218 5 Duality
+We ﬁrst rewrite the original problem (5.1) as an unconstrained problem,
+minimize f0(x) + ∑m i=1 I−(fi(x)) + ∑p i=1 I0(hi(x)), (5.3)
+where I− : R → R is the indicator function for the nonpositive reals,
+I−(u) =
+{
+0 u ≤ 0
+∞ u> 0,
+and similarly, I0 is the indicator function of {0}. In the formulation (5.3), the func-
+tion I−(u) can be interpreted as expressing our irritation or displeasure associated
+with a constraint function value u = fi(x): It is zero if fi(x) ≤ 0, and inﬁnite if
+fi(x) > 0. In a similar way, I0(u) gives our displeasure for an equality constraint
+value u = hi(x). We can think of I− as a “brick wall” or “inﬁnitely hard” displea-
+sure function; our displeasure rises from zero to inﬁnite as fi(x) transitions from
+nonpositive to positive.
+Now suppose in the formulation (5.3) we replace the function I−(u) with the
+linear function λiu, where λi ≥ 0, and the function I0(u) with νiu. The objective
+becomes the Lagrangian function L(x,λ,ν), and the dual function value g(λ,ν) is
+the optimal value of the problem
+minimize L(x,λ,ν) = f0(x) + ∑m i=1 λifi(x) + ∑p i=1 νihi(x). (5.4)
+In this formulation, we use a linear or “soft” displeasure function in place of I−
+and I0. For an inequality constraint, our displeasure is zero when fi(x) = 0, and is
+positive when fi(x) > 0 (assuming λi > 0); our displeasure grows as the constraint
+becomes “more violated”. Unlike the original formulation, in which any nonpositive
+value of fi(x) is acceptable, in the soft formulation we actually derive pleasure from
+constraints that have margin, i.e., from fi(x) < 0.
+Clearly the approximation of the indicator function I−(u) with a linear function
+λiu is rather poor. But the linear function is at least an underestimator of the
+indicator function. Since λiu ≤ I−(u) and νiu ≤ I0(u) for all u, we see immediately
+that the dual function yields a lower bound on the optimal value of the original
+problem.
+The idea of replacing the “hard” constraints with “soft” versions will come up
+again when we consider interior-point methods (§11.2.1).
+5.1.5 Examples
+In this section we give some examples for which we can derive an analytical ex-
+pression for the Lagrange dual function.
+Least-squares solution of linear equations
+We consider the problem
+minimize xT x
+subject to Ax = b, (5.5)
+where A ∈ Rp×n. This problem has no inequality constraints and p (linear) equality
+constraints. The Lagrangian is L(x,ν) = xT x + νT (Ax − b), with domain Rn ×
+
+--- PDF Page 233 ---
+5.1 The Lagrange dual function 219
+Rp. The dual function is given by g(ν) = inf x L(x,ν). Since L(x,ν) is a convex
+quadratic function of x, we can ﬁnd the minimizing x from the optimality condition
+∇xL(x,ν) = 2x + AT ν = 0,
+which yields x = −(1/2)AT ν. Therefore the dual function is
+g(ν) = L(−(1/2)AT ν,ν) = −(1/4)νT AAT ν − bT ν,
+which is a concave quadratic function, with domain Rp. The lower bound prop-
+erty (5.2) states that for any ν ∈ Rp, we have
+−(1/4)νT AAT ν − bT ν ≤ inf{xT x | Ax = b}.
+Standard form LP
+Consider an LP in standard form,
+minimize cT x
+subject to Ax = b
+x ≽ 0,
+(5.6)
+which has inequality constraint functions fi(x) = −xi, i = 1,...,n. To form
+the Lagrangian we introduce multipliers λi for the n inequality constraints and
+multipliers νi for the equality constraints, and obtain
+L(x,λ,ν) = cT x −
+n∑
+i=1
+λixi + νT (Ax − b) = −bT ν + (c + AT ν − λ)T x.
+The dual function is
+g(λ,ν) = inf
+x
+L(x,λ,ν) = −bT ν + inf
+x
+(c + AT ν − λ)T x,
+which is easily determined analytically, since a linear function is bounded below
+only when it is identically zero. Thus, g(λ,ν) = −∞ except when c + AT ν − λ = 0,
+in which case it is −bT ν:
+g(λ,ν) =
+{
+−bT ν AT ν − λ + c = 0
+−∞ otherwise.
+Note that the dual function g is ﬁnite only on a proper aﬃne subset of Rm × Rp.
+We will see that this is a common occurrence.
+The lower bound property (5.2) is nontrivial only when λ and ν satisfy λ ≽ 0
+and AT ν − λ + c = 0. When this occurs, −bT ν is a lower bound on the optimal
+value of the LP (5.6).
+Two-way partitioning problem
+We consider the (nonconvex) problem
+minimize xT Wx
+subject to x2 i = 1, i = 1,...,n, (5.7)
+
+--- PDF Page 234 ---
+220 5 Duality
+where W ∈ Sn. The constraints restrict the values of xi to 1 or −1, so the problem
+is equivalent to ﬁnding the vector with components ±1 that minimizes xT Wx. The
+feasible set here is ﬁnite (it contains 2n points) so this problem can in principle
+be solved by simply checking the objective value of each feasible point. Since the
+number of feasible points grows exponentially, however, this is possible only for
+small problems (say, with n ≤ 30). In general (and for n larger than, say, 50) the
+problem (5.7) is very diﬃcult to solve.
+We can interpret the problem (5.7) as a two-way partitioning problem on a set
+of n elements, say, {1,...,n}: A feasible x corresponds to the partition
+{1,...,n} = {i | xi = −1} ∪ {i | xi = 1}.
+The matrix coeﬃcient Wij can be interpreted as the cost of having the elements i
+and j in the same partition, and −Wij is the cost of having i and j in diﬀerent
+partitions. The objective in (5.7) is the total cost, over all pairs of elements, and
+the problem (5.7) is to ﬁnd the partition with least total cost.
+We now derive the dual function for this problem. The Lagrangian is
+L(x,ν) = xT Wx +
+n∑
+i=1
+νi(x2 i − 1)
+= xT (W + diag(ν))x − 1T ν.
+We obtain the Lagrange dual function by minimizing over x:
+g(ν) = inf
+x
+xT (W + diag(ν))x − 1T ν
+=
+{
+−1T ν W + diag(ν) ≽ 0
+−∞ otherwise,
+where we use the fact that the inﬁmum of a quadratic form is either zero (if the
+form is positive semideﬁnite) or −∞ (if the form is not positive semideﬁnite).
+This dual function provides lower bounds on the optimal value of the diﬃcult
+problem (5.7). For example, we can take the speciﬁc value of the dual variable
+ν = −λmin(W )1,
+which is dual feasible, since
+W + diag(ν) = W − λmin(W )I ≽ 0.
+This yields the bound on the optimal value p⋆
+p⋆ ≥ −1T ν = nλmin(W ). (5.8)
+Remark 5.1 This lower bound on p⋆ can also be obtained without using the Lagrange
+dual function. First, we replace the constraints x2 1 = 1,...,x2 n = 1 with ∑n i=1 x2 i = n,
+to obtain the modiﬁed problem
+minimize xT Wx
+subject to
+∑n
+i=1 x2 i = n. (5.9)
+
+--- PDF Page 235 ---
+5.1 The Lagrange dual function 221
+The constraints of the original problem (5.7) imply the constraint here, so the optimal
+value of the problem (5.9) is a lower bound on p⋆, the optimal value of (5.7). But the
+modiﬁed problem (5.9) is easily solved as an eigenvalue problem, with optimal value
+nλmin(W ).
+5.1.6 The Lagrange dual function and conjugate functions
+Recall from §3.3 that the conjugate f ∗ of a function f : Rn → R is given by
+f ∗(y) = sup
+x∈dom f
+(
+yT x − f (x) ) .
+The conjugate function and Lagrange dual function are closely related. To see one
+simple connection, consider the problem
+minimize f (x)
+subject to x = 0
+(which is not very interesting, and solvable by inspection). This problem has
+Lagrangian L(x,ν) = f (x) + νT x, and dual function
+g(ν) = inf
+x
+(
+f (x) + νT x ) = − sup
+x
+(
+(−ν)T x − f (x) ) = −f ∗(−ν).
+More generally (and more usefully), consider an optimization problem with
+linear inequality and equality constraints,
+minimize f0(x)
+subject to Ax ≼ b
+Cx = d.
+(5.10)
+Using the conjugate of f0 we can write the dual function for the problem (5.10) as
+g(λ,ν) = inf
+x
+(
+f0(x) + λT (Ax − b) + νT (Cx − d) )
+= −bT λ − dT ν + inf
+x
+(
+f0(x) + (AT λ + C T ν)T x )
+= −bT λ − dT ν − f ∗ 0 (−AT λ − C T ν). (5.11)
+The domain of g follows from the domain of f ∗ 0 :
+dom g = {(λ,ν) | − AT λ − C T ν ∈ dom f ∗ 0 }.
+Let us illustrate this with a few examples.
+Equality constrained norm minimization
+Consider the problem
+minimize ‖x‖
+subject to Ax = b, (5.12)
+
+--- PDF Page 236 ---
+222 5 Duality
+where ‖ · ‖ is any norm. Recall (from example 3.26 on page 93) that the conjugate
+of f0 = ‖ · ‖ is given by
+f ∗ 0 (y) =
+{
+0 ‖y‖∗ ≤ 1
+∞ otherwise,
+the indicator function of the dual norm unit ball.
+Using the result (5.11) above, the dual function for the problem (5.12) is given
+by
+g(ν) = −bT ν − f ∗ 0 (−AT ν) =
+{
+−bT ν ‖AT ν‖∗ ≤ 1
+−∞ otherwise.
+Entropy maximization
+Consider the entropy maximization problem
+minimize f0(x) = ∑n i=1 xi log xi
+subject to Ax ≼ b
+1T x = 1
+(5.13)
+where dom f0 = Rn ++. The conjugate of the negative entropy function u log u,
+with scalar variable u, is ev−1 (see example 3.21 on page 91). Since f0 is a sum of
+negative entropy functions of diﬀerent variables, we conclude that its conjugate is
+f ∗ 0 (y) =
+n∑
+i=1
+eyi −1,
+with dom f ∗ 0 = Rn. Using the result (5.11) above, the dual function of (5.13) is
+given by
+g(λ,ν) = −bT λ − ν −
+n∑
+i=1
+e−aT i λ−ν−1 = −bT λ − ν − e−ν−1 n∑
+i=1
+e−aT i λ
+where ai is the ith column of A.
+Minimum volume covering ellipsoid
+Consider the problem with variable X ∈ Sn,
+minimize f0(X) = log det X −1
+subject to aT i Xai ≤ 1, i = 1,...,m, (5.14)
+where dom f0 = Sn ++. The problem (5.14) has a simple geometric interpretation.
+With each X ∈ Sn ++ we associate the ellipsoid, centered at the origin,
+EX = {z | zT Xz ≤ 1}.
+The volume of this ellipsoid is proportional to
+(
+det X −1)1/2 , so the objective
+of (5.14) is, except for a constant and a factor of two, the logarithm of the volume
+
+--- PDF Page 237 ---
+5.2 The Lagrange dual problem 223
+of EX . The constraints of the problem (5.14) are that ai ∈ EX . Thus the prob-
+lem (5.14) is to determine the minimum volume ellipsoid, centered at the origin,
+that includes the points a1,...,am.
+The inequality constraints in problem (5.14) are aﬃne; they can be expressed
+as
+tr
+(
+(aiaT i )X ) ≤ 1.
+In example 3.23 (page 92) we found that the conjugate of f0 is
+f ∗ 0 (Y ) = log det(−Y )−1 − n,
+with dom f ∗ 0 = −Sn ++. Applying the result (5.11) above, the dual function for the
+problem (5.14) is given by
+g(λ) =
+{
+log det
+(∑m
+i=1 λiaiaT i ) − 1T λ + n ∑m i=1 λiaiaT i ≻ 0
+−∞ otherwise. (5.15)
+Thus, for any λ ≽ 0 with ∑m i=1 λiaiaT i ≻ 0, the number
+log det
+( m∑
+i=1
+λiaiaT i
+)
+− 1T λ + n
+is a lower bound on the optimal value of the problem (5.14).
+5.2 The Lagrange dual problem
+For each pair (λ,ν) with λ ≽ 0, the Lagrange dual function gives us a lower bound
+on the optimal value p⋆ of the optimization problem (5.1). Thus we have a lower
+bound that depends on some parameters λ, ν. A natural question is: What is the
+best lower bound that can be obtained from the Lagrange dual function?
+This leads to the optimization problem
+maximize g(λ,ν)
+subject to λ ≽ 0. (5.16)
+This problem is called the Lagrange dual problem associated with the problem (5.1).
+In this context the original problem (5.1) is sometimes called the primal problem.
+The term dual feasible, to describe a pair (λ,ν) with λ ≽ 0 and g(λ,ν) > −∞,
+now makes sense. It means, as the name implies, that (λ,ν) is feasible for the dual
+problem (5.16). We refer to (λ⋆,ν⋆) as dual optimal or optimal Lagrange multipliers
+if they are optimal for the problem (5.16).
+The Lagrange dual problem (5.16) is a convex optimization problem, since the
+objective to be maximized is concave and the constraint is convex. This is the case
+whether or not the primal problem (5.1) is convex.
+
+--- PDF Page 238 ---
+224 5 Duality
+5.2.1 Making dual constraints explicit
+The examples above show that it is not uncommon for the domain of the dual
+function,
+dom g = {(λ,ν) | g(λ,ν) > −∞},
+to have dimension smaller than m + p. In many cases we can identify the aﬃne
+hull of dom g, and describe it as a set of linear equality constraints. Roughly
+speaking, this means we can identify the equality constraints that are ‘hidden’ or
+‘implicit’ in the objective g of the dual problem (5.16). In this case we can form
+an equivalent problem, in which these equality constraints are given explicitly as
+constraints. The following examples demonstrate this idea.
+Lagrange dual of standard form LP
+On page 219 we found that the Lagrange dual function for the standard form LP
+minimize cT x
+subject to Ax = b
+x ≽ 0
+(5.17)
+is given by
+g(λ,ν) =
+{
+−bT ν AT ν − λ + c = 0
+−∞ otherwise.
+Strictly speaking, the Lagrange dual problem of the standard form LP is to maxi-
+mize this dual function g subject to λ ≽ 0, i.e.,
+maximize g(λ,ν) =
+{
+−bT ν AT ν − λ + c = 0
+−∞ otherwise
+subject to λ ≽ 0.
+(5.18)
+Here g is ﬁnite only when AT ν − λ + c = 0. We can form an equivalent problem
+by making these equality constraints explicit:
+maximize −bT ν
+subject to AT ν − λ + c = 0
+λ ≽ 0.
+(5.19)
+This problem, in turn, can be expressed as
+maximize −bT ν
+subject to AT ν + c ≽ 0, (5.20)
+which is an LP in inequality form.
+Note the subtle distinctions between these three problems. The Lagrange dual
+of the standard form LP (5.17) is the problem (5.18), which is equivalent to (but
+not the same as) the problems (5.19) and (5.20). With some abuse of terminology,
+we refer to the problem (5.19) or the problem (5.20) as the Lagrange dual of the
+standard form LP (5.17).
+
+--- PDF Page 239 ---
+5.2 The Lagrange dual problem 225
+Lagrange dual of inequality form LP
+In a similar way we can ﬁnd the Lagrange dual problem of a linear program in
+inequality form
+minimize cT x
+subject to Ax ≼ b. (5.21)
+The Lagrangian is
+L(x,λ) = cT x + λT (Ax − b) = −bT λ + (AT λ + c)T x,
+so the dual function is
+g(λ) = inf
+x
+L(x,λ) = −bT λ + inf
+x
+(AT λ + c)T x.
+The inﬁmum of a linear function is −∞, except in the special case when it is
+identically zero, so the dual function is
+g(λ) =
+{
+−bT λ AT λ + c = 0
+−∞ otherwise.
+The dual variable λ is dual feasible if λ ≽ 0 and AT λ + c = 0.
+The Lagrange dual of the LP (5.21) is to maximize g over all λ ≽ 0. Again
+we can reformulate this by explicitly including the dual feasibility conditions as
+constraints, as in
+maximize −bT λ
+subject to AT λ + c = 0
+λ ≽ 0,
+(5.22)
+which is an LP in standard form.
+Note the interesting symmetry between the standard and inequality form LPs
+and their duals: The dual of a standard form LP is an LP with only inequality
+constraints, and vice versa. One can also verify that the Lagrange dual of (5.22) is
+(equivalent to) the primal problem (5.21).
+5.2.2 Weak duality
+The optimal value of the Lagrange dual problem, which we denote d⋆, is, by def-
+inition, the best lower bound on p⋆ that can be obtained from the Lagrange dual
+function. In particular, we have the simple but important inequality
+d⋆ ≤ p⋆, (5.23)
+which holds even if the original problem is not convex. This property is called weak
+duality.
+The weak duality inequality (5.23) holds when d⋆ and p⋆ are inﬁnite. For
+example, if the primal problem is unbounded below, so that p⋆ = −∞, we must
+have d⋆ = −∞, i.e., the Lagrange dual problem is infeasible. Conversely, if the
+dual problem is unbounded above, so that d⋆ = ∞, we must have p⋆ = ∞, i.e., the
+primal problem is infeasible.
+
+--- PDF Page 240 ---
+226 5 Duality
+We refer to the diﬀerence p⋆ − d⋆ as the optimal duality gap of the original
+problem, since it gives the gap between the optimal value of the primal problem
+and the best (i.e., greatest) lower bound on it that can be obtained from the
+Lagrange dual function. The optimal duality gap is always nonnegative.
+The bound (5.23) can sometimes be used to ﬁnd a lower bound on the optimal
+value of a problem that is diﬃcult to solve, since the dual problem is always convex,
+and in many cases can be solved eﬃciently, to ﬁnd d⋆. As an example, consider
+the two-way partitioning problem (5.7) described on page 219. The dual problem
+is an SDP,
+maximize −1T ν
+subject to W + diag(ν) ≽ 0,
+with variable ν ∈ Rn. This problem can be solved eﬃciently, even for relatively
+large values of n, such as n = 1000. Its optimal value is a lower bound on the
+optimal value of the two-way partitioning problem, and is always at least as good
+as the lower bound (5.8) based on λmin(W ).
+5.2.3 Strong duality and Slater’s constraint qualiﬁcation
+If the equality
+d⋆ = p⋆ (5.24)
+holds, i.e., the optimal duality gap is zero, then we say that strong duality holds.
+This means that the best bound that can be obtained from the Lagrange dual
+function is tight.
+Strong duality does not, in general, hold. But if the primal problem (5.1) is
+convex, i.e., of the form
+minimize f0(x)
+subject to fi(x) ≤ 0, i = 1,...,m,
+Ax = b,
+(5.25)
+with f0,...,fm convex, we usually (but not always) have strong duality. There are
+many results that establish conditions on the problem, beyond convexity, under
+which strong duality holds. These conditions are called constraint qualiﬁcations.
+One simple constraint qualiﬁcation is Slater’s condition: There exists an x ∈
+relint D such that
+fi(x) < 0, i = 1,...,m, Ax = b. (5.26)
+Such a point is sometimes called strictly feasible, since the inequality constraints
+hold with strict inequalities. Slater’s theorem states that strong duality holds, if
+Slater’s condition holds (and the problem is convex).
+Slater’s condition can be reﬁned when some of the inequality constraint func-
+tions fi are aﬃne. If the ﬁrst k constraint functions f1,...,fk are aﬃne, then
+strong duality holds provided the following weaker condition holds: There exists
+an x ∈ relint D with
+fi(x) ≤ 0, i = 1,...,k, fi(x) < 0, i = k + 1,...,m, Ax = b. (5.27)
+
+--- PDF Page 241 ---
+5.2 The Lagrange dual problem 227
+In other words, the aﬃne inequalities do not need to hold with strict inequal-
+ity. Note that the reﬁned Slater condition (5.27) reduces to feasibility when the
+constraints are all linear equalities and inequalities, and dom f0 is open.
+Slater’s condition (and the reﬁnement (5.27)) not only implies strong duality
+for convex problems. It also implies that the dual optimal value is attained when
+d⋆ > −∞, i.e., there exists a dual feasible (λ⋆,ν⋆) with g(λ⋆,ν⋆) = d⋆ = p⋆. We
+will prove that strong duality obtains, when the primal problem is convex and
+Slater’s condition holds, in §5.3.2.
+5.2.4 Examples
+Least-squares solution of linear equations
+Recall the problem (5.5):
+minimize xT x
+subject to Ax = b.
+The associated dual problem is
+maximize −(1/4)νT AAT ν − bT ν,
+which is an unconstrained concave quadratic maximization problem.
+Slater’s condition is simply that the primal problem is feasible, so p⋆ = d⋆
+provided b ∈ R(A), i.e., p⋆ < ∞. In fact for this problem we always have strong
+duality, even when p⋆ = ∞. This is the case when b ⁄∈ R(A), so there is a z with
+AT z = 0, bT z ⁄= 0. It follows that the dual function is unbounded above along the
+line {tz | t ∈ R}, so d⋆ = ∞ as well.
+Lagrange dual of LP
+By the weaker form of Slater’s condition, we ﬁnd that strong duality holds for
+any LP (in standard or inequality form) provided the primal problem is feasible.
+Applying this result to the duals, we conclude that strong duality holds for LPs
+if the dual is feasible. This leaves only one possible situation in which strong
+duality for LPs can fail: both the primal and dual problems are infeasible. This
+pathological case can, in fact, occur; see exercise 5.23.
+Lagrange dual of QCQP
+We consider the QCQP
+minimize (1/2)xT P0x + qT 0 x + r0
+subject to (1/2)xT Pix + qT i x + ri ≤ 0, i = 1,...,m, (5.28)
+with P0 ∈ Sn ++, and Pi ∈ Sn +, i = 1,...,m. The Lagrangian is
+L(x,λ) = (1/2)xT P (λ)x + q(λ)T x + r(λ),
+where
+P (λ) = P0 +
+m∑
+i=1
+λiPi, q(λ) = q0 +
+m∑
+i=1
+λiqi, r(λ) = r0 +
+m∑
+i=1
+λiri.
+
+--- PDF Page 242 ---
+228 5 Duality
+It is possible to derive an expression for g(λ) for general λ, but it is quite compli-
+cated. If λ ≽ 0, however, we have P (λ) ≻ 0 and
+g(λ) = inf
+x
+L(x,λ) = −(1/2)q(λ)T P (λ)−1q(λ) + r(λ).
+We can therefore express the dual problem as
+maximize −(1/2)q(λ)T P (λ)−1q(λ) + r(λ)
+subject to λ ≽ 0. (5.29)
+The Slater condition says that strong duality between (5.29) and (5.28) holds if the
+quadratic inequality constraints are strictly feasible, i.e., there exists an x with
+(1/2)xT Pix + qT i x + ri < 0, i = 1,...,m.
+Entropy maximization
+Our next example is the entropy maximization problem (5.13):
+minimize ∑n i=1 xi log xi
+subject to Ax ≼ b
+1T x = 1,
+with domain D = Rn +. The Lagrange dual function was derived on page 222; the
+dual problem is
+maximize −bT λ − ν − e−ν−1 ∑n i=1 e−aT i λ
+subject to λ ≽ 0, (5.30)
+with variables λ ∈ Rm, ν ∈ R. The (weaker) Slater condition for (5.13) tells us
+that the optimal duality gap is zero if there exists an x ≻ 0 with Ax ≼ b and
+1T x = 1.
+We can simplify the dual problem (5.30) by maximizing over the dual variable
+ν analytically. For ﬁxed λ, the objective function is maximized when the derivative
+with respect to ν is zero, i.e.,
+ν = log
+n∑
+i=1
+e−aT i λ − 1.
+Substituting this optimal value of ν into the dual problem gives
+maximize −bT λ − log (∑n i=1 e−aT i λ )
+subject to λ ≽ 0,
+which is a geometric program (in convex form) with nonnegativity constraints.
+Minimum volume covering ellipsoid
+We consider the problem (5.14):
+minimize log det X −1
+subject to aT i Xai ≤ 1, i = 1,...,m,
+
+--- PDF Page 243 ---
+5.2 The Lagrange dual problem 229
+with domain D = Sn ++. The Lagrange dual function is given by (5.15), so the dual
+problem can be expressed as
+maximize log det
+(∑m
+i=1 λiaiaT i ) − 1T λ + n
+subject to λ ≽ 0 (5.31)
+where we take log det X = −∞ if X ⁄≻ 0.
+The (weaker) Slater condition for the problem (5.14) is that there exists an
+X ∈ Sn ++ with aT i Xai ≤ 1, for i = 1,...,m. This is always satisﬁed, so strong
+duality always obtains between (5.14) and the dual problem (5.31).
+A nonconvex quadratic problem with strong duality
+On rare occasions strong duality obtains for a nonconvex problem. As an important
+example, we consider the problem of minimizing a nonconvex quadratic function
+over the unit ball,
+minimize xT Ax + 2bT x
+subject to xT x ≤ 1, (5.32)
+where A ∈ Sn, A ⁄≽ 0, and b ∈ Rn. Since A ⁄≽ 0, this is not a convex problem. This
+problem is sometimes called the trust region problem, and arises in minimizing a
+second-order approximation of a function over the unit ball, which is the region in
+which the approximation is assumed to be approximately valid.
+The Lagrangian is
+L(x,λ) = xT Ax + 2bT x + λ(xT x − 1) = xT (A + λI)x + 2bT x − λ,
+so the dual function is given by
+g(λ) =
+{
+−bT (A + λI)†b − λ A + λI ≽ 0, b ∈ R(A + λI)
+−∞ otherwise,
+where (A + λI)† is the pseudo-inverse of A + λI. The Lagrange dual problem is
+thus
+maximize −bT (A + λI)†b − λ
+subject to A + λI ≽ 0, b ∈ R(A + λI), (5.33)
+with variable λ ∈ R. Although it is not obvious from this expression, this is a
+convex optimization problem. In fact, it is readily solved since it can be expressed
+as
+maximize − ∑n i=1(qT i b)2/(λi + λ) − λ
+subject to λ ≥ −λmin(A),
+where λi and qi are the eigenvalues and corresponding (orthonormal) eigenvectors
+of A, and we interpret (qT i b)2/0 as 0 if qT i b = 0 and as ∞ otherwise.
+Despite the fact that the original problem (5.32) is not convex, we always have
+zero optimal duality gap for this problem: The optimal values of (5.32) and (5.33)
+are always the same. In fact, a more general result holds: strong duality holds for
+any optimization problem with quadratic objective and one quadratic inequality
+constraint, provided Slater’s condition holds; see §B.1.
+
+--- PDF Page 244 ---
+230 5 Duality
+5.2.5 Mixed strategies for matrix games
+In this section we use strong duality to derive a basic result for zero-sum matrix
+games. We consider a game with two players. Player 1 makes a choice (or move)
+k ∈ {1,...,n}, and player 2 makes a choice l ∈ {1,...,m}. Player 1 then makes a
+payment of Pkl to player 2, where P ∈ Rn×m is the payoﬀ matrix for the game.
+The goal of player 1 is to make the payment as small as possible, while the goal of
+player 2 is to maximize it.
+The players use randomized or mixed strategies, which means that each player
+makes his or her choice randomly and independently of the other player’s choice,
+according to a probability distribution:
+prob(k = i) = ui, i = 1,...,n, prob(l = i) = vi, i = 1,...,m.
+Here u and v give the probability distributions of the choices of the two players,
+i.e., their associated strategies. The expected payoﬀ from player 1 to player 2 is
+then
+n∑
+k=1
+m∑
+l=1
+ukvlPkl = uT Pv.
+Player 1 wishes to choose u to minimize uT Pv, while player 2 wishes to choose v
+to maximize uT Pv.
+Let us ﬁrst analyze the game from the point of view of player 1, assuming her
+strategy u is known to player 2 (which clearly gives an advantage to player 2).
+Player 2 will choose v to maximize uT Pv, which results in the expected payoﬀ
+sup{uT Pv | v ≽ 0, 1T v = 1} = max
+i=1,...,m
+(P T u)i.
+The best thing player 1 can do is to choose u to minimize this worst-case payoﬀ to
+player 2, i.e., to choose a strategy u that solves the problem
+minimize maxi=1,...,m(P T u)i
+subject to u ≽ 0, 1T u = 1, (5.34)
+which is a piecewise-linear convex optimization problem. We will denote the opti-
+mal value of this problem as p⋆ 1. This is the smallest expected payoﬀ player 1 can
+arrange to have, assuming that player 2 knows the strategy of player 1, and plays
+to his own maximum advantage.
+In a similar way we can consider the situation in which v, the strategy of
+player 2, is known to player 1 (which gives an advantage to player 1). In this case
+player 1 chooses u to minimize uT Pv, which results in an expected payoﬀ of
+inf{uT Pv | u ≽ 0, 1T u = 1} = min
+i=1,...,n
+(Pv)i.
+Player 2 chooses v to maximize this, i.e., chooses a strategy v that solves the
+problem
+maximize mini=1,...,n(Pv)i
+subject to v ≽ 0, 1T v = 1, (5.35)
+
+--- PDF Page 245 ---
+5.2 The Lagrange dual problem 231
+which is another convex optimization problem, with piecewise-linear (concave) ob-
+jective. We will denote the optimal value of this problem as p⋆ 2. This is the largest
+expected payoﬀ player 2 can guarantee getting, assuming that player 1 knows the
+strategy of player 2.
+It is intuitively obvious that knowing your opponent’s strategy gives an advan-
+tage (or at least, cannot hurt), and indeed, it is easily shown that we always have
+p⋆ 1 ≥ p⋆ 2. We can interpret the diﬀerence, p⋆ 1 − p⋆ 2, which is nonnegative, as the
+advantage conferred on a player by knowing the opponent’s strategy.
+Using duality, we can establish a result that is at ﬁrst surprising: p⋆ 1 = p⋆ 2.
+In other words, in a matrix game with mixed strategies, there is no advantage to
+knowing your opponent’s strategy. We will establish this result by showing that
+the two problems (5.34) and (5.35) are Lagrange dual problems, for which strong
+duality obtains.
+We start by formulating (5.34) as an LP,
+minimize t
+subject to u ≽ 0, 1T u = 1
+P T u ≼ t1,
+with extra variable t ∈ R. Introducing the multiplier λ for P T u ≼ t1, µ for u ≽ 0,
+and ν for 1T u = 1, the Lagrangian is
+t + λT (P T u − t1) − µT u + ν(1 − 1T u) = ν + (1 − 1T λ)t + (Pλ − ν1 − µ)T u,
+so the dual function is
+g(λ,µ,ν) =
+{
+ν 1T λ = 1, Pλ − ν1 = µ
+−∞ otherwise.
+The dual problem is then
+maximize ν
+subject to λ ≽ 0, 1T λ = 1, µ ≽ 0
+Pλ − ν1 = µ.
+Eliminating µ we obtain the following Lagrange dual of (5.34):
+maximize ν
+subject to λ ≽ 0, 1T λ = 1
+Pλ ≽ ν1,
+with variables λ, ν. But this is clearly equivalent to (5.35). Since the LPs are
+feasible, we have strong duality; the optimal values of (5.34) and (5.35) are equal.
+
+--- PDF Page 246 ---
+232 5 Duality
+5.3 Geometric interpretation
+5.3.1 Weak and strong duality via set of values
+We can give a simple geometric interpretation of the dual function in terms of the
+set
+G = {(f1(x),...,fm(x),h1(x),...,hp(x),f0(x)) ∈ Rm × Rp × R | x ∈ D}, (5.36)
+which is the set of values taken on by the constraint and objective functions. The
+optimal value p⋆ of (5.1) is easily expressed in terms of G as
+p⋆ = inf{t | (u,v,t) ∈ G, u ≼ 0, v = 0}.
+To evaluate the dual function at (λ,ν), we minimize the aﬃne function
+(λ,ν, 1)T (u,v,t) =
+m∑
+i=1
+λiui +
+p∑
+i=1
+νivi + t
+over (u,v,t) ∈ G, i.e., we have
+g(λ,ν) = inf{(λ,ν, 1)T (u,v,t) | (u,v,t) ∈ G}.
+In particular, we see that if the inﬁmum is ﬁnite, then the inequality
+(λ,ν, 1)T (u,v,t) ≥ g(λ,ν)
+deﬁnes a supporting hyperplane to G. This is sometimes referred to as a nonvertical
+supporting hyperplane, because the last component of the normal vector is nonzero.
+Now suppose λ ≽ 0. Then, obviously, t ≥ (λ,ν, 1)T (u,v,t) if u ≼ 0 and v = 0.
+Therefore
+p⋆ = inf{t | (u,v,t) ∈ G, u ≼ 0, v = 0}
+≥ inf{(λ,ν, 1)T (u,v,t) | (u,v,t) ∈ G, u ≼ 0, v = 0}
+≥ inf{(λ,ν, 1)T (u,v,t) | (u,v,t) ∈ G}
+= g(λ,ν),
+i.e., we have weak duality. This interpretation is illustrated in ﬁgures 5.3 and 5.4,
+for a simple problem with one inequality constraint.
+Epigraph variation
+In this section we describe a variation on the geometric interpretation of duality in
+terms of G, which explains why strong duality obtains for (most) convex problems.
+We deﬁne the set A ⊆ Rm × Rp × R as
+A = G +
+(
+Rm + × {0} × R+ ) , (5.37)
+or, more explicitly,
+A = {(u,v,t) | ∃x ∈ D, fi(x) ≤ ui, i = 1,...,m,
+hi(x) = vi, i = 1,...,p, f0(x) ≤ t},
+
+--- PDF Page 247 ---
+5.3 Geometric interpretation 233
+G
+p⋆
+g(λ)
+λu + t = g(λ)
+t
+u
+Figure 5.3 Geometric interpretation of dual function and lower bound g(λ) ≤
+p⋆, for a problem with one (inequality) constraint. Given λ, we minimize
+(λ, 1)T (u,t) over G = {(f1(x),f0(x)) | x ∈ D}. This yields a supporting
+hyperplane with slope −λ. The intersection of this hyperplane with the
+u = 0 axis gives g(λ).
+G
+p⋆
+d⋆ λ1u + t = g(λ1)
+λ2u + t = g(λ2)
+λ⋆u + t = g(λ⋆)
+t
+u
+Figure 5.4 Supporting hyperplanes corresponding to three dual feasible val-
+ues of λ, including the optimum λ⋆. Strong duality does not hold; the
+optimal duality gap p⋆ − d⋆ is positive.
+
+--- PDF Page 248 ---
+234 5 Duality
+A
+(0,p⋆)
+(0,g(λ))
+λu + t = g(λ)
+t
+u
+Figure 5.5 Geometric interpretation of dual function and lower bound g(λ) ≤
+p⋆, for a problem with one (inequality) constraint. Given λ, we minimize
+(λ, 1)T (u,t) over A = {(u,t) | ∃x ∈ D, f0(x) ≤ t, f1(x) ≤ u}. This yields
+a supporting hyperplane with slope −λ. The intersection of this hyperplane
+with the u = 0 axis gives g(λ).
+We can think of A as a sort of epigraph form of G, since A includes all the points in
+G, as well as points that are ‘worse’, i.e., those with larger objective or inequality
+constraint function values.
+We can express the optimal value in terms of A as
+p⋆ = inf{t | (0, 0,t) ∈ A}.
+To evaluate the dual function at a point (λ,ν) with λ ≽ 0, we can minimize the
+aﬃne function (λ,ν, 1)T (u,v,t) over A: If λ ≽ 0, then
+g(λ,ν) = inf{(λ,ν, 1)T (u,v,t) | (u,v,t) ∈ A}.
+If the inﬁmum is ﬁnite, then
+(λ,ν, 1)T (u,v,t) ≥ g(λ,ν)
+deﬁnes a nonvertical supporting hyperplane to A.
+In particular, since (0, 0,p⋆) ∈ bd A, we have
+p⋆ = (λ,ν, 1)T (0, 0,p⋆) ≥ g(λ,ν), (5.38)
+the weak duality lower bound. Strong duality holds if and only if we have equality
+in (5.38) for some dual feasible (λ,ν), i.e., there exists a nonvertical supporting
+hyperplane to A at its boundary point (0, 0,p⋆).
+This second interpretation is illustrated in ﬁgure 5.5.
+5.3.2 Proof of strong duality under constraint qualiﬁcation
+In this section we prove that Slater’s constraint qualiﬁcation guarantees strong
+duality (and that the dual optimum is attained) for a convex problem. We consider
+
+--- PDF Page 249 ---
+5.3 Geometric interpretation 235
+the primal problem (5.25), with f0,...,fm convex, and assume Slater’s condition
+holds: There exists ˜x ∈ relint D with fi(˜x) < 0, i = 1,...,m, and A˜x = b. In
+order to simplify the proof, we make two additional assumptions: ﬁrst that D has
+nonempty interior (hence, relint D = int D) and second, that rank A = p. We
+assume that p⋆ is ﬁnite. (Since there is a feasible point, we can only have p⋆ = −∞
+or p⋆ ﬁnite; if p⋆ = −∞, then d⋆ = −∞ by weak duality.)
+The set A deﬁned in (5.37) is readily shown to be convex if the underlying
+problem is convex. We deﬁne a second convex set B as
+B = {(0, 0,s) ∈ Rm × Rp × R | s<p⋆}.
+The sets A and B do not intersect. To see this, suppose (u,v,t) ∈ A ∩ B. Since
+(u,v,t) ∈ B we have u = 0, v = 0, and t<p⋆. Since (u,v,t) ∈ A, there exists an x
+with fi(x) ≤ 0, i = 1,...,m, Ax − b = 0, and f0(x) ≤ t<p⋆, which is impossible
+since p⋆ is the optimal value of the primal problem.
+By the separating hyperplane theorem of §2.5.1 there exists (˜λ, ˜ν,µ) ⁄= 0 and α
+such that
+(u,v,t) ∈ A =⇒ ˜λT u + ˜νT v + µt ≥ α, (5.39)
+and
+(u,v,t) ∈ B =⇒ ˜λT u + ˜νT v + µt ≤ α. (5.40)
+From (5.39) we conclude that ˜λ ≽ 0 and µ ≥ 0. (Otherwise ˜λT u + µt is unbounded
+below over A, contradicting (5.39).) The condition (5.40) simply means that µt ≤ α
+for all t<p⋆, and hence, µp⋆ ≤ α. Together with (5.39) we conclude that for any
+x ∈ D,
+m∑
+i=1
+˜λifi(x) + ˜νT (Ax − b) + µf0(x) ≥ α ≥ µp⋆. (5.41)
+Assume that µ> 0. In that case we can divide (5.41) by µ to obtain
+L(x, ˜λ/µ, ˜ν/µ) ≥ p⋆
+for all x ∈ D, from which it follows, by minimizing over x, that g(λ,ν) ≥ p⋆, where
+we deﬁne
+λ = ˜λ/µ, ν = ˜ν/µ.
+By weak duality we have g(λ,ν) ≤ p⋆, so in fact g(λ,ν) = p⋆. This shows that
+strong duality holds, and that the dual optimum is attained, at least in the case
+when µ> 0.
+Now consider the case µ = 0. From (5.41), we conclude that for all x ∈ D,
+m∑
+i=1
+˜λifi(x) + ˜νT (Ax − b) ≥ 0. (5.42)
+Applying this to the point ˜x that satisﬁes the Slater condition, we have
+m∑
+i=1
+˜λifi(˜x) ≥ 0.
+
+--- PDF Page 250 ---
+236 5 Duality
+A
+B
+u
+t
+(˜u, ˜t)
+Figure 5.6 Illustration of strong duality proof, for a convex problem that sat-
+isﬁes Slater’s constraint qualiﬁcation. The set A is shown shaded, and the
+set B is the thick vertical line segment, not including the point (0,p⋆), shown
+as a small open circle. The two sets are convex and do not intersect, so they
+can be separated by a hyperplane. Slater’s constraint qualiﬁcation guaran-
+tees that any separating hyperplane must be nonvertical, since it must pass
+to the left of the point (˜u, ˜t) = (f1(˜x),f0(˜x)), where ˜x is strictly feasible.
+Since fi(˜x) < 0 and ˜λi ≥ 0, we conclude that ˜λ = 0. From (˜λ, ˜ν,µ) ⁄= 0 and ˜λ = 0, µ = 0, we conclude that ˜ν ⁄= 0. Then (5.42) implies that for all x ∈ D,
+˜νT (Ax − b) ≥ 0. But ˜x satisﬁes ˜νT (A˜x − b) = 0, and since ˜x ∈ int D, there are
+points in D with ˜νT (Ax − b) < 0 unless AT ˜ν = 0. This, of course, contradicts our
+assumption that rank A = p.
+The geometric idea behind the proof is illustrated in ﬁgure 5.6, for a simple
+problem with one inequality constraint. The hyperplane separating A and B deﬁnes
+a supporting hyperplane to A at (0,p⋆). Slater’s constraint qualiﬁcation is used
+to establish that the hyperplane must be nonvertical (i.e., has a normal vector of
+the form (λ⋆, 1)). (For a simple example of a convex problem with one inequality
+constraint for which strong duality fails, see exercise 5.21.)
+5.3.3 Multicriterion interpretation
+There is a natural connection between Lagrange duality for a problem without
+equality constraints,
+minimize f0(x)
+subject to fi(x) ≤ 0, i = 1,...,m, (5.43)
+
+--- PDF Page 251 ---
+5.4 Saddle-point interpretation 237
+and the scalarization method for the (unconstrained) multicriterion problem
+minimize (w.r.t. Rm+1 + ) F (x) = (f1(x),...,fm(x),f0(x)) (5.44)
+(see §4.7.4). In scalarization, we choose a positive vector ˜λ, and minimize the scalar
+function ˜λT F (x); any minimizer is guaranteed to be Pareto optimal. Since we can
+scale ˜λ by a positive constant, without aﬀecting the minimizers, we can, without
+loss of generality, take ˜λ = (λ, 1). Thus, in scalarization we minimize the function
+˜λT F (x) = f0(x) +
+m∑
+i=1
+λifi(x),
+which is exactly the Lagrangian for the problem (5.43).
+To establish that every Pareto optimal point of a convex multicriterion problem
+minimizes the function ˜λT F (x) for some nonnegative weight vector ˜λ, we considered
+the set A, deﬁned in (4.62),
+A = {t ∈ Rm+1 | ∃x ∈ D, fi(x) ≤ ti, i = 0,...,m},
+which is exactly the same as the set A deﬁned in (5.37), that arises in Lagrange dual-
+ity. Here too we constructed the required weight vector as a supporting hyperplane
+to the set, at an arbitrary Pareto optimal point. In multicriterion optimization,
+we interpret the components of the weight vector as giving the relative weights
+between the objective functions. When we ﬁx the last component of the weight
+vector (associated with f0) to be one, the other weights have the interpretation of
+the cost relative to f0, i.e., the cost relative to the objective.
+5.4 Saddle-point interpretation
+In this section we give several interpretations of Lagrange duality. The material of
+this section will not be used in the sequel.
+5.4.1 Max-min characterization of weak and strong duality
+It is possible to express the primal and the dual optimization problems in a form
+that is more symmetric. To simplify the discussion we assume there are no equality
+constraints; the results are easily extended to cover them.
+First note that
+sup
+λ≽0
+L(x,λ) = sup
+λ≽0
+(
+f0(x) +
+m∑
+i=1
+λifi(x)
+)
+=
+{ f0(x) fi(x) ≤ 0, i = 1,...,m
+∞ otherwise.
+
+--- PDF Page 252 ---
+238 5 Duality
+Indeed, suppose x is not feasible, and fi(x) > 0 for some i. Then supλ≽0 L(x,λ) =
+∞, as can be seen by choosing λj = 0, j ⁄= i, and λi → ∞. On the other
+hand, if fi(x) ≤ 0, i = 1,...,m, then the optimal choice of λ is λ = 0 and
+supλ≽0 L(x,λ) = f0(x). This means that we can express the optimal value of the
+primal problem as
+p⋆ = inf
+x
+sup
+λ≽0
+L(x,λ).
+By the deﬁnition of the dual function, we also have
+d⋆ = sup
+λ≽0
+inf
+x
+L(x,λ).
+Thus, weak duality can be expressed as the inequality
+sup
+λ≽0
+inf
+x
+L(x,λ) ≤ inf
+x
+sup
+λ≽0
+L(x,λ), (5.45)
+and strong duality as the equality
+sup
+λ≽0
+inf
+x
+L(x,λ) = inf
+x
+sup
+λ≽0
+L(x,λ).
+Strong duality means that the order of the minimization over x and the maximiza-
+tion over λ ≽ 0 can be switched without aﬀecting the result.
+In fact, the inequality (5.45) does not depend on any properties of L: We have
+sup
+z∈Z
+inf
+w∈W
+f (w,z) ≤ inf
+w∈W
+sup
+z∈Z
+f (w,z) (5.46)
+for any f : Rn ×Rm → R (and any W ⊆ Rn and Z ⊆ Rm). This general inequality
+is called the max-min inequality. When equality holds, i.e.,
+sup
+z∈Z
+inf
+w∈W
+f (w,z) = inf
+w∈W
+sup
+z∈Z
+f (w,z) (5.47)
+we say that f (and W and Z) satisfy the strong max-min property or the saddle-
+point property. Of course the strong max-min property holds only in special cases,
+for example, when f : Rn × Rm → R is the Lagrangian of a problem for which
+strong duality obtains, W = Rn, and Z = Rm + .
+5.4.2 Saddle-point interpretation
+We refer to a pair ˜w ∈ W , ˜z ∈ Z as a saddle-point for f (and W and Z) if
+f ( ˜w,z) ≤ f ( ˜w, ˜z) ≤ f (w, ˜z)
+for all w ∈ W and z ∈ Z. In other words, ˜w minimizes f (w, ˜z) (over w ∈ W ) and
+˜z maximizes f ( ˜w,z) (over z ∈ Z):
+f ( ˜w, ˜z) = inf
+w∈W
+f (w, ˜z), f ( ˜w, ˜z) = sup
+z∈Z
+f ( ˜w,z).
+
+--- PDF Page 253 ---
+5.4 Saddle-point interpretation 239
+This implies that the strong max-min property (5.47) holds, and that the common
+value is f ( ˜w, ˜z).
+Returning to our discussion of Lagrange duality, we see that if x⋆ and λ⋆ are
+primal and dual optimal points for a problem in which strong duality obtains, they
+form a saddle-point for the Lagrangian. The converse is also true: If (x,λ) is a
+saddle-point of the Lagrangian, then x is primal optimal, λ is dual optimal, and
+the optimal duality gap is zero.
+5.4.3 Game interpretation
+We can interpret the max-min inequality (5.46), the max-min equality (5.47), and
+the saddle-point property, in terms of a continuous zero-sum game. If the ﬁrst
+player chooses w ∈ W , and the second player selects z ∈ Z, then player 1 pays an
+amount f (w,z) to player 2. Player 1 therefore wants to minimize f , while player 2
+wants to maximize f . (The game is called continuous since the choices are vectors,
+and not discrete.)
+Suppose that player 1 makes his choice ﬁrst, and then player 2, after learning
+the choice of player 1, makes her selection. Player 2 wants to maximize the payoﬀ
+f (w,z), and so will choose z ∈ Z to maximize f (w,z). The resulting payoﬀ will
+be supz∈Z f (w,z), which depends on w, the choice of the ﬁrst player. (We assume
+here that the supremum is achieved; if not the optimal payoﬀ can be arbitrarily
+close to supz∈Z f (w,z).) Player 1 knows (or assumes) that player 2 will follow this
+strategy, and so will choose w ∈ W to make this worst-case payoﬀ to player 2 as
+small as possible. Thus player 1 chooses
+argmin
+w∈W
+sup
+z∈Z
+f (w,z),
+which results in the payoﬀ
+inf
+w∈W
+sup
+z∈Z
+f (w,z)
+from player 1 to player 2.
+Now suppose the order of play is reversed: Player 2 must choose z ∈ Z ﬁrst, and
+then player 1 chooses w ∈ W (with knowledge of z). Following a similar argument,
+if the players follow the optimal strategy, player 2 should choose z ∈ Z to maximize
+inf w∈W f (w,z), which results in the payoﬀ of
+sup
+z∈Z
+inf
+w∈W
+f (w,z)
+from player 1 to player 2.
+The max-min inequality (5.46) states the (intuitively obvious) fact that it is
+better for a player to go second, or more precisely, for a player to know his or her
+opponent’s choice before choosing. In other words, the payoﬀ to player 2 will be
+larger if player 1 must choose ﬁrst. When the saddle-point property (5.47) holds,
+there is no advantage to playing second.
+If ( ˜w, ˜z) is a saddle-point for f (and W and Z), then it is called a solution of
+the game; ˜w is called the optimal choice or strategy for player 1, and ˜z is called
+
+--- PDF Page 254 ---
+240 5 Duality
+the optimal choice or strategy for player 2. In this case there is no advantage to
+playing second.
+Now consider the special case where the payoﬀ function is the Lagrangian,
+W = Rn and Z = Rm + . Here player 1 chooses the primal variable x, while player 2
+chooses the dual variable λ ≽ 0. By the argument above, the optimal choice for
+player 2, if she must choose ﬁrst, is any λ⋆ which is dual optimal, which results
+in a payoﬀ to player 2 of d⋆. Conversely, if player 1 must choose ﬁrst, his optimal
+choice is any primal optimal x⋆, which results in a payoﬀ of p⋆.
+The optimal duality gap for the problem is exactly equal to the advantage
+aﬀorded the player who goes second, i.e., the player who has the advantage of
+knowing his or her opponent’s choice before choosing. If strong duality holds, then
+there is no advantage to the players of knowing their opponent’s choice.
+5.4.4 Price or tax interpretation
+Lagrange duality has an interesting economic interpretation. Suppose the variable
+x denotes how an enterprise operates and f0(x) denotes the cost of operating at
+x, i.e., −f0(x) is the proﬁt (say, in dollars) made at the operating condition x.
+Each constraint fi(x) ≤ 0 represents some limit, such as a limit on resources (e.g.,
+warehouse space, labor) or a regulatory limit (e.g., environmental). The operating
+condition that maximizes proﬁt while respecting the limits can be found by solving
+the problem
+minimize f0(x)
+subject to fi(x) ≤ 0, i = 1,...,m.
+The resulting optimal proﬁt is −p⋆.
+Now imagine a second scenario in which the limits can be violated, by paying an
+additional cost which is linear in the amount of violation, measured by fi. Thus the
+payment made by the enterprise for the ith limit or constraint is λifi(x). Payments
+are also made to the ﬁrm for constraints that are not tight; if fi(x) < 0, then λifi(x)
+represents a payment to the ﬁrm. The coeﬃcient λi has the interpretation of the
+price for violating fi(x) ≤ 0; its units are dollars per unit violation (as measured
+by fi). For the same price the enterprise can sell any ‘unused’ portion of the ith
+constraint. We assume λi ≥ 0, i.e., the ﬁrm must pay for violations (and receives
+income if a constraint is not tight).
+As an example, suppose the ﬁrst constraint in the original problem, f1(x) ≤
+0, represents a limit on warehouse space (say, in square meters). In this new
+arrangement, we open the possibility that the ﬁrm can rent extra warehouse space
+at a cost of λ1 dollars per square meter and also rent out unused space, at the same
+rate.
+The total cost to the ﬁrm, for operating condition x, and constraint prices
+λi, is L(x,λ) = f0(x) + ∑m i=1 λifi(x). The ﬁrm will obviously operate so as to
+minimize its total cost L(x,λ), which yields a cost g(λ). The dual function therefore
+represents the optimal cost to the ﬁrm, as a function of the constraint price vector
+λ. The optimal dual value, d⋆, is the optimal cost to the enterprise under the least
+favorable set of prices.
+
+--- PDF Page 255 ---
+5.5 Optimality conditions 241
+Using this interpretation we can paraphrase weak duality as follows: The opti-
+mal cost to the ﬁrm in the second scenario (in which constraint violations can be
+bought and sold) is less than or equal to the cost in the original situation (which
+has constraints that cannot be violated), even with the most unfavorable prices.
+This is obvious: If x⋆ is optimal in the ﬁrst scenario, then the operating cost of x⋆
+in the second scenario will be lower than f0(x⋆), since some income can be derived
+from the constraints that are not tight. The optimal duality gap is then the min-
+imum possible advantage to the enterprise of being allowed to pay for constraint
+violations (and receive payments for nontight constraints).
+Now suppose strong duality holds, and the dual optimum is attained. We can
+interpret a dual optimal λ⋆ as a set of prices for which there is no advantage to
+the ﬁrm in being allowed to pay for constraint violations (or receive payments for
+nontight constraints). For this reason a dual optimal λ⋆ is sometimes called a set
+of shadow prices for the original problem.
+5.5 Optimality conditions
+We remind the reader that we do not assume the problem (5.1) is convex, unless
+explicitly stated.
+5.5.1 Certiﬁcate of suboptimality and stopping criteria
+If we can ﬁnd a dual feasible (λ,ν), we establish a lower bound on the optimal value
+of the primal problem: p⋆ ≥ g(λ,ν). Thus a dual feasible point (λ,ν) provides a
+proof or certiﬁcate that p⋆ ≥ g(λ,ν). Strong duality means there exist arbitrarily
+good certiﬁcates.
+Dual feasible points allow us to bound how suboptimal a given feasible point
+is, without knowing the exact value of p⋆. Indeed, if x is primal feasible and (λ,ν)
+is dual feasible, then
+f0(x) − p⋆ ≤ f0(x) − g(λ,ν).
+In particular, this establishes that x is ǫ-suboptimal, with ǫ = f0(x) − g(λ,ν). (It
+also establishes that (λ,ν) is ǫ-suboptimal for the dual problem.)
+We refer to the gap between primal and dual objectives,
+f0(x) − g(λ,ν),
+as the duality gap associated with the primal feasible point x and dual feasible
+point (λ,ν). A primal dual feasible pair x, (λ,ν) localizes the optimal value of the
+primal (and dual) problems to an interval:
+p⋆ ∈ [g(λ,ν),f0(x)], d⋆ ∈ [g(λ,ν),f0(x)],
+the width of which is the duality gap.
+If the duality gap of the primal dual feasible pair x, (λ,ν) is zero, i.e., f0(x) =
+g(λ,ν), then x is primal optimal and (λ,ν) is dual optimal. We can think of (λ,ν)
+
+--- PDF Page 256 ---
+242 5 Duality
+as a certiﬁcate that proves x is optimal (and, similarly, we can think of x as a
+certiﬁcate that proves (λ,ν) is dual optimal).
+These observations can be used in optimization algorithms to provide nonheuris-
+tic stopping criteria. Suppose an algorithm produces a sequence of primal feasible
+x(k) and dual feasible (λ(k),ν(k)), for k = 1, 2,..., and ǫabs > 0 is a given required
+absolute accuracy. Then the stopping criterion (i.e., the condition for terminating
+the algorithm)
+f0(x(k)) − g(λ(k),ν(k)) ≤ ǫabs
+guarantees that when the algorithm terminates, x(k) is ǫabs-suboptimal. Indeed,
+(λ(k),ν(k)) is a certiﬁcate that proves it. (Of course strong duality must hold if
+this method is to work for arbitrarily small tolerances ǫabs.)
+A similar condition can be used to guarantee a given relative accuracy ǫrel > 0.
+If
+g(λ(k),ν(k)) > 0, f0(x(k)) − g(λ(k),ν(k)) g(λ(k),ν(k)) ≤ ǫrel
+holds, or
+f0(x(k)) < 0, f0(x(k)) − g(λ(k),ν(k)) −f0(x(k)) ≤ ǫrel
+holds, then p⋆ ⁄= 0 and the relative error
+f0(x(k)) − p⋆
+|p⋆|
+is guaranteed to be less than or equal to ǫrel.
+5.5.2 Complementary slackness
+Suppose that the primal and dual optimal values are attained and equal (so, in
+particular, strong duality holds). Let x⋆ be a primal optimal and (λ⋆,ν⋆) be a dual
+optimal point. This means that
+f0(x⋆) = g(λ⋆,ν⋆)
+= inf
+x
+(
+f0(x) +
+m∑
+i=1
+λ⋆ i fi(x) +
+p∑
+i=1
+ν⋆ i hi(x)
+)
+≤ f0(x⋆) +
+m∑
+i=1
+λ⋆ i fi(x⋆) +
+p∑
+i=1
+ν⋆ i hi(x⋆)
+≤ f0(x⋆).
+The ﬁrst line states that the optimal duality gap is zero, and the second line is
+the deﬁnition of the dual function. The third line follows since the inﬁmum of the
+Lagrangian over x is less than or equal to its value at x = x⋆. The last inequality
+follows from λ⋆ i ≥ 0, fi(x⋆) ≤ 0, i = 1,...,m, and hi(x⋆) = 0, i = 1,...,p. We
+conclude that the two inequalities in this chain hold with equality.
+
+--- PDF Page 257 ---
+5.5 Optimality conditions 243
+We can draw several interesting conclusions from this. For example, since the
+inequality in the third line is an equality, we conclude that x⋆ minimizes L(x,λ⋆,ν⋆)
+over x. (The Lagrangian L(x,λ⋆,ν⋆) can have other minimizers; x⋆ is simply a
+minimizer.)
+Another important conclusion is that
+m∑
+i=1
+λ⋆ i fi(x⋆) = 0.
+Since each term in this sum is nonpositive, we conclude that
+λ⋆ i fi(x⋆) = 0, i = 1,...,m. (5.48)
+This condition is known as complementary slackness; it holds for any primal opti-
+mal x⋆ and any dual optimal (λ⋆,ν⋆) (when strong duality holds). We can express
+the complementary slackness condition as
+λ⋆ i > 0 =⇒ fi(x⋆) = 0,
+or, equivalently,
+fi(x⋆) < 0 =⇒ λ⋆ i = 0.
+Roughly speaking, this means the ith optimal Lagrange multiplier is zero unless
+the ith constraint is active at the optimum.
+5.5.3 KKT optimality conditions
+We now assume that the functions f0,...,fm,h1,...,hp are diﬀerentiable (and
+therefore have open domains), but we make no assumptions yet about convexity.
+KKT conditions for nonconvex problems
+As above, let x⋆ and (λ⋆,ν⋆) be any primal and dual optimal points with zero
+duality gap. Since x⋆ minimizes L(x,λ⋆,ν⋆) over x, it follows that its gradient
+must vanish at x⋆, i.e.,
+∇f0(x⋆) +
+m∑
+i=1
+λ⋆ i ∇fi(x⋆) +
+p∑
+i=1
+ν⋆ i ∇hi(x⋆) = 0.
+Thus we have
+fi(x⋆) ≤ 0, i = 1,...,m
+hi(x⋆) = 0, i = 1,...,p
+λ⋆ i ≥ 0, i = 1,...,m
+λ⋆ i fi(x⋆) = 0, i = 1,...,m
+∇f0(x⋆) + ∑m i=1 λ⋆ i ∇fi(x⋆) + ∑p i=1 ν⋆ i ∇hi(x⋆) = 0,
+(5.49)
+which are called the Karush-Kuhn-Tucker (KKT) conditions.
+To summarize, for any optimization problem with diﬀerentiable objective and
+constraint functions for which strong duality obtains, any pair of primal and dual
+optimal points must satisfy the KKT conditions (5.49).
+
+--- PDF Page 258 ---
+244 5 Duality
+KKT conditions for convex problems
+When the primal problem is convex, the KKT conditions are also suﬃcient for the
+points to be primal and dual optimal. In other words, if fi are convex and hi are
+aﬃne, and ˜x, ˜λ, ˜ν are any points that satisfy the KKT conditions
+fi(˜x) ≤ 0, i = 1,...,m
+hi(˜x) = 0, i = 1,...,p
+˜λi ≥ 0, i = 1,...,m
+˜λifi(˜x) = 0, i = 1,...,m
+∇f0(˜x) + ∑m i=1 ˜λi∇fi(˜x) + ∑p i=1 ˜νi∇hi(˜x) = 0,
+then ˜x and (˜λ, ˜ν) are primal and dual optimal, with zero duality gap.
+To see this, note that the ﬁrst two conditions state that ˜x is primal feasible.
+Since ˜λi ≥ 0, L(x, ˜λ, ˜ν) is convex in x; the last KKT condition states that its
+gradient with respect to x vanishes at x = ˜x, so it follows that ˜x minimizes L(x, ˜λ, ˜ν)
+over x. From this we conclude that
+g(˜λ, ˜ν) = L(˜x, ˜λ, ˜ν)
+= f0(˜x) +
+m∑
+i=1
+˜λifi(˜x) +
+p∑
+i=1
+˜νihi(˜x)
+= f0(˜x),
+where in the last line we use hi(˜x) = 0 and ˜λifi(˜x) = 0. This shows that ˜x
+and (˜λ, ˜ν) have zero duality gap, and therefore are primal and dual optimal. In
+summary, for any convex optimization problem with diﬀerentiable objective and
+constraint functions, any points that satisfy the KKT conditions are primal and
+dual optimal, and have zero duality gap.
+If a convex optimization problem with diﬀerentiable objective and constraint
+functions satisﬁes Slater’s condition, then the KKT conditions provide necessary
+and suﬃcient conditions for optimality: Slater’s condition implies that the optimal
+duality gap is zero and the dual optimum is attained, so x is optimal if and only if
+there are (λ,ν) that, together with x, satisfy the KKT conditions.
+The KKT conditions play an important role in optimization. In a few special
+cases it is possible to solve the KKT conditions (and therefore, the optimization
+problem) analytically. More generally, many algorithms for convex optimization are
+conceived as, or can be interpreted as, methods for solving the KKT conditions.
+Example 5.1 Equality constrained convex quadratic minimization. We consider the
+problem
+minimize (1/2)xT Px + qT x + r
+subject to Ax = b, (5.50)
+where P ∈ Sn +. The KKT conditions for this problem are
+Ax⋆ = b, Px⋆ + q + AT ν⋆ = 0,
+which we can write as
+[
+P AT
+A 0
+][
+x⋆
+ν⋆
+]
+=
+[
+−q
+b
+]
+.
+
+--- PDF Page 259 ---
+5.5 Optimality conditions 245
+Solving this set of m + n equations in the m + n variables x⋆, ν⋆ gives the optimal
+primal and dual variables for (5.50).
+Example 5.2 Water-ﬁlling. We consider the convex optimization problem
+minimize −
+∑n
+i=1 log(αi + xi)
+subject to x ≽ 0, 1T x = 1,
+where αi > 0. This problem arises in information theory, in allocating power to a
+set of n communication channels. The variable xi represents the transmitter power
+allocated to the ith channel, and log(αi + xi) gives the capacity or communication
+rate of the channel, so the problem is to allocate a total power of one to the channels,
+in order to maximize the total communication rate.
+Introducing Lagrange multipliers λ⋆ ∈ Rn for the inequality constraints x⋆ ≽ 0,
+and a multiplier ν⋆ ∈ R for the equality constraint 1T x = 1, we obtain the KKT
+conditions
+x⋆ ≽ 0, 1T x⋆ = 1, λ⋆ ≽ 0, λ⋆ i x⋆ i = 0, i = 1,...,n,
+−1/(αi + x⋆ i ) − λ⋆ i + ν⋆ = 0, i = 1,...,n.
+We can directly solve these equations to ﬁnd x⋆, λ⋆, and ν⋆. We start by noting that
+λ⋆ acts as a slack variable in the last equation, so it can be eliminated, leaving
+x⋆ ≽ 0, 1T x⋆ = 1, x⋆ i (ν⋆ − 1/(αi + x⋆ i )) = 0, i = 1,...,n,
+ν⋆ ≥ 1/(αi + x⋆ i ), i = 1,...,n.
+If ν⋆ < 1/αi, this last condition can only hold if x⋆ i > 0, which by the third condition
+implies that ν⋆ = 1/(αi + x⋆ i ). Solving for x⋆ i , we conclude that x⋆ i = 1/ν⋆ − αi
+if ν⋆ < 1/αi. If ν⋆ ≥ 1/αi, then x⋆ i > 0 is impossible, because it would imply
+ν⋆ ≥ 1/αi > 1/(αi + x⋆ i ), which violates the complementary slackness condition.
+Therefore, x⋆ i = 0 if ν⋆ ≥ 1/αi. Thus we have
+x⋆ i =
+{
+1/ν⋆ − αi ν⋆ < 1/αi
+0 ν⋆ ≥ 1/αi,
+or, put more simply, x⋆ i = max {0, 1/ν⋆ − αi}. Substituting this expression for x⋆ i
+into the condition 1T x⋆ = 1 we obtain
+n∑
+i=1
+max{0, 1/ν⋆ − αi} = 1.
+The lefthand side is a piecewise-linear increasing function of 1/ν⋆, with breakpoints
+at αi, so the equation has a unique solution which is readily determined.
+This solution method is called water-ﬁlling for the following reason. We think of
+αi as the ground level above patch i, and then ﬂood the region with water to a
+depth 1/ν, as illustrated in ﬁgure 5.7. The total amount of water used is then∑n
+i=1 max{0, 1/ν⋆ − αi}. We then increase the ﬂood level until we have used a total
+amount of water equal to one. The depth of water above patch i is then the optimal
+value x⋆ i .
+
+--- PDF Page 260 ---
+246 5 Duality
+i
+1/ν⋆
+xi
+αi
+Figure 5.7 Illustration of water-ﬁlling algorithm. The height of each patch is
+given by αi. The region is ﬂooded to a level 1/ν⋆ which uses a total quantity
+of water equal to one. The height of the water (shown shaded) above each
+patch is the optimal value of x⋆ i .
+x1
+x2
+l
+w w
+Figure 5.8 Two blocks connected by springs to each other, and the left and
+right walls. The blocks have width w> 0, and cannot penetrate each other
+or the walls.
+5.5.4 Mechanics interpretation of KKT conditions
+The KKT conditions can be given a nice interpretation in mechanics (which indeed,
+was one of Lagrange’s primary motivations). We illustrate the idea with a simple
+example. The system shown in ﬁgure 5.8 consists of two blocks attached to each
+other, and to walls at the left and right, by three springs. The position of the
+blocks are given by x ∈ R2, where x1 is the displacement of the (middle of the) left
+block, and x2 is the displacement of the right block. The left wall is at position 0,
+and the right wall is at position l.
+The potential energy in the springs, as a function of the block positions, is given
+by
+f0(x1,x2) = 1 2 k1x2 1 + 1 2 k2(x2 − x1)2 + 1 2 k3(l − x2)2,
+where ki > 0 are the stiﬀness constants of the three springs. The equilibrium
+position x⋆ is the position that minimizes the potential energy subject to the in-
+equalities
+w/2 − x1 ≤ 0, w + x1 − x2 ≤ 0, w/2 − l + x2 ≤ 0. (5.51)
+
+--- PDF Page 261 ---
+5.5 Optimality conditions 247
+λ1 λ2
+k2(x2 − x1)k1x1
+λ2 λ3
+k3(l − x2)k2(x2 − x1)
+Figure 5.9 Force analysis of the block-spring system. The total force on
+each block, due to the springs and also to contact forces, must be zero. The
+Lagrange multipliers, shown on top, are the contact forces between the walls
+and blocks. The spring forces are shown at bottom.
+These constraints are called kinematic constraints, and express the fact that the
+blocks have width w > 0, and cannot penetrate each other or the walls. The
+equilibrium position is therefore given by the solution of the optimization problem
+minimize (1/2)
+(
+k1x2 1 + k2(x2 − x1)2 + k3(l − x2)2)
+subject to w/2 − x1 ≤ 0
+w + x1 − x2 ≤ 0
+w/2 − l + x2 ≤ 0,
+(5.52)
+which is a QP.
+With λ1, λ2, λ3 as Lagrange multipliers, the KKT conditions for this problem
+consist of the kinematic constraints (5.51), the nonnegativity constraints λi ≥ 0,
+the complementary slackness conditions
+λ1(w/2 − x1) = 0, λ2(w − x2 + x1) = 0, λ3(w/2 − l + x2) = 0, (5.53)
+and the zero gradient condition
+[
+k1x1 − k2(x2 − x1)
+k2(x2 − x1) − k3(l − x2)
+]
++ λ1
+[
+−1
+0
+]
++ λ2
+[
+1
+−1
+]
++ λ3
+[
+0
+1
+]
+= 0. (5.54)
+The equation (5.54) can be interpreted as the force balance equations for the two
+blocks, provided we interpret the Lagrange multipliers as contact forces that act
+between the walls and blocks, as illustrated in ﬁgure 5.9. The ﬁrst equation states
+that the sum of the forces on the ﬁrst block is zero: The term −k1x1 is the force
+exerted on the left block by the left spring, the term k2(x2 − x1) is the force exerted
+by the middle spring, λ1 is the force exerted by the left wall, and −λ2 is the force
+exerted by the right block. The contact forces must point away from the contact
+surface (as expressed by the constraints λ1 ≥ 0 and −λ2 ≤ 0), and are nonzero
+only when there is contact (as expressed by the ﬁrst two complementary slackness
+conditions (5.53)). In a similar way, the second equation in (5.54) is the force
+balance for the second block, and the last condition in (5.53) states that λ3 is zero
+unless the right block touches the wall.
+In this example, the potential energy and kinematic constraint functions are
+convex, and (the reﬁned form of) Slater’s constraint qualiﬁcation holds provided
+2w ≤ l, i.e., there is enough room between the walls to ﬁt the two blocks, so we
+can conclude that the energy formulation of the equilibrium given by (5.52), gives
+the same result as the force balance formulation, given by the KKT conditions.
+
+--- PDF Page 262 ---
+248 5 Duality
+5.5.5 Solving the primal problem via the dual
+We mentioned at the beginning of §5.5.3 that if strong duality holds and a dual
+optimal solution (λ⋆,ν⋆) exists, then any primal optimal point is also a minimizer
+of L(x,λ⋆,ν⋆). This fact sometimes allows us to compute a primal optimal solution
+from a dual optimal solution.
+More precisely, suppose we have strong duality and an optimal (λ⋆,ν⋆) is known.
+Suppose that the minimizer of L(x,λ⋆,ν⋆), i.e., the solution of
+minimize f0(x) + ∑m i=1 λ⋆ i fi(x) + ∑p i=1 ν⋆ i hi(x), (5.55)
+is unique. (For a convex problem this occurs, for example, if L(x,λ⋆,ν⋆) is a strictly
+convex function of x.) Then if the solution of (5.55) is primal feasible, it must be
+primal optimal; if it is not primal feasible, then no primal optimal point can exist,
+i.e., we can conclude that the primal optimum is not attained. This observation is
+interesting when the dual problem is easier to solve than the primal problem, for
+example, because it can be solved analytically, or has some special structure that
+can be exploited.
+Example 5.3 Entropy maximization. We consider the entropy maximization problem
+minimize f0(x) =
+∑n
+i=1 xi log xi
+subject to Ax ≼ b
+1T x = 1
+with domain Rn ++, and its dual problem
+maximize −bT λ − ν − e−ν−1 ∑n i=1 e−aT i λ
+subject to λ ≽ 0
+where ai are the columns of A (see pages 222 and 228). We assume that the weak
+form of Slater’s condition holds, i.e., there exists an x ≻ 0 with Ax ≼ b and 1T x = 1,
+so strong duality holds and an optimal solution (λ⋆,ν⋆) exists.
+Suppose we have solved the dual problem. The Lagrangian at (λ⋆,ν⋆) is
+L(x,λ⋆,ν⋆) =
+n∑
+i=1
+xi log xi + λ⋆T (Ax − b) + ν⋆(1T x − 1)
+which is strictly convex on D and bounded below, so it has a unique solution x⋆,
+given by
+x⋆ i = 1/ exp(aT i λ⋆ + ν⋆ + 1), i = 1,...,n.
+If x⋆ is primal feasible, it must be the optimal solution of the primal problem (5.13).
+If x⋆ is not primal feasible, then we can conclude that the primal optimum is not
+attained.
+Example 5.4 Minimizing a separable function subject to an equality constraint. We
+consider the problem
+minimize f0(x) =
+∑n
+i=1 fi(xi)
+subject to aT x = b,
+
+--- PDF Page 263 ---
+5.6 Perturbation and sensitivity analysis 249
+where a ∈ Rn, b ∈ R, and fi : R → R are diﬀerentiable and strictly convex. The
+objective function is called separable since it is a sum of functions of the individual
+variables x1,...,xn. We assume that the domain of f0 intersects the constraint set,
+i.e., there exists a point x0 ∈ dom f0 with aT x0 = b. This implies the problem has
+a unique optimal point x⋆.
+The Lagrangian is
+L(x,ν) =
+n∑
+i=1
+fi(xi) + ν(aT x − b) = −bν +
+n∑
+i=1
+(fi(xi) + νaixi),
+which is also separable, so the dual function is
+g(ν) = −bν + inf
+x
+( n∑
+i=1
+(fi(xi) + νaixi)
+)
+= −bν +
+n∑
+i=1
+inf
+xi
+(fi(xi) + νaixi)
+= −bν −
+n∑
+i=1
+f ∗ i (−νai).
+The dual problem is thus
+maximize −bν −
+∑n
+i=1 f ∗ i (−νai),
+with (scalar) variable ν ∈ R.
+Now suppose we have found an optimal dual variable ν⋆. (There are several simple
+methods for solving a convex problem with one scalar variable, such as the bisection
+method.) Since each fi is strictly convex, the function L(x,ν⋆) is strictly convex in
+x, and so has a unique minimizer ˜x. But we also know that x⋆ minimizes L(x,ν⋆),
+so we must have ˜x = x⋆. We can recover x⋆ from ∇xL(x,ν⋆) = 0, i.e., by solving the
+equations f ′ i (x⋆ i ) = −ν⋆ai.
+5.6 Perturbation and sensitivity analysis
+When strong duality obtains, the optimal dual variables give very useful informa-
+tion about the sensitivity of the optimal value with respect to perturbations of the
+constraints.
+5.6.1 The perturbed problem
+We consider the following perturbed version of the original optimization prob-
+lem (5.1):
+minimize f0(x)
+subject to fi(x) ≤ ui, i = 1,...,m
+hi(x) = vi, i = 1,...,p,
+(5.56)
+
+--- PDF Page 264 ---
+250 5 Duality
+with variable x ∈ Rn. This problem coincides with the original problem (5.1) when
+u = 0, v = 0. When ui is positive it means that we have relaxed the ith inequality
+constraint; when ui is negative, it means that we have tightened the constraint.
+Thus the perturbed problem (5.56) results from the original problem (5.1) by tight-
+ening or relaxing each inequality constraint by ui, and changing the righthand side
+of the equality constraints by vi.
+We deﬁne p⋆(u,v) as the optimal value of the perturbed problem (5.56):
+p⋆(u,v) = inf{f0(x) | ∃x ∈ D, fi(x) ≤ ui, i = 1,...,m,
+hi(x) = vi, i = 1,...,p}.
+We can have p⋆(u,v) = ∞, which corresponds to perturbations of the constraints
+that result in infeasibility. Note that p⋆(0, 0) = p⋆, the optimal value of the un-
+perturbed problem (5.1). (We hope this slight abuse of notation will cause no
+confusion.) Roughly speaking, the function p⋆ : Rm × Rp → R gives the optimal
+value of the problem as a function of perturbations to the righthand sides of the
+constraints.
+When the original problem is convex, the function p⋆ is a convex function of u
+and v; indeed, its epigraph is precisely the closure of the set A deﬁned in (5.37)
+(see exercise 5.32).
+5.6.2 A global inequality
+Now we assume that strong duality holds, and that the dual optimum is attained.
+(This is the case if the original problem is convex, and Slater’s condition is satisﬁed).
+Let (λ⋆,ν⋆) be optimal for the dual (5.16) of the unperturbed problem. Then for
+all u and v we have
+p⋆(u,v) ≥ p⋆(0, 0) − λ⋆T u − ν⋆T v. (5.57)
+To establish this inequality, suppose that x is any feasible point for the per-
+turbed problem, i.e., fi(x) ≤ ui for i = 1,...,m, and hi(x) = vi for i = 1,...,p.
+Then we have, by strong duality,
+p⋆(0, 0) = g(λ⋆,ν⋆) ≤ f0(x) +
+m∑
+i=1
+λ⋆ i fi(x) +
+p∑
+i=1
+ν⋆ i hi(x)
+≤ f0(x) + λ⋆T u + ν⋆T v.
+(The ﬁrst inequality follows from the deﬁnition of g(λ⋆,ν⋆); the second follows
+since λ⋆ ≽ 0.) We conclude that for any x feasible for the perturbed problem, we
+have
+f0(x) ≥ p⋆(0, 0) − λ⋆T u − ν⋆T v,
+from which (5.57) follows.
+Sensitivity interpretations
+When strong duality holds, various sensitivity interpretations of the optimal La-
+grange variables follow directly from the inequality (5.57). Some of the conclusions
+are:
+
+--- PDF Page 265 ---
+5.6 Perturbation and sensitivity analysis 251
+u
+p⋆(u)
+p⋆(0) − λ⋆u
+u = 0
+Figure 5.10 Optimal value p⋆(u) of a convex problem with one constraint
+f1(x) ≤ u, as a function of u. For u = 0, we have the original unperturbed
+problem; for u< 0 the constraint is tightened, and for u> 0 the constraint
+is loosened. The aﬃne function p⋆(0) − λ⋆u is a lower bound on p⋆.
+• If λ⋆ i is large and we tighten the ith constraint (i.e., choose ui < 0), then the
+optimal value p⋆(u,v) is guaranteed to increase greatly.
+• If ν⋆ i is large and positive and we take vi < 0, or if ν⋆ i is large and negative
+and we take vi > 0, then the optimal value p⋆(u,v) is guaranteed to increase
+greatly.
+• If λ⋆ i is small, and we loosen the ith constraint (ui > 0), then the optimal
+value p⋆(u,v) will not decrease too much.
+• If ν⋆ i is small and positive, and vi > 0, or if ν⋆ i is small and negative and
+vi < 0, then the optimal value p⋆(u,v) will not decrease too much.
+The inequality (5.57), and the conclusions listed above, give a lower bound on
+the perturbed optimal value, but no upper bound. For this reason the results are
+not symmetric with respect to loosening or tightening a constraint. For example,
+suppose that λ⋆ i is large, and we loosen the ith constraint a bit (i.e., take ui small
+and positive). In this case the inequality (5.57) is not useful; it does not, for
+example, imply that the optimal value will decrease considerably.
+The inequality (5.57) is illustrated in ﬁgure 5.10 for a convex problem with one
+inequality constraint. The inequality states that the aﬃne function p⋆(0) − λ⋆u is
+a lower bound on the convex function p⋆.
+5.6.3 Local sensitivity analysis
+Suppose now that p⋆(u,v) is diﬀerentiable at u = 0, v = 0. Then, provided strong
+duality holds, the optimal dual variables λ⋆, ν⋆ are related to the gradient of p⋆ at

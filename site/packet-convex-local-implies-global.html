@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Every Local Minimum in a Convex Problem Is Guaranteed to Be Global — Stanford EE364A (Convex Opt)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">Stanford EE364A (Convex Opt)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:ee364a-convex-local-global · boundary_constraint</div>
+      <h1>Why Every Local Minimum in a Convex Problem Is Guaranteed to Be Global</h1>
+      <p class="sd-lead">How can you be sure the bottom of the valley you found is the lowest point on the whole map?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> bowl, line, downhill, trap, bottom</p>
+        <p>On a hilly map, walking downhill can leave you stuck in a small trap while a deeper valley sits over the ridge. Inside a single smooth bowl, a straight line to any lower spot always stays inside the bowl and heads downhill. Therefore, once every nearby step goes uphill, you are at the true bottom.</p>
+        <p><strong>What flips the answer:</strong> If the map has even one second dimple or a forbidden wall cutting across the bowl, stopping downhill no longer proves you found the lowest point.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Formulating both the feasible region and the objective function as convex sets and functions removes all non-global traps.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Any straight line between a current point and a strictly better point stays feasible and slopes strictly downhill, so a point with no downhill neighbor cannot have any better point anywhere.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (boundary_constraint)</div><p>Non-convex search can burn unbounded time checking exponentially many starting points without ever knowing if a better valley hides elsewhere.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Dropping a marble inside a single smooth cereal bowl: wherever it stops rolling is guaranteed to be the lowest point in the entire bowl.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>Add a single non-convex bump or an excluded hole in the feasible floor, and a marble can stop at a false local bottom far above the true lowest point.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Pouring water into a single curved basin: the water settles at the unique lowest drain regardless of where you pour it.</p>
+        <p><strong>What the analogy does not preserve:</strong> A physical bowl is two-dimensional and easy to see, whereas real problems live in thousands of variables where proving bowl-shape requires algebra rather than sight.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A power grid operator chooses generator outputs to minimize quadratic fuel cost subject to linear transmission limits. Why do two engineers starting from completely different initial schedules converge to the exact same minimum cost?</p>
+        <p><strong>Same mechanism:</strong> Quadratic cost over linear limits forms a convex bowl with no false local traps.</p>
+        <p><strong>Strong answer:</strong> Shows that the objective is bowl-shaped and the linear limits keep every connecting line feasible, so any local optimum is globally optimal.</p>
+        <p><strong>Partial answer:</strong> Says the solver is reliable without citing convexity of both cost and feasible region.</p>
+        <p><strong>Misconception:</strong> Thinks running more random restarts is always necessary even for convex problems.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Convex set &amp; convex function</strong></td><td>A region containing every straight segment between its points, and a bowl-shaped surface lying below every chord.</td></tr><tr><td><strong>Global optimality certificate</strong></td><td>Proof that no feasible point anywhere can beat the current solution.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/ch04_convex_problems.txt</code> (SHA-256: <code>319a592a039c334e...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers convex optimization problems from Boyd &amp; Vandenberghe Ch. 4; discrete integer constraints break convexity.</p>
+        <ul><li><code>raw-material/sources/ch04_convex_problems.txt: Section 4.2 Convex optimization problems</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>Stanford EE364A: Convex Optimization I (Stephen Boyd)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

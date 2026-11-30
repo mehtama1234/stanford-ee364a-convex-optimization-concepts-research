@@ -1,0 +1,10 @@
+{
+  "title": "Stanford EE364A: Convex Optimization I (Stephen Boyd)",
+  "short_title": "Stanford EE364A (Convex Opt)",
+  "institution": "Stanford University",
+  "term": "2023\u20132026 Edition",
+  "official_url": "https://web.stanford.edu/class/ee364a/",
+  "hero_question": "When can you guarantee that a local downhill step finds the true global optimum?",
+  "hero_answer": "Convexity turns geometry into a certificate: every local valley is global, dual prices prove optimality, and barrier paths reach the boundary in polynomial steps.",
+  "source_count": 8
+}

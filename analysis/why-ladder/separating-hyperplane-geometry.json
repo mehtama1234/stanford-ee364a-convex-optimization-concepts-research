@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:ee364a-separating-hyperplane",
+  "title": "Why Disjoint Convex Shapes Can Always Be Split by a Flat Wall",
+  "kind": "textbook_chapter",
+  "provenance": {
+    "source": "raw-material/sources/ch01_02_convex_sets.txt",
+    "inspection_scope": "selected_sections_read",
+    "sha256": "c7bf0ccfc7fb09b38fe745c9654a7b0ac011c85ef7c40920e8290cf36917a19b"
+  },
+  "why_ladder": {
+    "what_changed": "The separating hyperplane theorem proves that any two non-overlapping convex sets admit a linear function that is smaller on one set than on the other.",
+    "why_it_helps": "Finding a flat dividing wall turns geometric separation and infeasibility into a single linear inequality certificate.",
+    "why_that_matters": "This geometric separation is the foundation of duality, support vector classifiers, and proving that no feasible solution exists.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Two non-overlapping convex islands on a flat lake can always have a straight rope stretched across the water between them without touching either shore.",
+    "disproof_test": "Curve one island into a C-shape surrounding the other, and no straight rope can separate them without crossing land."
+  },
+  "mml": {
+    "question_and_purpose": "When can you separate two groups of points with a single straight fence?",
+    "everyday_words": [
+      "shape",
+      "fence",
+      "touch",
+      "straight",
+      "wrap"
+    ],
+    "layer_1_plain_answer": "If two solid shapes never touch and neither shape bends inward to wrap around the other, you can always place a straight fence between them. Every point of the first shape stays on one side and every point of the second stays on the other. That straight fence also serves as proof that the two shapes never overlap.",
+    "answer_changing_condition": "If one shape curls around the other like a horseshoe, no straight fence can keep them on opposite sides.",
+    "familiar_situation": "Sliding a stiff sheet of cardboard cleanly between two apples sitting on a table without bruising either one.",
+    "what_analogy_does_not_preserve": "Physical apples have a visible gap, whereas in math two open convex sets can touch at a boundary point and still allow a separating plane.",
+    "transfer": {
+      "unfamiliar_puzzle": "A scheduler tries to prove that a set of linear resource budgets cannot all be met simultaneously. How can a single vector of shadow prices prove impossibility?",
+      "same_mechanism_note": "A separating plane between the reachable set and the target set produces a linear certificate of infeasibility."
+    },
+    "rubric": {
+      "strong": "Constructs a linear combination (separating plane) that is strictly positive on every reachable schedule yet negative on the required target, proving no overlap exists.",
+      "partial": "Tests several schedules and concludes none worked without giving a certificate.",
+      "misconception": "Assumes any two non-overlapping regions can be separated by a straight line regardless of shape."
+    },
+    "precise_terms": [
+      {
+        "term": "Separating hyperplane",
+        "plain_meaning": "A flat linear boundary putting one convex set on each side."
+      },
+      {
+        "term": "Supporting hyperplane",
+        "plain_meaning": "A flat wall touching a convex boundary point while keeping the entire set on one side."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/sources/ch01_02_convex_sets.txt: Chapter 2 Convex sets and separating hyperplanes"
+      ],
+      "evidence_boundaries": "Covers finite-dimensional Euclidean convex sets from Boyd & Vandenberghe Ch. 2.",
+      "verification_script": "none"
+    }
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

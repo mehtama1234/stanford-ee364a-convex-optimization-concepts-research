@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zero-GPU Lab — Stanford EE364A (Convex Opt)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">Stanford EE364A (Convex Opt)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">Deterministic Pure-Python Lab</div>
+      <h1>Zero-GPU Verification Experiments</h1>
+      <p class="sd-lead">Measured local reruns testing the core quantitative mechanisms behind Stanford EE364A (Convex Opt).</p>
+    </div>
+  </header>
+  <main class="sd-wrap"><section class="sd-section"><div class="sd-box">
+  <span class="sd-pill">boundary_constraint</span>
+  <h3>Experiment 1: Distinct Stopping Points From 5 Initializations</h3>
+  <p>From 5 spread starting points, the convex bowl converges to 1 unique global minimum (x=2.0), while the non-convex ripple traps descent in 4 distinct local minima.</p>
+  <svg class="sd-svg" viewBox="0 0 920 144" role="img" aria-label="Distinct Stopping Valleys Found Across 5 Starts (1 = unique global)">
+  <text x="16" y="24" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="currentColor">Distinct Stopping Valleys Found Across 5 Starts (1 = unique global)</text>
+  <g font-family="system-ui, sans-serif"><text x="16" y="62" font-size="13" fill="currentColor">Convex bowl (x-2)^2</text><rect x="270" y="44" width="125" height="24" rx="4" fill="#b54524"/><text x="405" y="61" font-size="13" font-weight="700" fill="currentColor">1 unique minimum</text><text x="16" y="106" font-size="13" fill="currentColor">Non-convex ripple</text><rect x="270" y="88" width="500" height="24" rx="4" fill="#5c534d"/><text x="780" y="105" font-size="13" font-weight="700" fill="currentColor">4 trapped valleys</text></g>
+</svg>
+</div><div class="sd-box">
+  <span class="sd-pill">information</span>
+  <h3>Experiment 2: Dual Lower Bound Closes Duality Gap to Zero at KKT Point</h3>
+  <p>Primal optimum is p*=2.00. A suboptimal price (lambda=0.5) certifies gap=1.125, while the KKT price (lambda*=2.0) hits g*=2.00 with gap=0.0000.</p>
+  <svg class="sd-svg" viewBox="0 0 920 188" role="img" aria-label="Primal Ceiling vs Dual Floor (gap = 0 proves exact optimality)">
+  <text x="16" y="24" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="currentColor">Primal Ceiling vs Dual Floor (gap = 0 proves exact optimality)</text>
+  <g font-family="system-ui, sans-serif"><text x="16" y="62" font-size="13" fill="currentColor">Primal optimal cost p*</text><rect x="270" y="44" width="500" height="24" rx="4" fill="#b54524"/><text x="780" y="61" font-size="13" font-weight="700" fill="currentColor">p* = 2.00</text><text x="16" y="106" font-size="13" fill="currentColor">Dual floor at KKT lambda*=2</text><rect x="270" y="88" width="500" height="24" rx="4" fill="#b54524"/><text x="780" y="105" font-size="13" font-weight="700" fill="currentColor">g* = 2.00 (gap 0.00)</text><text x="16" y="150" font-size="13" fill="currentColor">Dual floor at lambda=0.5</text><rect x="270" y="132" width="218" height="24" rx="4" fill="#5c534d"/><text x="498" y="149" font-size="13" font-weight="700" fill="currentColor">g = 0.88 (gap 1.12)</text></g>
+</svg>
+</div><div class="sd-box">
+  <span class="sd-pill">boundary_constraint</span>
+  <h3>Experiment 3: Log-Barrier Central Path Shrinks Gap Exactly as 1/t</h3>
+  <p>Increasing the barrier weight t by 10x shrinks the smooth interior solution&#x27;s distance to the hard boundary x=0 by exactly 10x (gap = m/t).</p>
+  <svg class="sd-svg" viewBox="0 0 920 232" role="img" aria-label="Optimality Gap m/t Along the Central Path (lower is better)">
+  <text x="16" y="24" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="currentColor">Optimality Gap m/t Along the Central Path (lower is better)</text>
+  <g font-family="system-ui, sans-serif"><text x="16" y="62" font-size="13" fill="currentColor">Barrier weight t = 1</text><rect x="270" y="44" width="500" height="24" rx="4" fill="#5c534d"/><text x="780" y="61" font-size="13" font-weight="700" fill="currentColor">x*(t) = gap = 1.0000</text><text x="16" y="106" font-size="13" fill="currentColor">Barrier weight t = 10</text><rect x="270" y="88" width="50" height="24" rx="4" fill="#5c534d"/><text x="330" y="105" font-size="13" font-weight="700" fill="currentColor">x*(t) = gap = 0.1000</text><text x="16" y="150" font-size="13" fill="currentColor">Barrier weight t = 100</text><rect x="270" y="132" width="8" height="24" rx="4" fill="#5c534d"/><text x="288" y="149" font-size="13" font-weight="700" fill="currentColor">x*(t) = gap = 0.0100</text><text x="16" y="194" font-size="13" fill="currentColor">Barrier weight t = 1000</text><rect x="270" y="176" width="8" height="24" rx="4" fill="#b54524"/><text x="288" y="193" font-size="13" font-weight="700" fill="currentColor">x*(t) = gap = 0.0010</text></g>
+</svg>
+</div></section></main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>Stanford EE364A: Convex Optimization I (Stephen Boyd)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

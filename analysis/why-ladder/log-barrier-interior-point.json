@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:ee364a-log-barrier-interior-point",
+  "title": "Why Smooth Barrier Walls Let Newton's Method Solve Hard-Constrained Problems",
+  "kind": "textbook_chapter",
+  "provenance": {
+    "source": "raw-material/sources/ch11_interior_point.txt",
+    "inspection_scope": "selected_sections_read",
+    "sha256": "a00ef294cd70f2d6b315781bd5bd1c46c2f965a98ba8cd2e2c693c7379c148bb"
+  },
+  "why_ladder": {
+    "what_changed": "Interior-point methods replace hard inequality walls with a smooth logarithmic barrier penalty weighted by 1/t and follow the central path as t increases.",
+    "why_it_helps": "Each fixed-t subproblem is smooth and unconstrained inside the feasible interior, allowing fast Newton steps while guaranteeing a duality gap of exactly m/t.",
+    "why_that_matters": "Hard inequality corners break smooth curvature methods, whereas a shrinking smooth barrier reaches the true boundary optimum in O(sqrt(m)) outer steps.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Guiding a ship into a narrow dock using soft rubber bumpers that gradually deflate as you pull closer, instead of slamming straight into the concrete pier.",
+    "disproof_test": "If you jump t from 1 to 10^9 in one giant leap instead of stepping smoothly along the central path, Newton's local bowl approximation breaks down and stalls."
+  },
+  "mml": {
+    "question_and_purpose": "How can a smooth downhill solver respect hard walls without crashing into sharp corners?",
+    "everyday_words": [
+      "wall",
+      "cushion",
+      "shrink",
+      "path",
+      "corner"
+    ],
+    "layer_1_plain_answer": "Hard walls create sharp corners where smooth downhill steps stall. Instead, line every wall with a gentle push-back cushion that grows infinite right at the edge. Find the smooth center, then shrink the cushion step by step along a smooth path until you settle right into the exact winning corner.",
+    "answer_changing_condition": "If you shrink the cushion all at once in a single jump, the surface becomes too sharp and smooth steps overshoot.",
+    "familiar_situation": "Parking a car by centering it in the lane first, then tightening closer to the curb as you slow down.",
+    "what_analogy_does_not_preserve": "Parking uses visual feedback, whereas the logarithmic barrier gives an exact closed-form guarantee that the remaining optimality gap equals the number of walls divided by the sharpness weight.",
+    "transfer": {
+      "unfamiliar_puzzle": "A portfolio optimizer must keep 500 asset weights non-negative while minimizing risk. Why does adding a shrinking log push-back term solve it reliably in ~30 Newton steps?",
+      "same_mechanism_note": "The smooth log barrier keeps every iterate strictly inside the feasible interior while driving the gap m/t exponentially toward zero."
+    },
+    "rubric": {
+      "strong": "Explains that the shrinking log barrier converts hard corners into smooth interior subproblems with an exact m/t gap guarantee.",
+      "partial": "Says the barrier keeps weights positive without explaining why shrinking it along a path converges to the true boundary optimum.",
+      "misconception": "Thinks the barrier permanently biases the final answer away from zero weights."
+    },
+    "precise_terms": [
+      {
+        "term": "Logarithmic barrier",
+        "plain_meaning": "A smooth penalty equal to -sum log(-f_i(x)) that repels iterates from inequality boundaries."
+      },
+      {
+        "term": "Central path",
+        "plain_meaning": "The smooth curve of barrier-optimal interior points converging to the exact constrained optimum as t grows."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/sources/ch11_interior_point.txt: Section 11.2–11.3 Logarithmic barrier and central path"
+      ],
+      "evidence_boundaries": "Covers barrier interior-point methods for convex problems with strictly feasible interior points from Boyd & Vandenberghe Ch. 11.",
+      "verification_script": "experiments/run_all.py"
+    }
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

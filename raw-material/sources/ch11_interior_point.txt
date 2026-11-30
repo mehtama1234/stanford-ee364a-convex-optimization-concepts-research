@@ -1,0 +1,1606 @@
+--- PDF Page 576 ---
+562 11 Interior-point methods
+constrained optimization problem, with twice diﬀerentiable objective, by reducing
+it to a sequence of linear equality constrained quadratic problems. Interior-point
+methods form the next level in the hierarchy: They solve an optimization problem
+with linear equality and inequality constraints by reducing it to a sequence of linear
+equality constrained problems.
+Examples
+Many problems are already in the form (11.1), and satisfy the assumption that the
+objective and constraint functions are twice diﬀerentiable. Obvious examples are
+LPs, QPs, QCQPs, and GPs in convex form; another example is linear inequality
+constrained entropy maximization,
+minimize ∑n i=1 xi log xi
+subject to Fx ≼ g
+Ax = b,
+with domain D = Rn ++.
+Many other problems do not have the required form (11.1), with twice diﬀeren-
+tiable objective and constraint functions, but can be reformulated in the required
+form. We have already seen many examples of this, such as the transformation of
+an unconstrained convex piecewise-linear minimization problem
+minimize maxi=1,...,m(aT i x + bi)
+(with nondiﬀerentiable objective), to the LP
+minimize t
+subject to aT i x + bi ≤ t, i = 1,...,m
+(which has twice diﬀerentiable objective and constraint functions).
+Other convex optimization problems, such as SOCPs and SDPs, are not readily
+recast in the required form, but can be handled by extensions of interior-point
+methods to problems with generalized inequalities, which we describe in §11.6.
+11.2 Logarithmic barrier function and central path
+Our goal is to approximately formulate the inequality constrained problem (11.1)
+as an equality constrained problem to which Newton’s method can be applied.
+Our ﬁrst step is to rewrite the problem (11.1), making the inequality constraints
+implicit in the objective:
+minimize f0(x) + ∑m i=1 I−(fi(x))
+subject to Ax = b, (11.3)
+where I− : R → R is the indicator function for the nonpositive reals,
+I−(u) =
+{ 0 u ≤ 0
+∞ u> 0.
+
+--- PDF Page 577 ---
+11.2 Logarithmic barrier function and central path 563
+u
+−3 −2 −1 0 1−5
+0
+5
+10
+Figure 11.1 The dashed lines show the function I−(u), and the solid curves
+show ˆI−(u) = −(1/t) log(−u), for t = 0.5, 1, 2. The curve for t = 2 gives
+the best approximation.
+The problem (11.3) has no inequality constraints, but its objective function is not
+(in general) diﬀerentiable, so Newton’s method cannot be applied.
+11.2.1 Logarithmic barrier
+The basic idea of the barrier method is to approximate the indicator function I−
+by the function
+ˆI−(u) = −(1/t) log(−u), dom ˆI− = −R++,
+where t > 0 is a parameter that sets the accuracy of the approximation. Like
+I−, the function ˆI− is convex and nondecreasing, and (by our convention) takes
+on the value ∞ for u > 0. Unlike I−, however, ˆI− is diﬀerentiable and closed:
+it increases to ∞ as u increases to 0. Figure 11.1 shows the function I−, and
+the approximation ˆI−, for several values of t. As t increases, the approximation
+becomes more accurate.
+Substituting ˆI− for I− in (11.3) gives the approximation
+minimize f0(x) + ∑m i=1 −(1/t) log(−fi(x))
+subject to Ax = b. (11.4)
+The objective here is convex, since −(1/t) log(−u) is convex and increasing in u,
+and diﬀerentiable. Assuming an appropriate closedness condition holds, Newton’s
+method can be used to solve it.
+The function
+φ(x) = −
+m∑
+i=1
+log(−fi(x)), (11.5)
+
+--- PDF Page 578 ---
+564 11 Interior-point methods
+with dom φ = {x ∈ Rn | fi(x) < 0, i = 1,...,m}, is called the logarithmic barrier
+or log barrier for the problem (11.1). Its domain is the set of points that satisfy
+the inequality constraints of (11.1) strictly. No matter what value the positive
+parameter t has, the logarithmic barrier grows without bound if fi(x) → 0, for
+any i.
+Of course, the problem (11.4) is only an approximation of the original prob-
+lem (11.3), so one question that arises immediately is how well a solution of (11.4)
+approximates a solution of the original problem (11.3). Intuition suggests, and we
+will soon conﬁrm, that the quality of the approximation improves as the parameter
+t grows.
+On the other hand, when the parameter t is large, the function f0 + (1/t)φ is
+diﬃcult to minimize by Newton’s method, since its Hessian varies rapidly near the
+boundary of the feasible set. We will see that this problem can be circumvented
+by solving a sequence of problems of the form (11.4), increasing the parameter t
+(and therefore the accuracy of the approximation) at each step, and starting each
+Newton minimization at the solution of the problem for the previous value of t.
+For future reference, we note that the gradient and Hessian of the logarithmic
+barrier function φ are given by
+∇φ(x) =
+m∑
+i=1
+1
+−fi(x) ∇fi(x),
+∇2φ(x) =
+m∑
+i=1
+1
+fi(x)2 ∇fi(x)∇fi(x)T +
+m∑
+i=1
+1
+−fi(x) ∇2fi(x)
+(see §A.4.2 and §A.4.4).
+11.2.2 Central path
+We now consider in more detail the minimization problem (11.4). It will simplify
+notation later on if we multiply the objective by t, and consider the equivalent
+problem
+minimize tf0(x) + φ(x)
+subject to Ax = b, (11.6)
+which has the same minimizers. We assume for now that the problem (11.6) can
+be solved via Newton’s method, and, in particular, that it has a unique solution
+for each t> 0. (We will discuss this assumption in more detail in §11.3.3.)
+For t> 0 we deﬁne x⋆(t) as the solution of (11.6). The central path associated
+with problem (11.1) is deﬁned as the set of points x⋆(t), t > 0, which we call
+the central points. Points on the central path are characterized by the following
+necessary and suﬃcient conditions: x⋆(t) is strictly feasible, i.e., satisﬁes
+Ax⋆(t) = b, fi(x⋆(t)) < 0, i = 1,...,m,
+and there exists a ˆν ∈ Rp such that
+0 = t∇f0(x⋆(t)) + ∇φ(x⋆(t)) + AT ˆν
+
+--- PDF Page 579 ---
+11.2 Logarithmic barrier function and central path 565
+= t∇f0(x⋆(t)) +
+m∑
+i=1
+1
+−fi(x⋆(t)) ∇fi(x⋆(t)) + AT ˆν (11.7)
+holds.
+Example 11.1 Inequality form linear programming. The logarithmic barrier function
+for an LP in inequality form,
+minimize cT x
+subject to Ax ≼ b, (11.8)
+is given by
+φ(x) = −
+m∑
+i=1
+log(bi − aT i x), dom φ = {x | Ax ≺ b},
+where aT 1 , . . . , aT m are the rows of A. The gradient and Hessian of the barrier function
+are
+∇φ(x) =
+m∑
+i=1
+1
+bi − aT i xai, ∇2φ(x) =
+m∑
+i=1
+1
+(bi − aT i x)2 aiaT i ,
+or, more compactly,
+∇φ(x) = AT d, ∇2φ(x) = AT diag(d)2A,
+where the elements of d ∈ Rm are given by di = 1/(bi − aT i x). Since x is strictly
+feasible, we have d ≻ 0, so the Hessian of φ is nonsingular if and only if A has rank n.
+The centrality condition (11.7) is
+tc +
+m∑
+i=1
+1
+bi − aT i xai = tc + AT d = 0. (11.9)
+We can give a simple geometric interpretation of the centrality condition. At a point
+x⋆(t) on the central path the gradient ∇φ(x⋆(t)), which is normal to the level set of φ
+through x⋆(t), must be parallel to −c. In other words, the hyperplane cT x = cT x⋆(t)
+is tangent to the level set of φ through x⋆(t). Figure 11.2 shows an example with
+m = 6 and n = 2.
+Dual points from central path
+From (11.7) we can derive an important property of the central path: Every central
+point yields a dual feasible point, and hence a lower bound on the optimal value
+p⋆. More speciﬁcally, deﬁne
+λ⋆ i (t) = − 1 tfi(x⋆(t)) , i = 1,...,m, ν⋆(t) = ˆν/t. (11.10)
+We claim that the pair λ⋆(t), ν⋆(t) is dual feasible.
+First, it is clear that λ⋆(t) ≻ 0 because fi(x⋆(t)) < 0, i = 1,...,m. By
+expressing the optimality conditions (11.7) as
+∇f0(x⋆(t)) +
+m∑
+i=1
+λ⋆ i (t)∇fi(x⋆(t)) + AT ν⋆(t) = 0,
+
+--- PDF Page 580 ---
+566 11 Interior-point methods
+c
+x⋆ x⋆(10)
+Figure 11.2 Central path for an LP with n = 2 and m = 6. The dashed
+curves show three contour lines of the logarithmic barrier function φ. The
+central path converges to the optimal point x⋆ as t → ∞. Also shown is the
+point on the central path with t = 10. The optimality condition (11.9) at
+this point can be veriﬁed geometrically: The line cT x = cT x⋆(10) is tangent
+to the contour line of φ through x⋆(10).
+we see that x⋆(t) minimizes the Lagrangian
+L(x,λ,ν) = f0(x) +
+m∑
+i=1
+λifi(x) + νT (Ax − b),
+for λ = λ⋆(t) and ν = ν⋆(t), which means that λ⋆(t), ν⋆(t) is a dual feasible pair.
+Therefore the dual function g(λ⋆(t),ν⋆(t)) is ﬁnite, and
+g(λ⋆(t),ν⋆(t)) = f0(x⋆(t)) +
+m∑
+i=1
+λ⋆ i (t)fi(x⋆(t)) + ν⋆(t)T (Ax⋆(t) − b)
+= f0(x⋆(t)) − m/t.
+In particular, the duality gap associated with x⋆(t) and the dual feasible pair λ⋆(t),
+ν⋆(t) is simply m/t. As an important consequence, we have
+f0(x⋆(t)) − p⋆ ≤ m/t,
+i.e., x⋆(t) is no more than m/t-suboptimal. This conﬁrms the intuitive idea that
+x⋆(t) converges to an optimal point as t → ∞.
+Example 11.2 Inequality form linear programming. The dual of the inequality form
+LP (11.8) is
+maximize −bT λ
+subject to AT λ + c = 0
+λ ≽ 0.
+From the optimality conditions (11.9), it is clear that
+λ⋆ i (t) = 1 t(bi − aT i x⋆(t)) , i = 1,...,m,
+
+--- PDF Page 581 ---
+11.2 Logarithmic barrier function and central path 567
+is dual feasible, with dual objective value
+−bT λ⋆(t) = cT x⋆(t) + (Ax⋆(t) − b)T λ⋆(t) = cT x⋆(t) − m/t.
+Interpretation via KKT conditions
+We can also interpret the central path conditions (11.7) as a continuous deformation
+of the KKT optimality conditions (11.2). A point x is equal to x⋆(t) if and only if
+there exists λ, ν such that
+Ax = b, fi(x) ≤ 0, i = 1,...,m
+λ ≽ 0
+∇f0(x) + ∑m i=1 λi∇fi(x) + AT ν = 0
+−λifi(x) = 1/t, i = 1,...,m.
+(11.11)
+The only diﬀerence between the KKT conditions (11.2) and the centrality condi-
+tions (11.11) is that the complementarity condition −λifi(x) = 0 is replaced by
+the condition −λifi(x) = 1/t. In particular, for large t, x⋆(t) and the associated
+dual point λ⋆(t), ν⋆(t) ‘almost’ satisfy the KKT optimality conditions for (11.1).
+Force ﬁeld interpretation
+We can give a simple mechanics interpretation of the central path in terms of
+potential forces acting on a particle in the strictly feasible set C. For simplicity we
+assume that there are no equality constraints.
+We associate with each constraint the force
+Fi(x) = −∇ (− log(−fi(x))) = 1 fi(x) ∇fi(x)
+acting on the particle when it is at position x. The potential associated with the
+total force ﬁeld generated by the constraints is the logarithmic barrier φ. As the
+particle moves toward the boundary of the feasible set, it is strongly repelled by
+the forces generated by the constraints.
+Now we imagine another force acting on the particle, given by
+F0(x) = −t∇f0(x),
+when the particle is at position x. This objective force ﬁeld acts to pull the particle
+in the negative gradient direction, i.e., toward smaller f0. The parameter t scales
+the objective force, relative to the constraint forces.
+The central point x⋆(t) is the point where the constraint forces exactly balance
+the objective force felt by the particle. As the parameter t increases, the particle is
+more strongly pulled toward the optimal point, but it is always trapped in C by the
+barrier potential, which becomes inﬁnite as the particle approaches the boundary.
+Example 11.3 Force ﬁeld interpretation for inequality form LP. The force ﬁeld asso-
+ciated with the ith constraint of the LP (11.8) is
+Fi(x) = −ai
+bi − aT i x.
+
+--- PDF Page 582 ---
+568 11 Interior-point methods
+−c
+−3c
+Figure 11.3 Force ﬁeld interpretation of central path. The central path is
+shown as the dashed curve. The two points x⋆(1) and x⋆(3) are shown as
+dots in the left and right plots, respectively. The objective force, which is
+equal to −c and −3c, respectively, is shown as a heavy arrow. The other
+arrows represent the constraint forces, which are given by an inverse-distance
+law. As the strength of the objective force varies, the equilibrium position
+of the particle traces out the central path.
+This force is in the direction of the inward pointing normal to the constraint plane
+Hi = {x | aT i x = bi}, and has magnitude inversely proportional to the distance to
+Hi, i.e.,
+‖Fi(x)‖2 = ‖ai‖2
+bi − aT i x = 1 dist(x, Hi) .
+In other words, each constraint hyperplane has an associated repulsive force, given
+by the inverse distance to the hyperplane.
+The term tcT x is the potential associated with a constant force −tc on the particle.
+This ‘objective force’ pushes the particle in the direction of low cost. Thus, x⋆(t)
+is the equilibrium position of the particle when it is subject to the inverse-distance
+constraint forces, and the objective force −tc. When t is very large, the particle is
+pushed almost to the optimal point. The strong objective force is balanced by the
+opposing constraint forces, which are large because we are near the feasible boundary.
+Figure 11.3 illustrates this interpretation for a small LP with n = 2 and m = 5. The
+lefthand plot shows x⋆(t) for t = 1, as well as the constraint forces acting on it, which
+balance the objective force. The righthand plot shows x⋆(t) and the associated forces
+for t = 3. The larger value of objective force moves the particle closer to the optimal
+point.
+11.3 The barrier method
+We have seen that the point x⋆(t) is m/t-suboptimal, and that a certiﬁcate of this
+accuracy is provided by the dual feasible pair λ⋆(t), ν⋆(t). This suggests a very
+straightforward method for solving the original problem (11.1) with a guaranteed
+speciﬁed accuracy ǫ: We simply take t = m/ǫ and solve the equality constrained
+
+--- PDF Page 583 ---
+11.3 The barrier method 569
+problem
+minimize (m/ǫ)f0(x) + φ(x)
+subject to Ax = b
+using Newton’s method. This method could be called the unconstrained minimiza-
+tion method, since it allows us to solve the inequality constrained problem (11.1) to
+a guaranteed accuracy by solving an unconstrained, or linearly constrained, prob-
+lem. Although this method can work well for small problems, good starting points,
+and moderate accuracy (i.e., ǫ not too small), it does not work well in other cases.
+As a result it is rarely, if ever, used.
+11.3.1 The barrier method
+A simple extension of the unconstrained minimization method does work well. It
+is based on solving a sequence of unconstrained (or linearly constrained) mini-
+mization problems, using the last point found as the starting point for the next
+unconstrained minimization problem. In other words, we compute x⋆(t) for a se-
+quence of increasing values of t, until t ≥ m/ǫ, which guarantees that we have an
+ǫ-suboptimal solution of the original problem. When the method was ﬁrst proposed
+by Fiacco and McCormick in the 1960s, it was called the sequential unconstrained
+minimization technique (SUMT). Today the method is usually called the barrier
+method or path-following method. A simple version of the method is as follows.
+Algorithm 11.1 Barrier method.
+given strictly feasible x, t := t(0) > 0, µ> 1, tolerance ǫ> 0.
+repeat
+1. Centering step.
+Compute x⋆(t) by minimizing tf0 + φ, subject to Ax = b, starting at x.
+2. Update. x := x⋆(t).
+3. Stopping criterion. quit if m/t<ǫ.
+4. Increase t. t := µt.
+At each iteration (except the ﬁrst one) we compute the central point x⋆(t) starting
+from the previously computed central point, and then increase t by a factor µ> 1.
+The algorithm can also return λ = λ⋆(t), and ν = ν⋆(t), a dual ǫ-suboptimal point,
+or certiﬁcate for x.
+We refer to each execution of step 1 as a centering step (since a central point
+is being computed) or an outer iteration, and to the ﬁrst centering step (the com-
+putation of x⋆(t(0))) as the initial centering step. (Thus the simple algorithm with
+t(0) = m/ǫ consists of only the initial centering step.) Although any method for
+linearly constrained minimization can be used in step 1, we will assume that New-
+ton’s method is used. We refer to the Newton iterations or steps executed during
+the centering step as inner iterations. At each inner step, we have a primal fea-
+sible point; we have a dual feasible point, however, only at the end of each outer
+(centering) step.
+
+--- PDF Page 584 ---
+570 11 Interior-point methods
+Accuracy of centering
+We should make some comments on the accuracy to which we solve the centering
+problems. Computing x⋆(t) exactly is not necessary since the central path has no
+signiﬁcance beyond the fact that it leads to a solution of the original problem as
+t → ∞; inexact centering will still yield a sequence of points x(k) that converges to
+an optimal point. Inexact centering, however, means that the points λ⋆(t), ν⋆(t),
+computed from (11.10), are not exactly dual feasible. This can be corrected by
+adding a correction term to the formula (11.10), which yields a dual feasible point
+provided the computed x is near the central path, i.e., x⋆(t) (see exercise 11.9).
+On the other hand, the cost of computing an extremely accurate minimizer of
+tf0 + φ, as compared to the cost of computing a good minimizer of tf0 + φ, is
+only marginally more, i.e., a few Newton steps at most. For this reason it is not
+unreasonable to assume exact centering.
+Choice of µ
+The choice of the parameter µ involves a trade-oﬀ in the number of inner and outer
+iterations required. If µ is small (i.e., near 1) then at each outer iteration t increases
+by a small factor. As a result the initial point for the Newton process, i.e., the
+previous iterate x, is a very good starting point, and the number of Newton steps
+needed to compute the next iterate is small. Thus for small µ we expect a small
+number of Newton steps per outer iteration, but of course a large number of outer
+iterations since each outer iteration reduces the gap by only a small amount. In
+this case the iterates (and indeed, the iterates of the inner iterations as well) closely
+follow the central path. This explains the alternate name path-following method.
+On the other hand if µ is large we have the opposite situation. After each
+outer iteration t increases a large amount, so the current iterate is probably not
+a very good approximation of the next iterate. Thus we expect many more inner
+iterations. This ‘aggressive’ updating of t results in fewer outer iterations, since the
+duality gap is reduced by the large factor µ at each outer iteration, but more inner
+iterations. With µ large, the iterates are widely separated on the central path; the
+inner iterates veer way oﬀ the central path.
+This trade-oﬀ in the choice of µ is conﬁrmed both in practice and, as we will
+see, in theory. In practice, small values of µ (i.e., near one) result in many outer
+iterations, with just a few Newton steps for each outer iteration. For µ in a fairly
+large range, from around 3 to 100 or so, the two eﬀects nearly cancel, so the total
+number of Newton steps remains approximately constant. This means that the
+choice of µ is not particularly critical; values from around 10 to 20 or so seem to
+work well. When the parameter µ is chosen to give the best worst-case bound on
+the total number of Newton steps required, values of µ near one are used.
+Choice of t(0)
+Another important issue is the choice of initial value of t. Here the trade-oﬀ is
+simple: If t(0) is chosen too large, the ﬁrst outer iteration will require too many it-
+erations. If t(0) is chosen too small, the algorithm will require extra outer iterations,
+and possibly too many inner iterations in the ﬁrst centering step.
+Since m/t(0) is the duality gap that will result from the ﬁrst centering step, one
+
+--- PDF Page 585 ---
+11.3 The barrier method 571
+reasonable choice is to choose t(0) so that m/t(0) is approximately of the same order
+as f0(x(0)) − p⋆, or µ times this amount. For example, if a dual feasible point λ,
+ν is known, with duality gap η = f0(x(0)) − g(λ,ν), then we can take t(0) = m/η.
+Thus, in the ﬁrst outer iteration we simply compute a pair with the same duality
+gap as the initial primal and dual feasible points.
+Another possibility is suggested by the central path condition (11.7). We can
+interpret
+inf
+ν
+‖‖‖t∇f0(x(0)) + ∇φ(x(0)) + AT ν ‖‖‖ 2 (11.12)
+as a measure for the deviation of x(0) from the point x⋆(t), and choose for t(0) the
+value that minimizes (11.12). (This value of t and ν can be found by solving a
+least-squares problem.)
+A variation on this approach uses an aﬃne-invariant measure of deviation be-
+tween x and x⋆(t) in place of the Euclidean norm. We choose t and ν that minimize
+α(t,ν) =
+(
+t∇f0(x(0)) + ∇φ(x(0)) + AT ν )T H −1 0 ( t∇f0(x(0)) + ∇φ(x(0)) + AT ν ) ,
+where
+H0 = t∇2f0(x(0)) + ∇2φ(x(0)).
+(It can be shown that inf ν α(t,ν) is the square of the Newton decrement of tf0 + φ
+at x(0).) Since α is a quadratic-over-linear function of ν and t, it is convex.
+Infeasible start Newton method
+In one variation on the barrier method, an infeasible start Newton method (de-
+scribed in §10.3) is used for the centering steps. Thus, the barrier method is ini-
+tialized with a point x(0) that satisﬁes x(0) ∈ dom f0 and fi(x(0)) < 0, i = 1,...,m,
+but not necessarily Ax(0) = b. Assuming the problem is strictly feasible, a full New-
+ton step is taken at some point during the ﬁrst centering step, and thereafter, the
+iterates are all primal feasible, and the algorithm coincides with the (standard)
+barrier method.
+11.3.2 Examples
+Linear programming in inequality form
+Our ﬁrst example is a small LP in inequality form,
+minimize cT x
+subject to Ax ≼ b
+with A ∈ R100×50. The data were generated randomly, in such a way that the
+problem is strictly primal and dual feasible, with optimal value p⋆ = 1.
+The initial point x(0) is on the central path, with a duality gap of 100. The
+barrier method is used to solve the problem, and terminated when the duality gap
+is less than 10−6. The centering problems are solved by Newton’s method with
+backtracking, using parameters α = 0.01, β = 0.5. The stopping criterion for
+
+--- PDF Page 586 ---
+572 11 Interior-point methods
+Newton iterations
+duality gap
+µ = 2µ = 50 µ = 150
+0 20 40 60 80
+10−6
+10−4
+10−2
+100
+102
+Figure 11.4 Progress of barrier method for a small LP, showing duality
+gap versus cumulative number of Newton steps. Three plots are shown,
+corresponding to three values of the parameter µ: 2, 50, and 150. In each
+case, we have approximately linear convergence of duality gap.
+Newton’s method is λ(x)2/2 ≤ 10−5, where λ(x) is the Newton decrement of the
+function tcT x + φ(x).
+The progress of the barrier method, for three values of the parameter µ, is
+shown in ﬁgure 11.4. The vertical axis shows the duality gap on a log scale. The
+horizontal axis shows the cumulative total number of inner iterations, i.e., Newton
+steps, which is the natural measure of computational eﬀort. Each of the plots has
+a staircase shape, with each stair associated with one outer iteration. The width of
+each stair tread (i.e., horizontal portion) is the number of Newton steps required
+for that outer iteration. The height of each stair riser (i.e., the vertical portion) is
+exactly equal to (a factor of) µ, since the duality gap is reduced by the factor µ at
+the end of each outer iteration.
+The plots illustrate several typical features of the barrier method. First of all,
+the method works very well, with approximately linear convergence of the duality
+gap. This is a consequence of the approximately constant number of Newton steps
+required to re-center, for each value of µ. For µ = 50 and µ = 150, the barrier
+method solves the problem with a total number of Newton steps between 35 and 40.
+The plots in ﬁgure 11.4 clearly show the trade-oﬀ in the choice of µ. For µ = 2,
+the treads are short; the number of Newton steps required to re-center is around 2
+or 3. But the risers are also short, since the duality gap reduction per outer iteration
+is only a factor of 2. At the other extreme, when µ = 150, the treads are longer,
+typically around 7 Newton steps, but the risers are also much larger, since the
+duality gap is reduced by the factor 150 in each outer iteration.
+The trade-oﬀ in choice of µ is further examined in ﬁgure 11.5. We use the
+barrier method to solve the LP, terminating when the duality gap is smaller than
+10−3, for 25 values of µ between 1.2 and 200. The plot shows the total number
+of Newton steps required to solve the problem, as a function of the parameter µ.
+
+--- PDF Page 587 ---
+11.3 The barrier method 573
+µ
+Newton iterations
+0 40 80 120 160 2000
+20
+40
+60
+80
+100
+120
+140
+Figure 11.5 Trade-oﬀ in the choice of the parameter µ, for a small LP. The
+vertical axis shows the total number of Newton steps required to reduce the
+duality gap from 100 to 10−3, and the horizontal axis shows µ. The plot
+shows the barrier method works well for values of µ larger than around 3,
+but is otherwise not sensitive to the value of µ.
+This plot shows that the barrier method performs very well for a wide range of
+values of µ, from around 3 to 200. As our intuition suggests, the total number of
+Newton steps rises when µ is too small, due to the larger number of outer iterations
+required. One interesting observation is that the total number of Newton steps does
+not vary much for values of µ larger than around 3. Thus, as µ increases over this
+range, the decrease in the number of outer iterations is oﬀset by an increase in
+the number of Newton steps per outer iteration. For even larger values of µ, the
+performance of the barrier method becomes less predictable (i.e., more dependent
+on the particular problem instance). Since the performance does not improve with
+larger values of µ, a good choice is in the range 10 – 100.
+Geometric programming
+We consider a geometric program in convex form,
+minimize log
+(∑K0
+k=1 exp(aT 0kx + b0k) )
+subject to log
+(∑Ki
+k=1 exp(aT ikx + bik) ) ≤ 0, i = 1,...,m,
+with variable x ∈ Rn, and associated logarithmic barrier
+φ(x) = −
+m∑
+i=1
+log
+(
+− log
+Ki∑
+k=1
+exp(aT ikx + bik)
+)
+.
+The problem instance we consider has n = 50 variables and m = 100 inequalities
+(like the small LP considered above). The objective and constraint functions all
+
+--- PDF Page 588 ---
+574 11 Interior-point methods
+Newton iterations
+duality gap
+µ = 2µ = 50µ = 150
+0 20 40 60 80 100 120
+10−6
+10−4
+10−2
+100
+102
+Figure 11.6 Progress of barrier method for a small GP, showing duality gap
+versus cumulative number of Newton steps. Again we have approximately
+linear convergence of duality gap.
+have Ki = 5 terms. The problem instance was generated randomly, in such a way
+that it is strictly primal and dual feasible, with optimal value one.
+We start with a point x(0) on the central path, with a duality gap of 100. The
+barrier method is used to solve the problem, with parameters µ = 2, µ = 50, and
+µ = 150, and terminated when the duality gap is less than 10−6. The centering
+problems are solved using Newton’s method, with the same parameter values as in
+the LP example, i.e., α = 0.01, β = 0.5, and stopping criterion λ(x)2/2 ≤ 10−5.
+Figure 11.6 shows the duality gap versus cumulative number of Newton steps.
+This plot is very similar to the plot for LP, shown in ﬁgure 11.4. In particular,
+we see an approximately constant number of Newton steps required per centering
+step, and therefore approximately linear convergence of the duality gap.
+The variation of the total number of Newton steps required to solve the problem,
+versus the parameter µ, is very similar to that in the LP example. For this GP,
+the total number of Newton steps required to reduce the duality gap below 10−3
+is around 30 (ranging from around 20 to 40 or so) for values of µ between 10 and
+200. So here, too, a good choice of µ is in the range 10 – 100.
+A family of standard form LPs
+In the examples above we examined the progress of the barrier method, in terms of
+duality gap versus cumulative number of Newton steps, for a randomly generated
+instance of an LP and a GP, with similar dimensions. The results for the two
+examples are remarkably similar; each shows approximately linear convergence of
+duality gap with the number of Newton steps. We also examined the variation in
+performance with the parameter µ, and found essentially the same results in the
+two cases. For µ above around 10, the barrier method performs very well, requiring
+around 30 Newton steps to bring the duality gap down from 102 to 10−6. In both
+
+--- PDF Page 589 ---
+11.3 The barrier method 575
+cases, the choice of µ hardly aﬀects the total number of Newton steps required
+(provided µ is larger than 10 or so).
+In this section we examine the performance of the barrier method as a function
+of the problem dimensions. We consider LPs in standard form,
+minimize cT x
+subject to Ax = b, x ≽ 0
+with A ∈ Rm×n, and explore the total number of Newton steps required as a
+function of the number of variables n and number of equality constraints m, for a
+family of randomly generated problem instances. We take n = 2m, i.e., twice as
+many variables as constraints.
+The problems were generated as follows. The elements of A are independent and
+identically distributed, with zero mean, unit variance normal distribution N (0, 1).
+We take b = Ax(0) where the elements of x(0) are independent, and uniformly
+distributed in [0, 1]. This ensures that the problem is strictly primal feasible, since
+x(0) ≻ 0 is feasible. To construct the cost vector c, we ﬁrst compute a vector
+z ∈ Rm with elements distributed according to N (0, 1) and a vector s ∈ Rn with
+elements from a uniform distribution on [0, 1]. We then take c = AT z + s. This
+guarantees that the problem is strictly dual feasible, since AT z ≺ c.
+The algorithm parameters we use are µ = 100, and the same parameters for the
+centering steps in the examples above: backtracking parameters α = 0.01, β = 0.5,
+and stopping criterion λ(x)2/2 ≤ 10−5. The initial point is on the central path
+with t(0) = 1 (i.e., gap n). The algorithm is terminated when the initial duality
+gap is reduced by a factor 104, i.e., after completing two outer iterations.
+Figure 11.7 shows the duality gap versus iteration number for three problem
+instances, with dimensions m = 50, m = 500, and m = 1000. The plots look very
+much like the others, with approximately linear convergence of the duality gap.
+The plots show a small increase in the number of Newton steps required as the
+problem size grows from 50 constraints (100 variables) to 1000 constraints (2000
+variables).
+To examine the eﬀect of problem size on the number of Newton steps required,
+we generate 100 problem instances for each of 20 values of m, ranging from m = 10
+to m = 1000. We solve each of these 2000 problems using the barrier method,
+noting the number of Newton steps required. The results are summarized in ﬁg-
+ure 11.8, which shows the mean and standard deviation in the number of Newton
+steps, for each value of m. The ﬁrst comment we make is that the standard de-
+viation is around 2 iterations, and appears to be approximately independent of
+problem size. Since the average number of steps required is near 25, this means
+that the number of Newton steps required varies only around ±10%.
+The plot shows that the number of Newton steps required grows only slightly,
+from around 21 to around 27, as the problem dimensions increase by a factor of
+100. This behavior is typical for the barrier method in general: The number of
+Newton steps required grows very slowly with problem dimensions, and is almost
+always around a few tens. Of course, the computational eﬀort to carry out one
+Newton step grows with the problem dimensions.
+
+--- PDF Page 590 ---
+576 11 Interior-point methods
+Newton iterations
+duality gap
+m = 50 m = 500
+m = 1000
+0 10 20 30 40 5010−4
+10−2
+100
+102
+104
+Figure 11.7 Progress of barrier method for three randomly generated stan-
+dard form LPs of diﬀerent dimensions, showing duality gap versus cumula-
+tive number of Newton steps. The number of variables in each problem is
+n = 2m. Here too we see approximately linear convergence of the duality
+gap, with a slight increase in the number of Newton steps required for the
+larger problems.
+m
+Newton iterations
+101 102 10315
+20
+25
+30
+35
+Figure 11.8 Average number of Newton steps required to solve 100 randomly
+generated LPs of diﬀerent dimensions, with n = 2m. Error bars show stan-
+dard deviation, around the average value, for each value of m. The growth
+in the number of Newton steps required, as the problem dimensions range
+over a 100 : 1 ratio, is very small.
+
+--- PDF Page 591 ---
+11.3 The barrier method 577
+11.3.3 Convergence analysis
+Convergence analysis for the barrier method is straightforward. Assuming that
+tf0 + φ can be minimized by Newton’s method for t = t(0), µt(0), µ2t(0),..., the
+duality gap after the initial centering step, and k additional centering steps, is
+m/(µkt(0)). Therefore the desired accuracy ǫ is achieved after exactly
+⌈ log(m/(ǫt(0)))
+log µ
+⌉
+(11.13)
+centering steps, plus the initial centering step.
+It follows that the barrier method works provided the centering problem (11.6)
+is solvable by Newton’s method, for t ≥ t(0). For the standard Newton method, it
+suﬃces that for t ≥ t(0), the function tf0 +φ satisﬁes the conditions given in §10.2.4,
+page 529: its initial sublevel set is closed, the associated inverse KKT matrix is
+bounded, and the Hessian satisﬁes a Lipschitz condition. (Another set of suﬃcient
+conditions, based on self-concordance, will be discussed in detail in §11.5.) If the
+infeasible start Newton method is used for centering, then the conditions listed
+in §10.3.3, page 536, are suﬃcient to guarantee convergence.
+Assuming that f0,...,fm are closed, a simple modiﬁcation of the original
+problem ensures that these conditions hold. By adding a constraint of the form
+‖x‖2 2 ≤ R2 to the problem, it follows that tf0 + φ is strongly convex, for every
+t ≥ 0; in particular convergence of Newton’s method, for the centering steps, is
+guaranteed. (See exercise 11.4.)
+While this analysis shows that the barrier method does converge, under reason-
+able assumptions, it does not address a basic question: As the parameter t increases,
+do the centering problems become more diﬃcult (and therefore take more and more
+iterations)? Numerical evidence suggests that for a wide variety of problems, this
+is not the case; the centering problems appear to require a nearly constant number
+of Newton steps to solve, even as t increases. We will see (in §11.5) that this issue
+can be resolved, for problems that satisfy certain self-concordance conditions.
+11.3.4 Newton step for modiﬁed KKT equations
+In the barrier method, the Newton step ∆xnt, and associated dual variable are
+given by the linear equations
+[
+t∇2f0(x) + ∇2φ(x) AT
+A 0
+][ ∆xnt
+νnt
+]
+= −
+[ t∇f0(x) + ∇φ(x)
+0
+]
+. (11.14)
+In this section we show how these Newton steps for the centering problem can be
+interpreted as Newton steps for directly solving the modiﬁed KKT equations
+∇f0(x) + ∑m i=1 λi∇fi(x) + AT ν = 0
+−λifi(x) = 1/t, i = 1,...,m
+Ax = b
+(11.15)
+in a particular way.
+
+--- PDF Page 592 ---
+578 11 Interior-point methods
+To solve the modiﬁed KKT equations (11.15), which is a set of n + p + m
+nonlinear equations in the n + p + m variables x, ν, and λ, we ﬁrst eliminate the
+variables λi, using λi = −1/(tfi(x)). This yields
+∇f0(x) +
+m∑
+i=1
+1
+−tfi(x) ∇fi(x) + AT ν = 0, Ax = b, (11.16)
+which is a set of n + p equations in the n + p variables x and ν.
+To ﬁnd the Newton step for solving the set of nonlinear equations (11.16),
+we form the Taylor approximation for the nonlinear term occurring in the ﬁrst
+equation. For v small, we have the Taylor approximation
+∇f0(x + v) +
+m∑
+i=1
+1
+−tfi(x + v) ∇fi(x + v)
+≈ ∇f0(x) +
+m∑
+i=1
+1
+−tfi(x) ∇fi(x) + ∇2f0(x)v
++
+m∑
+i=1
+1
+−tfi(x) ∇2fi(x)v +
+m∑
+i=1
+1
+tfi(x)2 ∇fi(x)∇fi(x)T v.
+The Newton step is obtained by replacing the nonlinear term in equation (11.16)
+by this Taylor approximation, which yields the linear equations
+Hv + AT ν = −g, Av = 0, (11.17)
+where
+H = ∇2f0(x) +
+m∑
+i=1
+1
+−tfi(x) ∇2fi(x) +
+m∑
+i=1
+1
+tfi(x)2 ∇fi(x)∇fi(x)T
+g = ∇f0(x) +
+m∑
+i=1
+1
+−tfi(x) ∇fi(x).
+Now we observe that
+H = ∇2f0(x) + (1/t)∇2φ(x), g = ∇f0(x) + (1/t)∇φ(x),
+so, from (11.14), the Newton steps ∆xnt and νnt in the barrier method centering
+step satisfy
+tH∆xnt + AT νnt = −tg, A∆xnt = 0.
+Comparing this with (11.17) shows that
+v = ∆xnt, ν = (1/t)νnt.
+This shows that the Newton step for the centering problem (11.6) can be inter-
+preted, after scaling the dual variable, as the Newton step for solving the modiﬁed
+KKT equations (11.16).
+In this approach, we ﬁrst eliminated the variable λ from the modiﬁed KKT
+equations, and then applied Newton’s method to solve the resulting set of equations.
+Another variation on this approach is to directly apply Newton’s method to the
+modiﬁed KKT equations, without ﬁrst eliminating λ. This method yields the so-
+called primal-dual search directions, discussed in §11.7.
+
+--- PDF Page 593 ---
+11.4 Feasibility and phase I methods 579
+11.4 Feasibility and phase I methods
+The barrier method requires a strictly feasible starting point x(0). When such a
+point is not known, the barrier method is preceded by a preliminary stage, called
+phase I, in which a strictly feasible point is computed (or the constraints are found
+to be infeasible). The strictly feasible point found during phase I is then used as
+the starting point for the barrier method, which is called the phase II stage. In
+this section we describe several phase I methods.
+11.4.1 Basic phase I method
+We consider a set of inequalities and equalities in the variables x ∈ Rn,
+fi(x) ≤ 0, i = 1,...,m, Ax = b, (11.18)
+where fi : Rn → R are convex, with continuous second derivatives. We assume
+that we are given a point x(0) ∈ dom f1 ∩ · · · ∩ dom fm, with Ax(0) = b.
+Our goal is to ﬁnd a strictly feasible solution of these inequalities and equalities,
+or determine that none exists. To do this we form the following optimization
+problem:
+minimize s
+subject to fi(x) ≤ s, i = 1,...,m
+Ax = b
+(11.19)
+in the variables x ∈ Rn, s ∈ R. The variable s can be interpreted as a bound on
+the maximum infeasibility of the inequalities; the goal is to drive the maximum
+infeasibility below zero.
+This problem is always strictly feasible, since we can choose x(0) as starting
+point for x, and for s, we can choose any number larger than maxi=1,...,m fi(x(0)).
+We can therefore apply the barrier method to solve the problem (11.19), which is
+called the phase I optimization problem associated with the inequality and equality
+system (11.19).
+We can distinguish three cases depending on the sign of the optimal value ¯p⋆
+of (11.19).
+1. If ¯p⋆ < 0, then (11.18) has a strictly feasible solution. Moreover if (x,s) is
+feasible for (11.19) with s< 0, then x satisﬁes fi(x) < 0. This means we do
+not need to solve the optimization problem (11.19) with high accuracy; we
+can terminate when s< 0.
+2. If ¯p⋆ > 0, then (11.18) is infeasible. As in case 1, we do not need to solve
+the phase I optimization problem (11.19) to high accuracy; we can terminate
+when a dual feasible point is found with positive dual objective (which proves
+that ¯p⋆ > 0). In this case, we can construct the alternative that proves (11.18)
+is infeasible from the dual feasible point.
+3. If ¯p⋆ = 0 and the minimum is attained at x⋆ and s⋆ = 0, then the set of
+inequalities is feasible, but not strictly feasible. If ¯p⋆ = 0 and the minimum
+is not attained, then the inequalities are infeasible.
+
+--- PDF Page 594 ---
+580 11 Interior-point methods
+In practice it is impossible to determine exactly that ¯p⋆ = 0. Instead, an
+optimization algorithm applied to (11.19) will terminate with the conclusion
+that |¯p⋆| < ǫ for some small, positive ǫ. This allows us to conclude that the
+inequalities fi(x) ≤ −ǫ are infeasible, while the inequalities fi(x) ≤ ǫ are
+feasible.
+Sum of infeasibilities
+There are many variations on the basic phase I method just described. One method
+is based on minimizing the sum of the infeasibilities, instead of the maximum
+infeasibility. We form the problem
+minimize 1T s
+subject to fi(x) ≤ si, i = 1,...,m
+Ax = b
+s ≽ 0.
+(11.20)
+For ﬁxed x, the optimal value of si is max{fi(x), 0}, so in this problem we are
+minimizing the sum of the infeasibilities. The optimal value of (11.20) is zero and
+achieved if and only if the original set of equalities and inequalities is feasible.
+This sum of infeasibilities phase I method has a very interesting property when
+the system of equalities and inequalities (11.19) is infeasible. In this case, the op-
+timal point for the phase I problem (11.20) often violates only a small number,
+say r, of the inequalities. Therefore, we have computed a point that satisﬁes many
+(m − r) of the inequalities, i.e., we have identiﬁed a large subset of inequalities
+that is feasible. In this case, the dual variables associated with the strictly satisﬁed
+inequalities are zero, so we have also proved infeasibility of a subset of the inequal-
+ities. This is more informative than ﬁnding that the m inequalities, together, are
+mutually infeasible. (This phenomenon is closely related to ℓ1-norm regularization,
+or basis pursuit, used to ﬁnd sparse approximate solutions; see §6.1.2 and §6.5.4).
+Example 11.4 Comparison of phase I methods. We apply two phase I methods to
+an infeasible set of inequalities Ax ≼ b with dimensions m = 100, n = 50. The ﬁrst
+method is the basic phase I method
+minimize s
+subject to Ax ≼ b + 1s,
+which minimizes the maximum infeasibility. The second method minimizes the sum
+of the infeasibilities, i.e., solves the LP
+minimize 1T s
+subject to Ax ≼ b + s
+s ≽ 0.
+Figure 11.9 shows the distributions of the infeasibilities bi − aT i x for these two values
+of x, denoted xmax and xsum, respectively. The point xmax satisﬁes 39 of the 100
+inequalities, whereas the point xsum satisﬁes 79 of the inequalities.
+
+--- PDF Page 595 ---
+11.4 Feasibility and phase I methods 581
+replacemen 
+bi − aT i xmax
+number
+−1 −0.5 0 0.5 1 1.50
+10
+20
+30
+40
+50
+60
+number
+−1 −0.5 0 0.5 1 1.50
+10
+20
+30
+40
+50
+60
+bi − aT i xsum
+Figure 11.9 Distributions of the infeasibilities bi − aT i x for an infeasible set
+of 100 inequalities aT i x ≤ bi, with 50 variables. The vector xmax used in
+the left plot was obtained by the basic phase I algorithm. It satisﬁes 39
+of the 100 inequalities. In the right plot the vector xsum was obtained by
+minimizing the sum of the infeasibilities. This vector satisﬁes 79 of the 100
+inequalities.
+Termination near the phase II central path
+A simple variation on the basic phase I method, using the barrier method, has
+the property that (when the equalities and inequalities are strictly feasible) the
+central path for the phase I problem intersects the central path for the original
+optimization problem (11.1).
+We assume a point x(0) ∈ D = dom f0 ∩ dom f1 ∩ · · · ∩ dom fm, with Ax(0) = b
+is given. We form the phase I optimization problem
+minimize s
+subject to fi(x) ≤ s, i = 1,...,m
+f0(x) ≤ M
+Ax = b,
+(11.21)
+where M is a constant chosen to be larger than max{f0(x(0)),p⋆}.
+We assume now that the original problem (11.1) is strictly feasible, so the
+optimal value ¯p⋆ of (11.21) is negative. The central path of (11.21) is characterized
+by
+m∑
+i=1
+1
+s − fi(x) = ¯t, 1 M − f0(x) ∇f0(x) +
+m∑
+i=1
+1
+s − fi(x) ∇fi(x) + AT ν = 0,
+where ¯t is the parameter. If (x,s) is on the central path and s = 0, then x and ν
+satisfy
+t∇f0(x) +
+m∑
+i=1
+1
+−fi(x) ∇fi(x) + AT ν = 0
+for t = 1/(M − f0(x)). This means that x is on the central path for the original
+
+--- PDF Page 596 ---
+582 11 Interior-point methods
+optimization problem (11.1), with associated duality gap
+m(M − f0(x)) ≤ m(M − p⋆). (11.22)
+11.4.2 Phase I via infeasible start Newton method
+We can also carry out the phase I stage using an infeasible start Newton method,
+applied to a modiﬁed version of the original problem
+minimize f0(x)
+subject to fi(x) ≤ 0, i = 1,...,m
+Ax = b.
+We ﬁrst express the problem in the (obviously equivalent) form
+minimize f0(x)
+subject to fi(x) ≤ s, i = 1,...,m
+Ax = b, s = 0,
+with the additional variable s ∈ R. To start the barrier method, we use an infeasible
+start Newton method to solve
+minimize t(0)f0(x) − ∑m i=1 log(s − fi(x))
+subject to Ax = b, s = 0.
+This can be initialized with any x ∈ D, and any s > maxi fi(x). Provided the
+problem is strictly feasible, the infeasible start Newton method will eventually
+take an undamped step, and thereafter we will have s = 0, i.e., x strictly feasible.
+The same trick can be applied if a point in D, the common domain of the
+functions, is not known. We simply apply the infeasible start Newton method to
+the problem
+minimize t(0)f0(x + z0) − ∑m i=1 log(s − fi(x + zi))
+subject to Ax = b, s = 0, z0 = 0, ..., zm = 0
+with variables x, z0,...,zm, and s ∈ R. We initialize zi so that x + zi ∈ dom fi.
+The main disadvantage of this approach to the phase I problem is that there is
+no good stopping criterion when the problem is infeasible; the residual simply fails
+to converge to zero.
+11.4.3 Examples
+We consider a family of linear feasibility problems,
+Ax ≼ b(γ)
+where A ∈ R50×20 and b(γ) = b + γ∆b. The problem data are chosen so that the
+inequalities are strictly feasible for γ > 0 and infeasible for γ < 0. For γ = 0 the
+problem is feasible but not strictly feasible.
+
+--- PDF Page 597 ---
+11.4 Feasibility and phase I methods 583
+Figure 11.10 shows the total number of Newton steps required to ﬁnd a strictly
+feasible point, or a certiﬁcate of infeasibility, for 40 values of γ in [−1, 1]. We use
+the basic phase I method of §11.4.1, i.e., for each value of γ, we form the LP
+minimize s
+subject to Ax ≼ b(γ) + s1.
+The barrier method is used with µ = 10, and starting point x = 0, s = − mini bi(γ)+
+1. The method terminates when a point (x,s) with s < 0 is found, or a feasible
+solution z of the dual problem
+maximize −b(γ)T z
+subject to AT z = 0
+1T z = 1
+z ≽ 0
+is found with −b(γ)T z > 0.
+The plot shows that when the inequalities are feasible, with some margin, it
+takes around 25 Newton steps to produce a strictly feasible point. Conversely,
+when the inequalities are infeasible, again with some margin, it takes around 35
+steps to produce a certiﬁcate proving infeasibility. The phase I eﬀort increases as
+the set of inequalities approaches the boundary between feasible and infeasible,
+i.e., γ near zero. When γ is very near zero, so the inequalities are very near the
+boundary between feasible and infeasible, the number of steps grows substantially.
+Figure 11.11 shows the total number of Newton steps required for values of γ
+near zero. The plots show an approximately logarithmic increase in the number
+of steps required to detect feasibility, or prove infeasibility, for problems very near
+the boundary between feasible and infeasible.
+This example is typical: The cost of solving a set of convex inequalities and
+linear equalities using the barrier method is modest, and approximately constant,
+as long as the problem is not very close to the boundary between feasibility and
+infeasibility. When the problem is very close to the boundary, the number of
+Newton steps required to ﬁnd a strictly feasible point or produce a certiﬁcate
+of infeasibility grows. When the problem is exactly on the boundary between
+strictly feasible and infeasible, for example, feasible but not strictly feasible, the
+cost becomes inﬁnite.
+Feasibility using infeasible start Newton method
+We also solve the same set of feasibility problems using the infeasible start Newton
+method, applied to the problem
+minimize − ∑m i=1 log si
+subject to Ax + s = b(γ).
+We use backtracking parameters α = 0.01, β = 0.9, and initialize with x(0) = 0,
+s(0) = 1, ν(0) = 0. We consider only feasible problems (i.e., γ > 0) and terminate
+once a feasible point is found. (We do not consider infeasible problems, since in
+that case the residual simply converges to a positive number.) Figure 11.12 shows
+the number of Newton steps required to ﬁnd a feasible point, as a function of γ.
+
+--- PDF Page 598 ---
+584 11 Interior-point methods
+γ
+Newton iterations
+Infeasible Feasible
+−1 −0.5 0 0.5 10
+20
+40
+60
+80
+100
+Figure 11.10 Number of Newton iterations required to detect feasibility or
+infeasibility of a set of linear inequalities Ax ≼ b + γ∆b parametrized by
+γ ∈ R. The inequalities are strictly feasible for γ > 0, and infeasible for
+γ < 0. For γ larger than around 0.2, about 30 steps are required to compute
+a strictly feasible point; for γ less than −0.5 or so, it takes around 35 steps
+to produce a certiﬁcate proving infeasibility. For values of γ in between, and
+especially near zero, more Newton steps are required to determine feasibility.
+γ
+Newton iterations
+−100 −10−2 −10−4 −10−60
+20
+40
+60
+80
+100
+γ
+Newton iterations
+10−6 10−4 10−2 1000
+20
+40
+60
+80
+100
+Figure 11.11 Left. Number of Newton iterations required to ﬁnd a proof of
+infeasibility versus γ, for γ small and negative. Right. Number of Newton
+iterations required to ﬁnd a strictly feasible point versus γ, for γ small and
+positive.
+
+--- PDF Page 599 ---
+11.5 Complexity analysis via self-concordance 585
+γ
+Newton iterations
+10−2 10−1 100 101100
+101
+102
+103
+104
+Figure 11.12 Number of iterations required to ﬁnd a feasible point for a set
+of linear inequalities Ax ≼ b + γ∆b parametrized by γ ∈ R. The infeasible
+start Newton method is used, and terminated when a feasible point is found.
+For γ = 10, the starting point x(0) = 0 happened to be feasible (0 iterations).
+The plot shows that for γ larger than 0.3 or so, it takes fewer than 20 Newton
+steps to ﬁnd a feasible point. In these cases the method is more eﬃcient than a
+phase I method, which takes a total of around 30 Newton steps. For smaller values
+of γ, the number of Newton steps required grows dramatically, approximately as
+1/γ. For γ = 0.01, the infeasible start Newton method requires several thousand
+iterations to produce a feasible point. In this region the phase I approach is far
+more eﬃcient, requiring only 40 iterations or so.
+These results are quite typical. The infeasible start Newton method works
+very well provided the inequalities are feasible, and not very close to the boundary
+between feasible and infeasible. But when the feasible set is just barely nonempty
+(as is the case in this example with small γ), a phase I method is far better. Another
+advantage of the phase I method is that it gracefully handles the infeasible case;
+the infeasible start Newton method, in contrast, simply fails to converge.
+11.5 Complexity analysis via self-concordance
+Using the complexity analysis of Newton’s method for self-concordant functions
+(§9.6.4, page 503, and §10.2.4, page 531), we can give a complexity analysis of
+the barrier method. The analysis applies to many common problems, and leads
+to several interesting conclusions: It gives a rigorous bound on the total number
+of Newton steps required to solve a problem using the barrier method, and it
+justiﬁes our observation that the centering problems do not become more diﬃcult
+as t increases.
+
+--- PDF Page 600 ---
+586 11 Interior-point methods
+11.5.1 Self-concordance assumption
+We make two assumptions.
+• The function tf0 + φ is closed and self-concordant for all t ≥ t(0).
+• The sublevel sets of (11.1) are bounded.
+The second assumption implies that the centering problem has bounded sublevel
+sets (see exercise 11.3), and, therefore, the centering problem is solvable. The
+bounded sublevel set assumption also implies that the Hessian of tf0 + φ is positive
+deﬁnite everywhere (see exercise 11.14). While the self-concordance assumption
+restricts the complexity analysis to a particular class of problems, it is important
+to emphasize that the barrier method works well in general, whether or not the
+self-concordance assumption holds.
+The self-concordance assumption holds for a variety of problems, including all
+linear and quadratic problems. If the functions fi are linear or quadratic, then
+tf0 −
+m∑
+i=1
+log(−fi)
+is self-concordant for all values of t ≥ 0 (see §9.6). The complexity analysis given
+below therefore applies to LPs, QPs, and QCQPs.
+In other cases, it is possible to reformulate the problem so the assumption of
+self-concordance holds. As an example, consider the linear inequality constrained
+entropy maximization problem
+minimize ∑n i=1 xi log xi
+subject to Fx ≼ g
+Ax = b.
+The function
+tf0(x) + φ(x) = t
+n∑
+i=1
+xi log xi −
+m∑
+i=1
+log(gi − f T i x),
+where f T 1 ,...,f T m are the rows of F , is not closed (unless Fx ≼ g implies x ≽ 0), or
+self-concordant. We can, however, add the redundant inequality constraints x ≽ 0
+to obtain the equivalent problem
+minimize ∑n i=1 xi log xi
+subject to Fx ≼ g
+Ax = b
+x ≽ 0.
+(11.23)
+For this problem we have
+tf0(x) + φ(x) = t
+n∑
+i=1
+xi log xi −
+n∑
+i=1
+log xi −
+m∑
+i=1
+log(gi − f T i x),
+
+--- PDF Page 601 ---
+11.5 Complexity analysis via self-concordance 587
+which is self-concordant and closed, for any t ≥ 0. (The function ty log y − log y
+is self-concordant on R++, for all t ≥ 0; see exercise 11.13.) The complexity
+analysis therefore applies to the reformulated linear inequality constrained entropy
+maximization problem (11.23).
+As a more exotic example, consider the GP
+minimize f0(x) = log
+(∑K0
+k=1 exp(aT 0kx + b0k) )
+subject to log
+(∑Ki
+k=1 exp(aT ikx + bik) ) ≤ 0, i = 1,...,m.
+It is not clear whether or not the function
+tf0(x) + φ(x) = t log
+( K0∑
+k=1
+exp(aT 0kx + b0k)
+)
+−
+m∑
+i=1
+log
+(
+− log
+Ki∑
+k=1
+exp(aT ikx + bik)
+)
+is self-concordant, so although the barrier method works, the complexity analysis
+of this section need not hold.
+We can, however, reformulate the GP in a form that deﬁnitely satisﬁes the self-
+concordance assumption. For each (monomial) term exp(aT ikx + bik) we introduce
+a new variable yik that serves as an upper bound,
+exp(aT ikx + bik) ≤ yik.
+Using these new variables we can express the GP in the form
+minimize ∑K0 k=1 y0k
+subject to ∑Ki k=1 yik ≤ 1, i = 1,...,m
+aT ikx + bik − log yik ≤ 0, i = 0,...,m, k = 1,...,Ki
+yik ≥ 0, i = 0,...,m, k = 1,...,Ki.
+The associated logarithmic barrier is
+m∑
+i=0
+Ki∑
+k=1
+(
+− log yik − log(log yik − aT ikx − bik) ) − m∑
+i=1
+log
+(
+1 −
+Ki∑
+k=1
+yik
+)
+,
+which is closed and self-concordant (example 9.8, page 500). Since the objective is
+linear, it follows that tf0 + φ is closed and self-concordant for any t.
+11.5.2 Newton iterations per centering step
+The complexity theory of Newton’s method for self-concordant functions, developed
+in §9.6.4 (page 503) and §10.2.4 (page 531), shows that the number of Newton
+iterations required to minimize a closed strictly convex self-concordant function f
+is bounded above by
+f (x) − p⋆
+γ + c. (11.24)
+
+--- PDF Page 602 ---
+588 11 Interior-point methods
+Here x is the starting point for Newton’s method, and p⋆ = inf x f (x) is the optimal
+value. The constant γ depends only on the backtracking parameters α and β, and
+is given by
+1
+γ = 20 − 8α αβ(1 − 2α)2 .
+The constant c depends only on the tolerance ǫnt,
+c = log2 log2(1/ǫnt),
+and can reasonably be approximated as c = 6. The expression (11.24) is a quite
+conservative bound on the number of Newton steps required, but our interest in this
+section is only to establish a complexity bound, concentrating on how it increases
+with problem size and algorithm parameters.
+In this section we use this result to derive a bound on the number of Newton
+steps required for one outer iteration of the barrier method, i.e., for computing
+x⋆(µt), starting from x⋆(t). To lighten the notation we use x to denote x⋆(t), the
+current iterate, and we use x+ to denote x⋆(µt), the next iterate. We use λ and ν
+to denote λ⋆(t) and ν⋆(t), respectively.
+The self-concordance assumption implies that
+µtf0(x) + φ(x) − µtf0(x+) − φ(x+)
+γ + c (11.25)
+is an upper bound on the number of Newton steps required to compute x+ = x⋆(µt),
+starting at x = x⋆(t). Unfortunately we do not know x+, and hence the upper
+bound (11.25), until we actually compute x+, i.e., carry out the Newton algorithm
+(whereupon we know the exact number of Newton steps required to compute x⋆(µt),
+which defeats the purpose). We can, however, derive an upper bound on (11.25),
+as follows:
+µtf0(x) + φ(x) − µtf0(x+) − φ(x+)
+= µtf0(x) − µtf0(x+) +
+m∑
+i=1
+log(−µtλifi(x+)) − m log µ
+≤ µtf0(x) − µtf0(x+) − µt
+m∑
+i=1
+λifi(x+) − m − m log µ
+= µtf0(x) − µt
+(
+f0(x+) +
+m∑
+i=1
+λifi(x+) + νT (Ax+ − b)
+)
+− m − m log µ
+≤ µtf0(x) − µtg(λ,ν) − m − m log µ
+= m(µ − 1 − log µ).
+This chain of equalities and inequalities needs some explanation. To obtain the
+second line from the ﬁrst, we use λi = −1/(tfi(x)). In the ﬁrst inequality we use
+the fact that log a ≤ a − 1 for a> 0. To obtain the fourth line from the third, we
+use Ax+ = b, so the extra term νT (Ax+ − b) is zero. The second inequality follows
+
+--- PDF Page 603 ---
+11.5 Complexity analysis via self-concordance 589
+µ
+µ − 1 − log µ
+1 1.5 2 2.5 30
+0.2
+0.4
+0.6
+0.8
+1
+Figure 11.13 The function µ − 1 − log µ, versus µ. The number of Newton
+steps required for one outer iteration of the barrier method is bounded by
+(m/γ)(µ − 1 − log µ) + c.
+from the deﬁnition of the dual function:
+g(λ,ν) = inf
+z
+(
+f0(z) +
+m∑
+i=1
+λifi(z) + νT (Az − b)
+)
+≤ f0(x+) +
+m∑
+i=1
+λifi(x+) + νT (Ax+ − b).
+The last line follows from g(λ,ν) = f0(x) − m/t.
+The conclusion is that
+m(µ − 1 − log µ)
+γ + c (11.26)
+is an upper bound on (11.25), and therefore an upper bound on the number of
+Newton steps required for one outer iteration of the barrier method. The function
+µ − 1 − log µ is shown in ﬁgure 11.13. For small µ it is approximately quadratic;
+for large µ it grows approximately linearly. This ﬁts with our intuition that for µ
+near one, the number of Newton steps required to center is small, whereas for large
+µ, it could well grow.
+The bound (11.26) shows that the number of Newton steps required in each
+centering step is bounded by a quantity that depends mostly on µ, the factor by
+which t is updated in each outer step of the barrier method, and m, the number of
+inequality constraints in the problem. It also depends, weakly, on the parameters
+α and β used in the line search for the inner iterations, and in a very weak way
+on the tolerance used to terminate the inner iterations. It is interesting to note
+that the bound does not depend on n, the dimension of the variable, or p, the
+number of equality constraints, or the particular values of the problem data, i.e.,
+the objective and constraint functions (provided the self-concordance assumption
+in §11.5.1 holds). Finally, we note that it does not depend on t; in particular, as
+t → ∞, a uniform bound on the number of Newton steps per outer iteration holds.
+
+--- PDF Page 604 ---
+590 11 Interior-point methods
+11.5.3 Total number of Newton iterations
+We can now give an upper bound on the total number of Newton steps in the barrier
+method, not counting the initial centering step (which we will analyze later, as part
+of phase I). We multiply (11.26), which bounds the number of Newton steps per
+outer iteration, by (11.13), the number of outer steps required, to obtain
+N =
+⌈ log(m/(t(0)ǫ))
+log µ
+⌉(m(µ − 1 − log µ)
+γ + c
+)
+, (11.27)
+an upper bound on the total number of Newton steps required. This formula
+shows that when the self-concordance assumption holds, we can bound the number
+of Newton steps required by the barrier method, for any value of µ> 1.
+If we ﬁx µ and m, the bound N is proportional to log(m/(t(0)ǫ)), which is the
+log of the ratio of the initial duality gap m/t(0) to the ﬁnal duality gap ǫ, i.e., the
+log of the required duality gap reduction. We can therefore say that the barrier
+method converges at least linearly, since the number of steps required to reach a
+given precision grows logarithmically with the inverse of the precision.
+If µ, and the required duality gap reduction factor, are ﬁxed, the bound N grows
+linearly with m, the number of inequalities. The bound N is independent of the
+other problem dimensions n and p, and the particular problem data or functions.
+We will see below that by a particular choice of µ, that depends on m, we can
+obtain a bound on the number of Newton steps that grows only as √m, instead of
+as m.
+Finally, we analyze the bound N as a function of the algorithm parameter
+µ. As µ approaches one, the ﬁrst term in N grows large, and therefore so does
+N . This is consistent with our intuition and observation that for µ near one, the
+number of outer iterations is very large. As µ becomes large, the bound N grows
+approximately as µ/ log µ, this time because the bound on the number of Newton
+iterations required per outer iteration grows. This, too, is consistent with our
+observations. As a result, the bound N has a minimum value as a function of µ.
+The variation of the bound with the parameter µ is illustrated in ﬁgure 11.14,
+which shows the bound (11.27) versus µ for the values
+c = 6, γ = 1/375, m/(t(0)ǫ) = 105, m = 100.
+The bound is qualitatively consistent with intuition, and our observations: it grows
+very large as µ approaches one, and increases, more slowly, as µ becomes large. The
+bound N has a minimum at µ ≈ 1.02, which gives a bound on the total number
+of Newton iterations around 8000. The complexity analysis of Newton’s method is
+conservative, but the basic trade-oﬀ in the choice of µ is reﬂected in the plot. (In
+practice, far larger values of µ, from around 2 to 100, work very well, and require
+a total number of Newton iterations on the order of a few tens.)
+Choosing µ as a function of m
+When µ (and the required duality gap reduction) is ﬁxed, the bound (11.27) grows
+linearly with m, the number of inequalities. It turns out we can obtain a better
+
+--- PDF Page 605 ---
+11.5 Complexity analysis via self-concordance 591
+µ
+N
+1 1.1 1.20
+1 104
+2 104
+3 104
+4 104
+5 104
+Figure 11.14 The upper bound N on the total number of Newton iterations,
+given by equation (11.27), for c = 6, γ = 1/375, m = 100, and a duality gap
+reduction factor m/(t(0)ǫ) = 105, versus the barrier algorithm parameter µ.
+exponent for m by making µ a function of m. Suppose we choose
+µ = 1 + 1/√m. (11.28)
+Then we can bound the second term in (11.27) as
+µ − 1 − log µ = 1/√m − log(1 + 1/√m)
+≤ 1/√m − 1/√m + 1/(2m)
+= 1/(2m)
+(using − log(1 + a) ≤ −a + a2/2 for a ≥ 0). Using concavity of the logarithm, we
+also have
+log µ = log(1 + 1/√m) ≥ (log 2)/√m.
+Using these inequalities we can bound the total number of Newton steps by
+N ≤
+⌈ log(m/(t(0)ǫ))
+log µ
+⌉(m(µ − 1 − log µ)
+γ + c
+)
+≤
+⌈√m log(m/(t(0)ǫ)) log 2 ⌉( 1 2γ + c )
+=
+⌈√m log2(m/(t(0)ǫ)) ⌉( 1 2γ + c )
+≤ c1 + c2
+√m, (11.29)
+where
+c1 = 1 2γ + c, c2 = log2(m/(t(0)ǫ)) ( 1 2γ + c ) .
+
+--- PDF Page 606 ---
+592 11 Interior-point methods
+Here c1 depends (and only weakly) on algorithm parameters for the centering
+Newton steps, and c2 depends on these and the required duality gap reduction.
+Note that the term log2(m/(t(0)ǫ)) is exactly the number of bits of required duality
+gap reduction.
+For ﬁxed duality gap reduction, the bound (11.29) grows as √m, whereas the
+bound N in (11.27) grows like m, if the parameter µ is held constant. For this
+reason the barrier method, with parameter value (11.28), is said to be an order√m method.
+In practice, we would not use the value µ = 1 + 1/√m, which is far too small,
+or even decrease µ as a function of m. Our only interest in this value of µ is that
+it (approximately) minimizes our (very conservative) upper bound on the number
+of Newton steps, and yields an overall estimate that grows as √m, instead of m.
+11.5.4 Feasibility problems
+In this section we analyze the complexity of a (minor) variation on the basic phase I
+method described in §11.4.1, used to solve a set of convex inequalities,
+f1(x) ≤ 0, ..., fm(x) ≤ 0, (11.30)
+where f1,...,fm are convex, with continuous second derivatives. (We will consider
+equality constraints later.) We assume that the phase I problem
+minimize s
+subject to fi(x) ≤ s, i = 1,...,m (11.31)
+satisﬁes the conditions in §11.5.1. In particular we assume that the feasible set of
+the inequalities (11.30) (which of course can be empty) is contained in a Euclidean
+ball of radius R:
+{x | fi(x) ≤ 0, i = 1,...,m} ⊆ {x | ‖x‖2 ≤ R}.
+We can interpret R as a prior bound on the norm of any point in the feasible set of
+the inequalities. This assumption implies that the sublevel sets of the phase I prob-
+lem are bounded. Without loss of generality, we will start the phase I method at the
+point x = 0. We deﬁne F = maxi fi(0), which is the maximum constraint violation,
+assumed to be positive (since otherwise x = 0 satisﬁes the inequalities (11.30)).
+We deﬁne ¯p⋆ as the optimal value of the phase I optimization problem (11.31).
+The sign of ¯p⋆ determines whether or not the set of inequalities (11.30) is feasible.
+The magnitude of ¯p⋆ also has a meaning. If ¯p⋆ is positive and large (say, near F ,
+the largest value it can have) it means that the set of inequalities is quite infeasible,
+in the sense that for each x, at least one of the inequalities is substantially violated
+(by at least ¯p⋆). On the other hand, if ¯p⋆ is negative and large, it means that
+the set of inequalities is quite feasible, in the sense that there is not only an x for
+which fi(x) are all nonpositive, but in fact there is an x for which fi(x) are all quite
+negative (no more than ¯p⋆). Thus, the magnitude |¯p⋆| is a measure of how clearly
+the set of inequalities is feasible or infeasible, and therefore related to the diﬃculty
+
+--- PDF Page 607 ---
+11.5 Complexity analysis via self-concordance 593
+of determining feasibility of the inequalities (11.30). In particular, if |¯p⋆| is small,
+it means the problem is near the boundary between feasibility and infeasibility.
+To determine feasibility of the inequalities, we use a variation on the basic
+phase I problem (11.31). We add a redundant linear inequality aT x ≤ 1, to obtain
+minimize s
+subject to fi(x) ≤ s, i = 1,...,m
+aT x ≤ 1.
+(11.32)
+We will specify a later. Our choice will satisfy ‖a‖2 ≤ 1/R, so ‖x‖2 ≤ R implies
+aT x ≤ 1, i.e., the extra constraint is redundant.
+We will choose a and s0 so that x = 0, s = s0 is on the central path of the
+problem (11.32), with a parameter value t(0), i.e., they minimize
+t(0)s −
+m∑
+i=1
+log(s − fi(x)) − log(1 − aT x).
+Setting to zero the derivative with respect to s, we get
+t(0) =
+m∑
+i=1
+1
+s0 − fi(0) . (11.33)
+Setting to zero the gradient with respect to x yields
+a = −
+m∑
+i=1
+1
+s0 − fi(0) ∇fi(0). (11.34)
+So it remains only to pick the parameter s0; once we have chosen s0, the vector a
+is given by (11.34), and the parameter t(0) is given by (11.33). Since x = 0 and
+s = s0 must be strictly feasible for the phase I problem (11.32), we must choose
+s0 >F .
+We must also pick s0 to make sure that ‖a‖2 ≤ 1/R. From (11.34), we have
+‖a‖2 ≤
+m∑
+i=1
+1
+s0 − fi(0) ‖∇fi(0)‖ ≤ mG s0 − F,
+where G = maxi ‖∇fi(0)‖2. Therefore we can take s0 = mGR + F , which ensures
+‖a‖2 ≤ 1/R, so the extra linear inequality is redundant.
+Using (11.33), we have
+t(0) =
+m∑
+i=1
+1
+mGR + F − fi(0) ≥ 1 mGR,
+since F = maxi fi(0). Thus x = 0, s = s0 are on the central path for the phase I
+problem (11.32), with initial duality gap
+m + 1
+t(0) ≤ (m + 1)mGR.
+
+--- PDF Page 608 ---
+594 11 Interior-point methods
+To solve the original inequalities (11.30) we need to determine the sign of ¯p⋆.
+We can stop when either the primal objective value of (11.32) is negative, or the
+dual objective value is positive. One of these two cases must occur when the duality
+gap for (11.32) is less than |¯p⋆|.
+We use the barrier method to solve (11.32), starting from a central point with
+duality gap no more than (m + 1)mGR, and terminating when (or before) the
+duality gap is less than |¯p⋆|. Using the results of the previous section, this requires
+no more than ⌈√
+m + 1 log2
+m(m + 1)GR
+|¯p⋆|
+⌉( 1
+2γ + c
+)
+(11.35)
+Newton steps. (Here we take µ = 1 + 1/√m + 1, which gives a better complexity
+exponent for m than a ﬁxed value of µ.)
+The bound (11.35) grows only slightly faster than √m, and depends weakly on
+the algorithm parameters used in the centering steps. It is approximately propor-
+tional to log2((GR)/|¯p⋆|), which can be interpreted as a measure of how diﬃcult
+the particular feasibility problem is, or how close it is to the boundary between
+feasibility and infeasibility.
+Feasibility problems with equality constraints
+We can apply the same analysis to feasibility problems that include equality con-
+straints, by eliminating the equality constraints. This does not aﬀect the self-
+concordance of the problem, but it does mean that G and R refer to the reduced,
+or eliminated, problem.
+11.5.5 Combined phase I/phase II complexity
+In this section we give an end-to-end complexity analysis for solving the problem
+minimize f0(x)
+subject to fi(x) ≤ 0, i = 1,...,m
+Ax = b
+using (a variation on) the barrier method. First we solve the phase I problem
+minimize s
+subject to fi(x) ≤ s, i = 1,...,m
+f0(x) ≤ M
+Ax = b
+aT x ≤ 1,
+which we assume satisﬁes the self-concordance and bounded sublevel set assump-
+tions of §11.5.1. Here we have added two redundant inequalities to the basic phase I
+problem. The constraint f0(x) ≤ M is added to guarantee that the phase I cen-
+tral path intersects the central path for phase II, as described in section §11.4.1
+(see (11.21)). The number M is a prior bound on the optimal value of the problem.
+The second added constraint is the linear inequality aT x ≤ 1, where a is chosen
+
+--- PDF Page 609 ---
+11.5 Complexity analysis via self-concordance 595
+as described in §11.5.4. We use the barrier method to solve this problem, with
+µ = 1 + 1/√m + 2, and the starting points x = 0, s = s0 given in §11.5.4.
+To either ﬁnd a strictly feasible point, or determine the problem is infeasible,
+requires no more than
+NI =
+⌈√
+m + 2 log2
+(m + 1)(m + 2)GR
+|¯p⋆|
+⌉( 1
+2γ + c
+)
+(11.36)
+Newton steps, where G and R are as given in §11.5.4. If the problem is infeasible
+we are done; if it is feasible, then we ﬁnd a point in phase I, associated with s = 0,
+that lies on the central path of the phase II problem
+minimize f0(x)
+subject to fi(x) ≤ 0, i = 1,...,m
+Ax = b
+aT x ≤ 1.
+The associated initial duality gap of this initial point is no more than (m + 1)(M −
+p∗) (see (11.22)). We assume the phase II problem also satisﬁes the the self-
+concordance and bounded sublevel set assumptions in §11.5.1.
+We now proceed to phase II, again using the barrier method. We must reduce
+the duality gap from its initial value, which is no more than (m + 1)(M − p∗), to
+some tolerance ǫ> 0. This takes at most
+NII =
+⌈√
+m + 1 log2
+(m + 1)(M − p⋆)
+ǫ
+⌉( 1
+2γ + c
+)
+(11.37)
+Newton steps.
+The total number of Newton steps is therefore no more than NI + NII. This
+bound grows with the number of inequalities m approximately as √m, and includes
+two terms that depend on the particular problem instance,
+log2
+GR
+|¯p⋆| , log2
+M − p⋆
+ǫ .
+11.5.6 Summary
+The complexity analysis given in this section is mostly of theoretical interest. In
+particular, we remind the reader that the choice µ = 1 + 1/√m, discussed in this
+section, would be a very poor one to use in practice; its only advantage is that it
+results in a bound that grows like √m instead of m. Likewise, we do not recommend
+adding the redundant inequality aT x ≤ 1 in practice.
+The actual bounds obtained from the analysis given here are far higher than the
+numbers of iterations actually observed. Even the order in the bound appears to
+be conservative. The best bounds on the number of Newton steps grow like √m,
+whereas practical experience suggests that the number of Newton steps hardly
+grows at all with m (or any other parameter, in fact).
+Still, it is comforting to know that when the self-concordance condition holds,
+we can give a uniform bound on the number of Newton steps required in each
+
+--- PDF Page 610 ---
+596 11 Interior-point methods
+centering step of the barrier method. An obvious potential pitfall of the barrier
+method is the possibility that as t grows, the associated centering problems might
+become more diﬃcult, requiring more Newton steps. While practical experience
+suggests that this is not the case, the uniform bound bolsters our conﬁdence that
+it cannot happen.
+Finally, we mention that it is not yet clear whether or not there is a practical
+advantage to formulating a problem so that the self-concordance condition holds.
+All we can say is that when the self-concordance condition holds, the barrier method
+will work well in practice, and we can give a worst case complexity bound.
+11.6 Problems with generalized inequalities
+In this section we show how the barrier method can be extended to problems with
+generalized inequalities. We consider the problem
+minimize f0(x)
+subject to fi(x) ≼Ki 0, i = 1,...,m
+Ax = b,
+(11.38)
+where f0 : Rn → R is convex, fi : Rn → Rki , i = 1,...,k, are Ki-convex, and
+Ki ⊆ Rki are proper cones. As in §11.1, we assume that the functions fi are twice
+continuously diﬀerentiable, that A ∈ Rp×n with rank A = p, and that the problem
+is solvable.
+The KKT conditions for problem (11.38) are
+Ax⋆ = b
+fi(x⋆) ≼Ki 0, i = 1,...,m
+λ⋆ i ≽K∗ i 0, i = 1,...,m
+∇f0(x⋆) + ∑m i=1 Dfi(x⋆)T λ⋆ i + AT ν⋆ = 0
+λ⋆ i T fi(x⋆) = 0, i = 1,...,m,
+(11.39)
+where Dfi(x⋆) ∈ Rki ×n is the derivative of fi at x⋆. We will assume that prob-
+lem (11.38) is strictly feasible, so the KKT conditions are necessary and suﬃcient
+conditions for optimality of x⋆.
+The development of the method is parallel to the case with scalar constraints.
+Once we develop a generalization of the logarithm function that applies to general
+proper cones, we can deﬁne a logarithmic barrier function for the problem (11.38).
+From that point on, the development is essentially the same as in the scalar case.
+In particular, the central path, barrier method, and complexity analysis are very
+similar.
