@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:convex-local-equals-global-optimality",
+  "title": "Convex Optimization Problems: Why Every Local Minimum Is Global",
+  "kind": "course_concept",
+  "provenance": {
+    "source": "raw-material/problems.txt",
+    "sha256": "47d9692db6e6944fe99a21ac2e9ca131c72dd075895449594fbb004fbef47947",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Formulate problems in standard convex form (convex objective, convex inequality constraints, affine equality constraints) rather than arbitrary nonlinear programs.",
+    "why_it_helps": "Combining a convex objective with a convex feasible set ensures that if any better feasible point existed anywhere, moving partway along the straight segment toward it would strictly decrease the objective right next to the current point.",
+    "why_that_matters": "Removes the boundary_constraint of local-minimum traps that stall non-convex search and force expensive multi-start heuristics.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Rolling a marble inside one smooth bowl always ends at the single lowest point, whereas rolling it over a mountain range traps it in whichever small hollow it hits first.",
+    "disproof_test": "If a standard convex problem with convex objective and convex feasible set had a strict local minimum higher than another feasible point, the local-equals-global theorem would be refuted."
+  },
+  "mml": {
+    "question_and_purpose": "Why can a convex solver stop with total confidence once it finds one local low point, while a deep neural network can get stuck forever?",
+    "everyday_words": [
+      "bowl",
+      "trap",
+      "path",
+      "lowest",
+      "stop"
+    ],
+    "layer_1_plain_answer": "In a convex problem, the cost curves upward like one bowl and the allowed region has a straight path between any two valid spots. If a lower spot existed far away, stepping slightly along that straight path would go downhill right now. So once no nearby step goes downhill, you have found the single lowest point with no trap left.",
+    "answer_changing_condition": "If even one equality constraint curves nonlinearly, the allowed region loses straight paths and false local traps reappear.",
+    "familiar_situation": "Hiking down a single giant crater, once every direction around your feet slopes upward, you know for sure you reached the crater floor.",
+    "what_analogy_does_not_preserve": "A crater has one unique bottom point, whereas a flat-bottomed convex bowl can have a whole connected set of tied optimal points.",
+    "transfer": {
+      "unfamiliar_puzzle": "A portfolio team replaces a curved variance equality constraint with a convex less-than-or-equal risk cap. Why does this single change eliminate random seed dependence in their solver?",
+      "same_mechanism_note": "A curved equality constraint makes the feasible set non-convex (creating local traps), whereas an inequality cap on a convex function restores a convex feasible set where every local optimum is global."
+    },
+    "rubric": {
+      "strong": "Explains that nonlinear equality constraints break convexity of the feasible set, while relaxing to a convex inequality restores convexity so local optimality guarantees global optimality.",
+      "partial": "Notes that inequality constraints are easier for solvers, without explaining the straight-line feasible-set geometry.",
+      "misconception": "Assumes running more random restarts fixes non-convexity with the same mathematical certainty as convex reformulation."
+    },
+    "precise_terms": [
+      {
+        "term": "Standard Convex Problem",
+        "plain_meaning": "Minimizing an upward-curving bowl over a dent-free allowed region with only flat equality rules."
+      },
+      {
+        "term": "Global Optimality Certificate",
+        "plain_meaning": "The mathematical proof that no lower spot exists anywhere once local downhill steps vanish."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/problems.txt (Standard form convex optimization, local=global optimality proof, LP/QP/SOCP/SDP hierarchy)"
+      ],
+      "evidence_boundaries": "Boyd EE364A problems slides prove local=global optimality for convex programs; reformulating a real problem into convex form is often the hardest modeling step.",
+      "verification_script": "none"
+    }
+  }
+}

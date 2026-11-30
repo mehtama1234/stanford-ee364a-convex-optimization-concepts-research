@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:lagrange-duality-slater-bounds",
+  "title": "Lagrange Duality, Weak Bounds & Strong Duality (Slater's Condition)",
+  "kind": "course_concept",
+  "provenance": {
+    "source": "raw-material/duality.txt",
+    "sha256": "fd5cf1a524ebc3ceb0a8f4bdd54c13bfa9e2fe4c7f0dfa0221abd009bccdcef4",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Convert hard constraints into weighted price penalties (the Lagrangian) and maximize the resulting concave dual function g(lambda, nu) to obtain certified lower bounds d* <= p*.",
+    "why_it_helps": "Even for non-convex problems, the dual problem is always concave and gives a rigorous stopping certificate (duality gap p - d <= epsilon); under convexity and Slater's strict-interior condition, the gap vanishes (d* = p*).",
+    "why_that_matters": "Removes the information uncertainty of not knowing how close a current feasible solution is to the unknown true optimum.",
+    "fundamental_limit": "information",
+    "simple_picture": "Knowing your current route takes 42 minutes while a proven straight-line speed limit proves no route can beat 40 minutes tells you you are within 2 minutes of perfection.",
+    "disproof_test": "If a dual feasible price vector produced a dual value strictly greater than a primal feasible objective (d > p), weak duality would be violated."
+  },
+  "mml": {
+    "question_and_purpose": "How can an optimizer prove it is within 1% of the best possible answer without ever knowing the exact best answer in advance?",
+    "everyday_words": [
+      "price",
+      "floor",
+      "gap",
+      "prove",
+      "stop"
+    ],
+    "layer_1_plain_answer": "Instead of enforcing hard rules strictly, you charge a price for breaking each rule and find the cheapest score under those prices. That priced score always creates a guaranteed floor below the true best answer. As the gap between your real plan and that floor shrinks to nearly zero, you can prove you are close enough to stop.",
+    "answer_changing_condition": "In non-convex problems, a permanent gap can remain between the best floor and the true answer, so the floor alone cannot close to zero.",
+    "familiar_situation": "A house buyer knows the cheapest listing is $300k and raw land plus lumber costs at least $295k, proving no hidden listing can beat $300k by more than $5k.",
+    "what_analogy_does_not_preserve": "Lumber prices are fixed market numbers, whereas dual multipliers are optimized mathematically to push the lower floor as high as possible.",
+    "transfer": {
+      "unfamiliar_puzzle": "A cloud scheduler finds a feasible job assignment costing $10,200 and computes a Lagrange dual price vector with dual value $10,150. Why can the engineer stop searching immediately?",
+      "same_mechanism_note": "By weak duality, no feasible schedule anywhere can cost less than $10,150; the duality gap proves the $10,200 schedule is within $50 (<0.5%) of global optimality."
+    },
+    "rubric": {
+      "strong": "Invokes weak duality (d* <= p*) and computes the $50 duality gap certifying the current feasible schedule is within 0.5% of global optimum.",
+      "partial": "Recognizes $10,150 is close to $10,200, without explaining why the dual value is a mathematical lower bound on all feasible schedules.",
+      "misconception": "Assumes $10,150 is just a heuristic estimate that a better feasible schedule might still beat."
+    },
+    "precise_terms": [
+      {
+        "term": "Weak & Strong Duality (Slater's Condition)",
+        "plain_meaning": "The priced floor always sits below the best answer, and meets it exactly for convex problems with a strict interior point."
+      },
+      {
+        "term": "Duality Gap (p - d)",
+        "plain_meaning": "The certified maximum distance between your current feasible plan and the unknown global optimum."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/duality.txt (Lagrangian, dual function concavity, weak duality d*<=p*, strong duality & Slater's condition, sensitivity/shadow prices)"
+      ],
+      "evidence_boundaries": "Boyd EE364A duality slides prove weak duality for all problems and strong duality for convex problems satisfying Slater's condition; degenerate convex problems without interior points can fail strong duality.",
+      "verification_script": "none"
+    }
+  }
+}

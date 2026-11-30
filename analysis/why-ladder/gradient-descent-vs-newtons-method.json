@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:gradient-descent-vs-newtons-method",
+  "title": "Unconstrained Optimization: Gradient Descent Zig-Zag vs. Newton's Method",
+  "kind": "course_concept",
+  "provenance": {
+    "source": "raw-material/unconstrained.txt",
+    "sha256": "ac03a985e2c9c91dd6a860e99f23a56c3e6f3d006906b4462933cba40033521e",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Replace first-order steepest gradient steps (-grad f) with second-order Newton steps (-Hessian^-1 * grad f) using local curvature scaling and backtracking line search.",
+    "why_it_helps": "Gradient descent slows down linearly with the condition number kappa (zig-zagging across narrow elliptical valleys), whereas Newton's method rescales axes by local curvature to achieve affine-invariant quadratic convergence in a handful of iterations.",
+    "why_that_matters": "Removes the waiting_or_movement iteration wall on ill-conditioned smooth bowls while trading off O(n^3) Hessian solve cost per step.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "Walking straight down a steep narrow canyon by only looking at the steepest slope bounces you back and forth between the walls; reading the canyon's curve aims you straight down the centerline.",
+    "disproof_test": "If first-order gradient descent converged in the same number of iterations as Newton's method regardless of valley aspect ratio (condition number kappa = 10,000), curvature preconditioning would not matter."
+  },
+  "mml": {
+    "question_and_purpose": "Why does following the steepest downhill slope zig-zag painfully slowly in narrow valleys, and how does measuring curvature fix it?",
+    "everyday_words": [
+      "slope",
+      "narrow",
+      "curve",
+      "step",
+      "cost"
+    ],
+    "layer_1_plain_answer": "In a long narrow valley, the steepest slope points almost straight at the nearby wall instead of down the valley floor. Following only the slope makes you bounce side to side for thousands of tiny steps. Measuring how sharply the bowl curves lets you stretch the narrow axis and aim straight at the bottom in just a few steps, though computing full curvature carries a steep per-step cost.",
+    "answer_changing_condition": "When a problem has millions of variables, inverting the full curvature table costs far too much memory and time, so cheap slope steps win overall.",
+    "familiar_situation": "Changing units from meters to millimeters stretches a map unevenly; a method that ignores curvature gets confused by the stretched units, while a curvature-scaled step stays completely unaffected.",
+    "what_analogy_does_not_preserve": "Map units are fixed before you walk, whereas non-quadratic bowls change their curvature shape as you move across the landscape.",
+    "transfer": {
+      "unfamiliar_puzzle": "A control solver optimizes 80 variables with feature scales differing by 1,000x; gradient descent takes 25,000 steps while Newton's method finishes in 7 steps. Why did Newton win so decisively here, and when would it lose?",
+      "same_mechanism_note": "Scale mismatch creates an extreme condition number (10^6) that stalls gradient descent, while Newton's affine-invariant curvature scaling converges quadratically in 7 steps and 80x80 Hessian solves are tiny; Newton would lose at 1,000,000 variables where O(n^3) explodes."
+    },
+    "rubric": {
+      "strong": "Connects the 1,000x scale mismatch to high condition number stalling gradient descent, explains Newton's affine-invariant curvature scaling, and identifies the high-n O(n^3) reversal.",
+      "partial": "Says Newton uses second derivatives so it converges faster, without connecting to condition number/zig-zagging or naming the large-n compute limit.",
+      "misconception": "Claims Newton's method is always faster than gradient descent regardless of problem dimension."
+    },
+    "precise_terms": [
+      {
+        "term": "Condition Number (kappa)",
+        "plain_meaning": "How stretched and narrow the valley is from its steepest wall to its gentlest floor."
+      },
+      {
+        "term": "Newton Step & Quadratic Convergence",
+        "plain_meaning": "Dividing the slope by local curvature so accuracy doubles in digits every step near the bottom."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/unconstrained.txt (Gradient descent convergence & condition number, Newton step, Newton decrement lambda^2, affine invariance, quadratic convergence)"
+      ],
+      "evidence_boundaries": "Boyd EE364A unconstrained slides prove affine-invariant quadratic convergence for strongly convex smooth functions with Lipschitz Hessian; large-scale ML uses diagonal/quasi-Newton approximations instead of exact O(n^3) Hessians.",
+      "verification_script": "none"
+    }
+  }
+}

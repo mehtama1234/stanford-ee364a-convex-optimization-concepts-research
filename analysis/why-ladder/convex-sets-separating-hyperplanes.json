@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:convex-sets-separating-hyperplanes",
+  "title": "Convex Sets & Separating Hyperplanes",
+  "kind": "course_concept",
+  "provenance": {
+    "source": "raw-material/sets.txt",
+    "sha256": "301908a3c0223cea4e7900a3bc3743ac60bcda26ccea5101e77566d4a22357cb",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Restrict feasible regions to convex sets (closed under line segments between any two points) so disjoint feasible and target regions can always be separated by a flat hyperplane.",
+    "why_it_helps": "Line-segment closure rules out hidden pockets or caves in the feasible set, guaranteeing a linear separating certificate whenever a point lies outside a closed convex set.",
+    "why_that_matters": "Turns feasibility and infeasibility checks into clean geometric boundary_constraint certificates instead of exhaustive non-convex search.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Two solid round boulders that do not touch can always have a flat cardboard sheet slid cleanly between them; two interlocking C-shaped hooks cannot.",
+    "disproof_test": "If two disjoint non-convex interlocking sets could always be separated by a single flat plane, convexity would not be required for separation."
+  },
+  "mml": {
+    "question_and_purpose": "Why can you always slide a flat wall between two non-overlapping convex shapes, and why does that fail when shapes have dents?",
+    "everyday_words": [
+      "shape",
+      "wall",
+      "line",
+      "dent",
+      "split"
+    ],
+    "layer_1_plain_answer": "A convex shape has no inward dents: the straight line joining any two points inside it stays inside it. Because there are no pockets to wrap around another object, any two non-touching convex shapes can be split by one flat wall. Once a shape has a deep dent, another shape can nest inside the pocket where no flat wall fits.",
+    "answer_changing_condition": "If two convex shapes touch or overlap at even one shared point, no strict gap remains for a separating wall.",
+    "familiar_situation": "A straight wooden ruler can separate two apples resting on a table, but cannot separate a key sitting inside a C-shaped cup handle.",
+    "what_analogy_does_not_preserve": "Physical apples live in three dimensions, whereas optimization feasible sets live in thousands of dimensions where the flat wall is a linear vector inequality.",
+    "transfer": {
+      "unfamiliar_puzzle": "A drone planner needs a fast yes/no certificate proving its safe flight zone does not intersect a no-fly zone. Why does modeling both zones as convex polygons allow a single linear check?",
+      "same_mechanism_note": "Disjoint convex polygons always admit a separating hyperplane, giving a direct linear infeasibility/safety certificate without checking every boundary curve."
+    },
+    "rubric": {
+      "strong": "Connects convexity (no dents/pockets) to the separating hyperplane theorem, showing one linear inequality certifies separation.",
+      "partial": "Says convex polygons are simpler shapes, without naming separating hyperplanes or explaining why dents break linear separation.",
+      "misconception": "Assumes any two non-overlapping shapes can be separated by a straight line if you rotate it carefully."
+    },
+    "precise_terms": [
+      {
+        "term": "Convex Set",
+        "plain_meaning": "A shape with no inward dents so the straight line between any two points stays inside."
+      },
+      {
+        "term": "Separating Hyperplane Theorem",
+        "plain_meaning": "The guarantee that a flat linear wall splits any two non-overlapping convex shapes."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/sets.txt (Convex sets, cones, polyhedra, separating and supporting hyperplanes)"
+      ],
+      "evidence_boundaries": "Boyd EE364A sets slides prove separation for disjoint convex sets; strict separation requires closedness and compactness/boundedness conditions.",
+      "verification_script": "none"
+    }
+  }
+}

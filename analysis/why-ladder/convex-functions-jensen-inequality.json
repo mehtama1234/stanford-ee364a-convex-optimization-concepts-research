@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:convex-functions-jensen-inequality",
+  "title": "Convex Functions, Epigraphs & Jensen's Inequality",
+  "kind": "course_concept",
+  "provenance": {
+    "source": "raw-material/functions.txt",
+    "sha256": "b7e4541502822ff1a5f5e7ddfa19880ffe18beeb4606a3ac08c6c01548dcf43a",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Characterize functions by upward-curving bowl geometry (convex epigraph, nonnegative second derivative) so every tangent line sits globally below the function and f(E[X]) <= E[f(X)].",
+    "why_it_helps": "A global tangent lower bound turns local slope information into global bounds on the entire domain, and Jensen's inequality bounds averages of nonlinear costs from above or below.",
+    "why_that_matters": "Provides exact global information from a single local derivative, eliminating blind guesses about distant hills or valleys.",
+    "fundamental_limit": "information",
+    "simple_picture": "Resting a flat yardstick against the bottom of a smooth soup bowl touches at one point and stays below the entire bowl everywhere else.",
+    "disproof_test": "If a downward-curving or wavy function kept every tangent line globally below its graph everywhere, convexity would not be required for global tangent lower bounds."
+  },
+  "mml": {
+    "question_and_purpose": "How can measuring the slope at just one spot tell you a hard floor for the entire cost curve everywhere?",
+    "everyday_words": [
+      "bowl",
+      "slope",
+      "floor",
+      "line",
+      "local"
+    ],
+    "layer_1_plain_answer": "On a smooth bowl-shaped curve that always bends upward, a straight line matching the local slope at one point never rises above the curve anywhere else. That single tangent line acts as a guaranteed global floor. Likewise, the cost at the average input never exceeds the average of the separate costs.",
+    "answer_changing_condition": "If the curve bends downward anywhere, a local tangent line can cross above the curve farther away and ceases to be a global floor.",
+    "familiar_situation": "Walking inside a smooth valley with no hills, if the ground is flat right under your boots, you already know you are at the lowest point in the whole valley.",
+    "what_analogy_does_not_preserve": "Real terrain has rocks and ridges, whereas mathematical convexity holds across all directions simultaneously in high-dimensional spaces.",
+    "transfer": {
+      "unfamiliar_puzzle": "A battery cost function rises quadratically with charging power. Why does charging at a steady average power always cost less than swinging between zero and double power?",
+      "same_mechanism_note": "Because quadratic cost is convex, Jensen's inequality guarantees f(average power) <= average of f(power), so steady charging strictly lowers total cost."
+    },
+    "rubric": {
+      "strong": "Applies convexity and Jensen's inequality (f(E[x]) <= E[f(x)]) to prove steady average power beats oscillating power.",
+      "partial": "Notes that high power peaks are expensive, without connecting it to upward curvature / Jensen's inequality.",
+      "misconception": "Claims average power and oscillating power have identical cost because their average power is the same."
+    },
+    "precise_terms": [
+      {
+        "term": "First-Order Convexity Condition",
+        "plain_meaning": "The local slope line at any point stays globally below the entire bowl-shaped curve."
+      },
+      {
+        "term": "Jensen's Inequality",
+        "plain_meaning": "The rule that a convex bowl's value at the average input is at most the average of its values."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/functions.txt (First-order and second-order conditions, epigraph, Jensen's inequality, operations preserving convexity)"
+      ],
+      "evidence_boundaries": "Boyd EE364A functions slides establish exact global lower bounds for convex functions; non-convex objectives lose global tangent guarantees.",
+      "verification_script": "none"
+    }
+  }
+}
