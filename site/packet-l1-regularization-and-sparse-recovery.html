@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L1 Regularization: Why Sharp Corners Find Sparse Models — Stanford EE364A (Convex Opt)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">Stanford EE364A (Convex Opt)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:l1-regularization-and-sparse-recovery · sample_support</div>
+      <h1>L1 Regularization: Why Sharp Corners Find Sparse Models</h1>
+      <p class="sd-lead">Why does penalizing the plain size of weights turn useless features to exact zero, while penalizing squared weights leaves tiny leftovers everywhere?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> corner, zero, flat, tiny, clean</p>
+        <p>Squaring a tiny number makes it almost flat, so a squared penalty stops pushing once a weight gets small and leaves clutter everywhere. A plain size penalty keeps a steady pull all the way to zero, creating sharp corners where clean zero weights win.</p>
+        <p><strong>What flips the answer:</strong> If the true signal genuinely spreads evenly across every feature rather than living on a few key ones, forcing zeros throws away real information.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Replacing squared Euclidean (`l2`) penalties with absolute-value (`l1`) penalties keeps the optimization problem convex while introducing sharp coordinate-axis corners that drive irrelevant weights or small residuals to exact zero.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Unlike squared error—which shrinks tiny weights gently toward zero without reaching it and over-penalizes single outliers—the constant slope of `l1` near zero pulls weak variables all the way to zero and resists outlier distortion.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (sample_support)</div><p>When true signals are sparse and samples are limited (high-dimensional regression or sparse inverse covariance), `l1` regularization overcomes the sample_support limit by concentrating data on the few active features while remaining globally solvable via convex optimization.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Pressing a flat ruler against a diamond versus a circle: the ruler almost always touches a sharp corner of the diamond (where one coordinate is exactly zero), whereas it touches a smooth circle almost anywhere.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If `l2`-regularized regression produced the same number of exact zero coefficients as `l1` regression on sparse high-dimensional data, or if `l1` penalty optimization were non-convex, the sharp-corner sparsity explanation would fail.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Charging a flat per-item fee for every extra suitcase (so you drop half-empty bags to zero) versus charging by squared weight (which encourages splitting gear into many tiny bags).</p>
+        <p><strong>What the analogy does not preserve:</strong> A discrete per-suitcase fee is non-convex (`l0` counting), whereas `l1` is its tightest convex envelope—yielding exact zeros via corner geometry while keeping global optimality tractable.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A genomics team has 500 gene markers and only 40 patient samples, knowing ~5 genes drive a drug response. They fit an `l2`-regularized model and get 500 nonzero weights that fail to isolate the 5 genes. What convex change fixes this?</p>
+        <p><strong>Same mechanism:</strong> Both hit sample_support: switching from `l2` to `l1` regularization preserves convexity while using sharp-corner geometry to zero out irrelevant genes.</p>
+        <p><strong>Strong answer:</strong> Recommends switching from `l2` to `l1` (Lasso) regularization, explains the non-vanishing slope / diamond corner geometry producing exact zeros while staying convex, and warns about correlated features.</p>
+        <p><strong>Partial answer:</strong> Recommends `l1` regularization for sparsity without explaining why `l2` leaves tiny nonzero weights or why `l1` stays convex.</p>
+        <p><strong>Misconception:</strong> Thinks thresholding small `l2` weights after training is equivalent to solving the `l1` convex problem.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>l1-Norm Penalty / Lasso</strong></td><td>Summing absolute values of weights or residuals to induce exact zeros via sharp-corner convex geometry.</td></tr><tr><td><strong>Huber vs. l1 vs. l2 Penalty</strong></td><td>Choosing penalty shape to trade off outlier resistance (`l1`/Huber) against smooth small-error averaging (`l2`).</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/ch06_approximation_and_fitting.txt</code> (SHA-256: <code>32002c0d39b8fcd1...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> When many predictor features are strongly correlated, `l1` may arbitrarily pick one representative from a correlated group; `l1` also shrinks nonzero amplitudes (bias) unless refit on the selected support.</p>
+        <ul><li><code>ch06_approximation_and_fitting.txt (Slides 197-199): Penalty function shape, residual histograms showing `l1` produces many exact-zero residuals while `l2` spreads them out, and Huber penalty.</code></li><li><code>ch06_approximation_and_fitting.txt (Slides 202, 227-228): Least-norm vs. sparse `l1` solutions and fitting a sparse inverse covariance matrix.</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>Stanford EE364A: Convex Optimization I (Stephen Boyd)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disciplined Convex Programming (DCP): Verifying Curvature by Rules — Stanford EE364A (Convex Opt)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">Stanford EE364A (Convex Opt)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:dcp-disciplined-convex-programming · information</div>
+      <h1>Disciplined Convex Programming (DCP): Verifying Curvature by Rules</h1>
+      <p class="sd-lead">Why does a modeling tool reject a formula that is mathematically a bowl, yet accept the same bowl rewritten in approved pieces?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> rules, pieces, check, sign, rewrite</p>
+        <p>Checking whether a giant tangled formula is always a bowl is impossible in general. Instead, the tool checks small known pieces and tracks how their bend and sign combine under strict rules. Rewriting the formula out of approved pieces gives the tool the proof it needs to pass the check.</p>
+        <p><strong>What flips the answer:</strong> DCP rules are sufficient but not necessary: a genuinely convex formula can fail the check until you rewrite it using convex-preserving building blocks.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Instead of trying to decide automatically whether an arbitrary symbolic formula is convex (which is undecidable in general), Disciplined Convex Programming builds expressions from a library of known convex/concave atoms combined only by curvature-preserving composition rules.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Tracking curvature and monotonicity at every syntax-tree node lets a compiler verify convexity in linear time and automatically rewrite the problem into standard conic solver form without hand-derived algebra.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (information)</div><p>It resolves the information limit of recognizing hidden convexity: general black-box expressions hide whether a formula is secretly convex, whereas compositional rules carry a local certificate at every step.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Building a bridge only out of pre-certified steel beams joined with approved bolts so an inspector can sign off by checking each joint, instead of stress-testing a mystery sculpture.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If an algorithm could decide convexity of arbitrary composed formulas in polynomial time without composition rules, or if a valid DCP expression ever produced a non-convex function, the DCP ruleset would be unnecessary or unsound.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> A strict type-checker rejecting clever untyped code that happens to work at runtime until you write explicit types the compiler can prove safe.</p>
+        <p><strong>What the analogy does not preserve:</strong> A software type-checker only checks data shapes, whereas DCP tracks both curvature (convex, concave, affine) and monotonicity (increasing, decreasing) to preserve bowl shape across nested functions.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A student writes `sqrt(x^2 + y^2)` in CVXPY and gets a DCP error because `sqrt` is concave applied to a convex sum of squares, even though Euclidean norm is convex. How do they fix it?</p>
+        <p><strong>Same mechanism:</strong> Both hit the information limit of compositional verification: `concave(convex)` has unknown curvature under DCP rules, so the user replaces it with the certified `norm2([x, y])` atom.</p>
+        <p><strong>Strong answer:</strong> Explains why `sqrt(x^2 + y^2)` violates DCP (`concave(convex)` is unknown curvature) even though it is convex, and rewrites it using the certified `norm2` atom.</p>
+        <p><strong>Partial answer:</strong> Says to use `norm2` instead of `sqrt(x^2 + y^2)` without explaining the curvature-composition rule.</p>
+        <p><strong>Misconception:</strong> Assumes a DCP rejection proves the mathematical problem is non-convex.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Disciplined Convex Programming (DCP)</strong></td><td>A compositional ruleset combining known convex/concave atoms and monotonicity rules to certify convexity automatically.</td></tr><tr><td><strong>Curvature-Preserving Composition</strong></td><td>Rules such as convex + nondecreasing applied to convex remains convex, while concave applied to convex has unknown curvature.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/ch03_convex_functions.txt</code> (SHA-256: <code>9fcdc43f4f659f87...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> DCP guarantees convexity when accepted, but rejecting an expression only means the rules could not prove convexity—not that the function is non-convex.</p>
+        <ul><li><code>ch03_convex_functions.txt (Slides 44-86): Operations that preserve convexity (nonnegative weighted sums, affine composition, pointwise max, scalar/vector composition rules).</code></li><li><code>raw-material/sources/lectures.html: Links directly to CVXPY and the Stanford DCP tool (dcp.stanford.edu).</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>Stanford EE364A: Convex Optimization I (Stephen Boyd)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

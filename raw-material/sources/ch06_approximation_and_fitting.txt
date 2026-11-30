@@ -1,0 +1,682 @@
+--- SLIDE 193 ---
+6. Approximation and fitting
+
+--- SLIDE 194 ---
+Outline
+Norm and penalty approximation
+Regularized approximation
+Robust approximation
+Convex Optimization Boyd and Vandenberghe 6.1
+
+--- SLIDE 195 ---
+Norm approximation
+▶ minimize ‖Ax − b‖, with A ∈ Rm×n, m ≥ n, ‖ · ‖ is any norm
+▶ approximation: Ax★ is the best approximation of b by a linear combination of columns of
+A
+▶ geometric: Ax★ is point in R (A) closest to b (in norm ‖ · ‖)
+▶ estimation: linear measurement model y = Ax + v
+– measurement y, v is measurement error, x is to be estimated
+– implausibility of v is ‖v‖
+– given y = b, most plausible x is x★
+▶ optimal design: x are design variables (input), Ax is result (output)
+– x★ is design that best approximates desired result b (in norm ‖ · ‖)
+Convex Optimization Boyd and Vandenberghe 6.2
+
+--- SLIDE 196 ---
+Examples
+▶ Euclidean approximation (‖ · ‖2)
+– solution x★ = A†b
+▶ Chebyshev or minimax approximation (‖ · ‖∞)
+– can be solved via LP
+minimize t
+subject to −t1 ≼ Ax − b ≼ t1
+▶ sum of absolute residuals approximation (‖ · ‖1)
+– can be solved via LP
+minimize 1T y
+subject to −y ≼ Ax − b ≼ y
+Convex Optimization Boyd and Vandenberghe 6.3
+
+--- SLIDE 197 ---
+Penalty function approximation
+minimize 𝜙(r1) + · · · + 𝜙(rm)
+subject to r = Ax − b
+(A ∈ Rm×n, 𝜙 : R → R is a convex penalty function)
+examples
+▶ quadratic: 𝜙(u) = u2
+▶ deadzone-linear with width a:
+𝜙(u) = max{0, |u| − a}
+▶ log-barrier with limit a:
+𝜙(u) =
+{
+−a2 log(1 − (u/a)2) |u| < a
+∞ otherwise
+u
+𝜙(u)
+deadzone-linear
+quadratic
+log barrier
+−1.5 −1 −0.5 0 0.5 1 1.5
+0
+0.5
+1
+1.5
+2
+Convex Optimization Boyd and Vandenberghe 6.4
+
+--- SLIDE 198 ---
+Example: histograms of residuals
+A ∈ R100×30; shape of penalty function affects distribution of residuals
+absolute value 𝜙(u) = |u|
+square 𝜙(u) = u2
+deadzone 𝜙(u) = max{0, |u| − 0.5}
+log-barrier 𝜙(u) = − log(1 − u2)
+r
+−2
+−2
+−2
+−2
+−1
+−1
+−1
+−1
+0
+0
+0
+0
+1
+1
+1
+1
+2
+2
+2
+2
+0
+40
+0
+10
+0
+20
+0
+10
+Convex Optimization Boyd and Vandenberghe 6.5
+
+--- SLIDE 199 ---
+Huber penalty function
+𝜙hub (u) =
+{
+u2 |u| ≤ M
+M (2|u| − M) |u| > M
+u
+𝜙hub (u)
+−1.5 −1 −0.5 0 0.5 1 1.5
+0
+0.5
+1
+1.5
+2
+▶ linear growth for large u makes approximation less sensitive to outliers
+▶ called a robust penalty
+Convex Optimization Boyd and Vandenberghe 6.6
+
+--- SLIDE 200 ---
+Example
+t
+f (t)
+−10 −5 0 5 10
+−20
+−10
+0
+10
+20
+▶ 42 points (circles) ti, yi, with two outliers
+▶ affine function f (t) = 𝛼 + 𝛽t fit using quadratic (dashed) and Huber (solid) penalty
+Convex Optimization Boyd and Vandenberghe 6.7
+
+--- SLIDE 201 ---
+Least-norm problems
+▶ least-norm problem:
+minimize ‖x‖
+subject to Ax = b,
+with A ∈ Rm×n, m ≤ n, ‖ · ‖ is any norm
+▶ geometric: x★ is smallest point in solution set {x | Ax = b}
+▶ estimation:
+– b = Ax are (perfect) measurements of x
+– ‖x‖ is implausibility of x
+– x★ is most plausible estimate consistent with measurements
+▶ design: x are design variables (inputs); b are required results (outputs)
+– x★ is smallest (‘most efficient’) design that satisfies requirements
+Convex Optimization Boyd and Vandenberghe 6.8
+
+--- SLIDE 202 ---
+Examples
+▶ least Euclidean norm (‖ · ‖2)
+– solution x = A†b (assuming b ∈ R (A))
+▶ least sum of absolute values (‖ · ‖1)
+– can be solved via LP
+minimize 1T y
+subject to −y ≼ x ≼ y, Ax = b
+– tends to yield sparse x★
+Convex Optimization Boyd and Vandenberghe 6.9
+
+--- SLIDE 203 ---
+Outline
+Norm and penalty approximation
+Regularized approximation
+Robust approximation
+Convex Optimization Boyd and Vandenberghe 6.10
+
+--- SLIDE 204 ---
+Regularized approximation
+▶ a bi-objective problem:
+minimize (w.r.t. R2 +) (‖Ax − b‖, ‖x‖)
+▶ A ∈ Rm×n, norms on Rm and Rn can be different
+▶ interpretation: find good approximation Ax ≈ b with small x
+▶ estimation: linear measurement model y = Ax + v, with prior knowledge that ‖x‖ is small
+▶ optimal design: small x is cheaper or more efficient, or the linear model y = Ax is only
+valid for small x
+▶ robust approximation: good approximation Ax ≈ b with small x is less sensitive to errors
+in A than good approximation with large x
+Convex Optimization Boyd and Vandenberghe 6.11
+
+--- SLIDE 205 ---
+Scalarized problem
+▶ minimize ‖Ax − b‖ + 𝛾‖x‖
+▶ solution for 𝛾 > 0 traces out optimal trade-off curve
+▶ other common method: minimize ‖Ax − b‖2 + 𝛿‖x‖2 with 𝛿 > 0
+▶ with ‖ · ‖2, called Tikhonov regularization or ridge regression
+minimize ‖Ax − b‖2 2 + 𝛿‖x‖2 2
+▶ can be solved as a least-squares problem
+minimize
+ [ A√ 𝛿I ] x − [ b 0 ] 2 2
+with solution x★ = (AT A + 𝛿I) −1AT b
+Convex Optimization Boyd and Vandenberghe 6.12
+
+--- SLIDE 206 ---
+Optimal input design
+▶ linear dynamical system (or convolution system) with impulse response h:
+y(t) =
+tÕ
+𝜏=0
+h(𝜏)u(t − 𝜏), t = 0, 1, . . . , N
+▶ input design problem: multicriterion problem with 3 objectives
+– tracking error with desired output ydes: Jtrack = ˝N t=0 (y(t) − ydes (t))2
+– input variation: Jder = ˝N −1 t=0 (u(t + 1) − u(t))2
+– input magnitude: Jmag = ˝N t=0 u(t)2
+track desired output using a small and slowly varying input signal
+▶ regularized least-squares formulation: minimize Jtrack + 𝛿Jder + 𝜂Jmag
+– for fixed 𝛿, 𝜂, a least-squares problem in u(0), …, u(N)
+Convex Optimization Boyd and Vandenberghe 6.13
+
+--- SLIDE 207 ---
+Example
+▶ minimize Jtrack + 𝛿Jder + 𝜂Jmag
+▶ (top) 𝛿 = 0, small 𝜂; (middle) 𝛿 = 0, larger 𝜂; (bottom) large 𝛿
+t
+u(t)
+0 50 100 150 200−10
+−5
+0
+5
+t
+y(t)
+0 50 100 150 200−1
+−0.5
+0
+0.5
+1
+t
+u(t)
+0 50 100 150 200−4−2
+0
+2
+4
+t
+y(t)
+0 50 100 150 200−1
+−0.5
+0
+0.5
+1
+t
+u(t)
+0 50 100 150 200−4
+−2
+0
+2
+4
+t
+y(t)
+0 50 100 150 200−1
+−0.5
+0
+0.5
+1
+Convex Optimization Boyd and Vandenberghe 6.14
+
+--- SLIDE 208 ---
+Signal reconstruction
+▶ bi-objective problem:
+minimize (w.r.t. R2 +) (‖ ˆx − xcor ‖2, 𝜙( ˆx))
+– x ∈ Rn is unknown signal
+– xcor = x + v is (known) corrupted version of x, with additive noise v
+– variable ˆx (reconstructed signal) is estimate of x
+– 𝜙 : Rn → R is regularization function or smoothing objective
+▶ examples:
+– quadratic smoothing, 𝜙quad ( ˆx) = ˝n−1 i=1 ( ˆxi+1 − ˆxi)2
+– total variation smoothing, 𝜙tv ( ˆx) = ˝n−1 i=1 | ˆxi+1 − ˆxi |
+Convex Optimization Boyd and Vandenberghe 6.15
+
+--- SLIDE 209 ---
+Quadratic smoothing example
+i
+xxcor
+0
+0
+1000
+1000
+2000
+2000
+3000
+3000
+4000
+4000
+−0.5
+−0.5
+0
+0
+0.5
+0.5
+i
+ˆxˆxˆx
+0
+0
+0
+1000
+1000
+1000
+2000
+2000
+2000
+3000
+3000
+3000
+4000
+4000
+4000
+−0.5
+−0.5
+−0.5
+0
+0
+0
+0.5
+0.5
+0.5
+original signal x and noisy signal xcor
+three solutions on trade-off curve
+‖ ˆx − xcor ‖2 versus 𝜙quad ( ˆx)
+Convex Optimization Boyd and Vandenberghe 6.16
+
+--- SLIDE 210 ---
+Reconstructing a signal with sharp transitions
+i
+xxcor
+0
+0
+500
+500
+1000
+1000
+1500
+1500
+2000
+2000
+−2
+−2
+−1
+−1
+0
+0
+1
+1
+2
+2
+i
+ˆxiˆxiˆxi
+0
+0
+0
+500
+500
+500
+1000
+1000
+1000
+1500
+1500
+1500
+2000
+2000
+2000
+−2
+−2
+−2
+0
+0
+0
+2
+2
+2
+original signal x and noisy signal xcor
+three solutions on trade-off curve
+‖ ˆx − xcor ‖2 versus 𝜙quad ( ˆx)
+▶ quadratic smoothing smooths out noise and sharp transitions in signal
+Convex Optimization Boyd and Vandenberghe 6.17
+
+--- SLIDE 211 ---
+Total variation reconstruction
+i
+xxcor
+0
+0
+500
+500
+1000
+1000
+1500
+1500
+2000
+2000
+−2
+−2
+−1
+−1
+0
+0
+1
+1
+2
+2
+i
+ˆxˆxˆx
+0
+0
+0
+500
+500
+500
+1000
+1000
+1000
+1500
+1500
+1500
+2000
+2000
+2000
+−2
+−2
+−2
+0
+0
+0
+2
+2
+2
+original signal x and noisy signal xcor
+three solutions on trade-off curve
+‖ ˆx − xcor ‖2 versus 𝜙tv ( ˆx)
+▶ total variation smoothing preserves sharp transitions in signal
+Convex Optimization Boyd and Vandenberghe 6.18
+
+--- SLIDE 212 ---
+Outline
+Norm and penalty approximation
+Regularized approximation
+Robust approximation
+Convex Optimization Boyd and Vandenberghe 6.19
+
+--- SLIDE 213 ---
+Robust approximation
+▶ minimize ‖Ax − b‖ with uncertain A
+▶ two approaches:
+– stochastic: assume A is random, minimize E ‖Ax − b‖
+– worst-case: set A of possible values of A, minimize supA∈ A ‖Ax − b‖
+▶ tractable only in special cases (certain norms ‖ · ‖, distributions, sets A)
+Convex Optimization Boyd and Vandenberghe 6.20
+
+--- SLIDE 214 ---
+Example
+A(u) = A0 + uA1, u ∈ [−1, 1]
+▶ xnom minimizes ‖A0x − b‖2 2
+▶ xstoch minimizes E ‖A(u)x − b‖2 2
+with u uniform on [−1, 1]
+▶ xwc minimizes sup−1≤u≤1 ‖A(u)x − b‖2 2
+plot shows r(u) = ‖A(u)x − b‖2 versus u
+u
+r(u)
+xnom
+xstoch
+xwc
+−2 −1 0 1 2
+0
+2
+4
+6
+8
+10
+12
+Convex Optimization Boyd and Vandenberghe 6.21
+
+--- SLIDE 215 ---
+Stochastic robust least-squares
+▶ A = ¯A + U, U random, E U = 0, E UT U = P
+▶ stochastic least-squares problem: minimize E ‖ ( ¯A + U)x − b‖2 2
+▶ explicit expression for objective:
+E ‖Ax − b‖2 2 = E ‖ ¯Ax − b + Ux‖2 2
+= ‖ ¯Ax − b‖2 2 + E xT UT Ux
+= ‖ ¯Ax − b‖2 2 + xT Px
+▶ hence, robust least-squares problem is equivalent to: minimize ‖ ¯Ax − b‖2 2 + ‖P1/2x‖2 2
+▶ for P = 𝛿I, get Tikhonov regularized problem: minimize ‖ ¯Ax − b‖2 2 + 𝛿‖x‖2 2
+Convex Optimization Boyd and Vandenberghe 6.22
+
+--- SLIDE 216 ---
+Worst-case robust least-squares
+▶ A = { ¯A + u1A1 + · · · + upAp | ‖u‖2 ≤ 1} (an ellipsoid in Rm×n)
+▶ worst-case robust least-squares problem is
+minimize supA∈ A ‖Ax − b‖2 2 = sup‖u‖2 ≤1 ‖P(x)u + q(x) ‖2 2
+where P(x) =
+[ A1x A2x · · · Apx ] , q(x) = ¯Ax − b
+▶ from book appendix B, strong duality holds between the following problems
+maximize ‖Pu + q‖2 2
+subject to ‖u‖2 2 ≤ 1
+minimize t + 𝜆
+subject to
+ I P q PT 𝜆I 0 qT 0 t  ≽ 0
+▶ hence, robust least-squares problem is equivalent to SDP
+minimize t + 𝜆
+subject to
+ I P(x) q(x) P(x)T 𝜆I 0 q(x)T 0 t  ≽ 0
+Convex Optimization Boyd and Vandenberghe 6.23
+
+--- SLIDE 217 ---
+Example
+▶ r(u) = ‖ (A0 + u1A1 + u2A2)x − b‖2, u uniform on unit disk
+▶ three choices of x:
+– xls minimizes ‖A0x − b‖2
+– xtik minimizes ‖A0x − b‖2 2 + 𝛿‖x‖2 2 (Tikhonov solution)
+– xrls minimizes supA∈ A ‖Ax − b‖2 2 + ‖x‖2 2
+r(u)
+xls
+xtik
+xrls
+frequency
+0 1 2 3 4 5
+0
+0.05
+0.1
+0.15
+0.2
+0.25
+Convex Optimization Boyd and Vandenberghe 6.24
+
+--- SLIDE 218 ---
+7. Statistical estimation
+
+--- SLIDE 219 ---
+Outline
+Maximum likelihood estimation
+Hypothesis testing
+Experiment design
+Convex Optimization Boyd and Vandenberghe 7.1
+
+--- SLIDE 220 ---
+Maximum likelihood estimation
+▶ parametric distribution estimation: choose from a family of densities px (y), indexed by
+a parameter x (often denoted 𝜃)
+▶ we take px (y) = 0 for invalid values of x
+▶ px (y), as a function of x, is called likelihood function
+▶ l(x) = log px (y), as a function of x, is called log-likelihood function
+▶ maximum likelihood estimation (MLE): choose x to maximize px (y) (or l(x))
+▶ a convex optimization problem if log px (y) is concave in x for fixed y
+▶ not the same as log px (y) concave in y for fixed x, i.e., px (y) is a family of log-concave
+densities
+Convex Optimization Boyd and Vandenberghe 7.2
+
+--- SLIDE 221 ---
+Linear measurements with IID noise
+linear measurement model
+yi = aT i x + vi, i = 1, . . . , m
+▶ x ∈ Rn is vector of unknown parameters
+▶ vi is IID measurement noise, with density p(z)
+▶ yi is measurement: y ∈ Rm has density px (y) = ˛m i=1 p(yi − aT i x)
+maximum likelihood estimate: any solution x of
+maximize l(x) = ˝m i=1 log p(yi − aT i x)
+(y is observed value)
+Convex Optimization Boyd and Vandenberghe 7.3
+
+--- SLIDE 222 ---
+Examples
+▶ Gaussian noise N (0, 𝜎2): p(z) = (2𝜋𝜎2) −1/2e−z2/(2𝜎2 ) ,
+l(x) = − m 2 log(2𝜋𝜎2) − 1 2𝜎2 mÕ i=1 (aT i x − yi)2
+ML estimate is least-squares solution
+▶ Laplacian noise: p(z) = (1/(2a))e− |z|/a,
+l(x) = −m log(2a) − 1 a mÕ i=1 |aT i x − yi |
+ML estimate is ℓ1-norm solution
+▶ uniform noise on [−a, a]:
+l(x) =
+{ −m log(2a) |aT i x − yi | ≤ a, i = 1, . . . , m
+−∞ otherwise
+ML estimate is any x with |aT i x − yi | ≤ a
+Convex Optimization Boyd and Vandenberghe 7.4
+
+--- SLIDE 223 ---
+Logistic regression
+▶ random variable y ∈ {0, 1} with distribution
+p = prob(y = 1) = exp(aT u + b) 1 + exp(aT u + b)
+▶ a, b are parameters; u ∈ Rn are (observable) explanatory variables
+▶ estimation problem: estimate a, b from m observations (ui, yi)
+▶ log-likelihood function (for y1 = · · · = yk = 1, yk+1 = · · · = ym = 0):
+l(a, b) = log
+( kÖ
+i=1
+exp(aT ui + b)
+1 + exp(aT ui + b)
+mÖ
+i=k+1
+1
+1 + exp(aT ui + b)
+)
+=
+kÕ
+i=1
+(aT ui + b) −
+mÕ
+i=1
+log(1 + exp(aT ui + b))
+concave in a, b
+Convex Optimization Boyd and Vandenberghe 7.5
+
+--- SLIDE 224 ---
+Example
+u
+prob(y = 1)
+0 2 4 6 8 10
+0
+0.2
+0.4
+0.6
+0.8
+1
+▶ n = 1, m = 50 measurements; circles show points (ui, yi)
+▶ solid curve is ML estimate of p = exp(au + b)/(1 + exp(au + b))
+Convex Optimization Boyd and Vandenberghe 7.6
+
+--- SLIDE 225 ---
+Gaussian covariance estimation
+▶ fit Gaussian distribution N (0, Σ) to observed data y1, . . . , yN
+▶ log-likelihood is
+l(Σ) = 1 2 NÕ k=1 ( −2𝜋n − log det Σ − yT Σ−1y )
+= N 2 ( −2𝜋n − log det Σ − tr Σ−1Y )
+with Y = (1/N) ˝N k=1 yk yT k , the empirical covariance
+▶ l is not concave in Σ (the log det Σ term has the wrong sign)
+▶ with no constraints or regularization, MLE is empirical covariance Σml = Y
+Convex Optimization Boyd and Vandenberghe 7.7
+
+--- SLIDE 226 ---
+Change of variables
+▶ change variables to S = Σ−1
+▶ recover original parameter via Σ = S−1
+▶ S is the natural parameter in an exponential family description of a Gaussian
+▶ in terms of S, log-likelihood is
+l(S) = N 2 (−2𝜋n + log det S − tr SY)
+which is concave
+▶ (a similar trick can be used to handle nonzero mean)
+Convex Optimization Boyd and Vandenberghe 7.8
+
+--- SLIDE 227 ---
+Fitting a sparse inverse covariance
+▶ S is the precision matrix of the Gaussian
+▶ Sij = 0 means that yi and yj are independent, conditioned on yk , k ≠ i, j
+▶ sparse S means
+– many pairs of components are conditionally independent, given the others
+– y is described by a sparse (Gaussian) Bayes network
+▶ to fit data with S sparse, minimize convex function
+− log det S + tr SY + 𝜆
+Õ
+i≠j
+|Sij |
+over S ∈ Sn, with hyper-parameter 𝜆 ≥ 0
+Convex Optimization Boyd and Vandenberghe 7.9
+
+--- SLIDE 228 ---
+Example
+▶ example with n = 4, N = 10 samples generated from a sparse Strue
+Strue =
+ 1 0 0.5 0 0 1 0 0.1 0.5 0 1 0.3 0 0.1 0.3 1 
+▶ empirical and sparse estimate values of Σ−1 (with 𝜆 = 0.2)
+Y −1 =
+ 3 0.8 3.3 1.2 0.8 1.2 1.2 0.9 3.2 1.2 4.6 2.1 1.2 0.9 2.1 2.7  , ˆS =  0.9 0 0.6 0 0 0.7 0 0.1 0.6 0 1.1 0.2 0 0.1 0.2 1.2  .
+▶ estimation errors: Strue − Y −12 F = 49.8, Strue − ˆS 2 F = 0.2
+Convex Optimization Boyd and Vandenberghe 7.10
+
+--- SLIDE 229 ---
+Outline
+Maximum likelihood estimation
+Hypothesis testing
+Experiment design
+Convex Optimization Boyd and Vandenberghe 7.11
+
+--- SLIDE 230 ---
+(Binary) hypothesis testing
+detection (hypothesis testing) problem
+given observation of a random variable X ∈ {1, . . . , n}, choose between:
+▶ hypothesis 1: X was generated by distribution p = (p1, . . . , pn)
+▶ hypothesis 2: X was generated by distribution q = (q1, . . . , qn)
+randomized detector
+▶ a nonnegative matrix T ∈ R2×n, with 1T T = 1T
+▶ if we observe X = k, we choose hypothesis 1 with probability t1k , hypothesis 2 with
+probability t2k
+▶ if all elements of T are 0 or 1, it is called a deterministic detector
+Convex Optimization Boyd and Vandenberghe 7.12

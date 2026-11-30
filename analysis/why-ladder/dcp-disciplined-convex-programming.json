@@ -1,0 +1,61 @@
+{
+  "id": "course_concept:dcp-disciplined-convex-programming",
+  "title": "Disciplined Convex Programming (DCP): Verifying Curvature by Rules",
+  "kind": "course_concept",
+  "provenance": {
+    "source": "raw-material/sources/ch03_convex_functions.txt",
+    "sha256": "9fcdc43f4f659f877bc61a1b2adc58e4b19f0293cf02ad688ae4219ac4eb860e",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Instead of trying to decide automatically whether an arbitrary symbolic formula is convex (which is undecidable in general), Disciplined Convex Programming builds expressions from a library of known convex/concave atoms combined only by curvature-preserving composition rules.",
+    "why_it_helps": "Tracking curvature and monotonicity at every syntax-tree node lets a compiler verify convexity in linear time and automatically rewrite the problem into standard conic solver form without hand-derived algebra.",
+    "why_that_matters": "It resolves the information limit of recognizing hidden convexity: general black-box expressions hide whether a formula is secretly convex, whereas compositional rules carry a local certificate at every step.",
+    "fundamental_limit": "information",
+    "simple_picture": "Building a bridge only out of pre-certified steel beams joined with approved bolts so an inspector can sign off by checking each joint, instead of stress-testing a mystery sculpture.",
+    "disproof_test": "If an algorithm could decide convexity of arbitrary composed formulas in polynomial time without composition rules, or if a valid DCP expression ever produced a non-convex function, the DCP ruleset would be unnecessary or unsound."
+  },
+  "mml": {
+    "question_and_purpose": "Why does a modeling tool reject a formula that is mathematically a bowl, yet accept the same bowl rewritten in approved pieces?",
+    "everyday_words": [
+      "rules",
+      "pieces",
+      "check",
+      "sign",
+      "rewrite"
+    ],
+    "layer_1_plain_answer": "Checking whether a giant tangled formula is always a bowl is impossible in general. Instead, the tool checks small known pieces and tracks how their bend and sign combine under strict rules. Rewriting the formula out of approved pieces gives the tool the proof it needs to pass the check.",
+    "answer_changing_condition": "DCP rules are sufficient but not necessary: a genuinely convex formula can fail the check until you rewrite it using convex-preserving building blocks.",
+    "familiar_situation": "A strict type-checker rejecting clever untyped code that happens to work at runtime until you write explicit types the compiler can prove safe.",
+    "what_analogy_does_not_preserve": "A software type-checker only checks data shapes, whereas DCP tracks both curvature (convex, concave, affine) and monotonicity (increasing, decreasing) to preserve bowl shape across nested functions.",
+    "transfer": {
+      "unfamiliar_puzzle": "A student writes `sqrt(x^2 + y^2)` in CVXPY and gets a DCP error because `sqrt` is concave applied to a convex sum of squares, even though Euclidean norm is convex. How do they fix it?",
+      "same_mechanism_note": "Both hit the information limit of compositional verification: `concave(convex)` has unknown curvature under DCP rules, so the user replaces it with the certified `norm2([x, y])` atom."
+    },
+    "rubric": {
+      "strong": "Explains why `sqrt(x^2 + y^2)` violates DCP (`concave(convex)` is unknown curvature) even though it is convex, and rewrites it using the certified `norm2` atom.",
+      "partial": "Says to use `norm2` instead of `sqrt(x^2 + y^2)` without explaining the curvature-composition rule.",
+      "misconception": "Assumes a DCP rejection proves the mathematical problem is non-convex."
+    },
+    "precise_terms": [
+      {
+        "term": "Disciplined Convex Programming (DCP)",
+        "plain_meaning": "A compositional ruleset combining known convex/concave atoms and monotonicity rules to certify convexity automatically."
+      },
+      {
+        "term": "Curvature-Preserving Composition",
+        "plain_meaning": "Rules such as convex + nondecreasing applied to convex remains convex, while concave applied to convex has unknown curvature."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "ch03_convex_functions.txt (Slides 44-86): Operations that preserve convexity (nonnegative weighted sums, affine composition, pointwise max, scalar/vector composition rules).",
+        "raw-material/sources/lectures.html: Links directly to CVXPY and the Stanford DCP tool (dcp.stanford.edu)."
+      ],
+      "evidence_boundaries": "DCP guarantees convexity when accepted, but rejecting an expression only means the rules could not prove convexity—not that the function is non-convex.",
+      "verification_script": "none"
+    }
+  }
+}
