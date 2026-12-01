@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-12-01T00:23:13+00:00",
+  "domain_id": "stanford-ee364a-convex-optimization-concepts-research",
+  "source_type": "course",
+  "drive_subfolder": "stanford-ee364a-convex-optimization-concepts-research",
+  "files_scanned": 19,
+  "new_files": 19,
+  "changed_files": 0,
+  "unchanged_files": 0,
+  "existing_mml_packets": 0,
+  "cluster_count": 2,
+  "wave_size": 4,
+  "waves": [
+    {
+      "wave": 1,
+      "clusters": [
+        "raw-material",
+        "analysis"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "cluster": "raw-material",
+      "file_count": 10,
+      "new_or_changed": 10,
+      "total_kb": 381.9,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "raw-material/sources/ch01_02_convex_sets.txt",
+        "raw-material/sources/ch03_convex_functions.txt",
+        "raw-material/sources/ch04_convex_problems.txt",
+        "raw-material/sources/ch05_duality_kkt.txt",
+        "raw-material/sources/ch06_approximation_and_fitting.txt"
+      ],
+      "all_files": [
+        "raw-material/sources/ch01_02_convex_sets.txt",
+        "raw-material/sources/ch03_convex_functions.txt",
+        "raw-material/sources/ch04_convex_problems.txt",
+        "raw-material/sources/ch05_duality_kkt.txt",
+        "raw-material/sources/ch06_approximation_and_fitting.txt",
+        "raw-material/sources/ch09_unconstrained_newton.txt",
+        "raw-material/sources/ch11_interior_point.txt",
+        "raw-material/sources/cvxbook-home.html",
+        "raw-material/sources/ee364a-home.html",
+        "raw-material/sources/lectures.html"
+      ]
+    },
+    {
+      "cluster": "analysis",
+      "file_count": 9,
+      "new_or_changed": 9,
+      "total_kb": 34.8,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "analysis/why-ladder/INDEX.md",
+        "analysis/why-ladder/convex-local-implies-global.md",
+        "analysis/why-ladder/dcp-disciplined-convex-programming.md",
+        "analysis/why-ladder/kkt-complementary-slackness.md",
+        "analysis/why-ladder/l1-regularization-and-sparse-recovery.md"
+      ],
+      "all_files": [
+        "analysis/why-ladder/INDEX.md",
+        "analysis/why-ladder/convex-local-implies-global.md",
+        "analysis/why-ladder/dcp-disciplined-convex-programming.md",
+        "analysis/why-ladder/kkt-complementary-slackness.md",
+        "analysis/why-ladder/l1-regularization-and-sparse-recovery.md",
+        "analysis/why-ladder/lagrange-duality-and-slater.md",
+        "analysis/why-ladder/log-barrier-interior-point.md",
+        "analysis/why-ladder/newton-curvature-vs-steepest-descent.md",
+        "analysis/why-ladder/separating-hyperplane-geometry.md"
+      ]
+    }
+  ]
+}
