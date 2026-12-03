@@ -1,54 +1,39 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Evidence Ledger — Stanford EE364A (Convex Opt)</title>
-  <link rel="stylesheet" href="kit/tokens.css">
-  <link rel="stylesheet" href="reader.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources · Stanford EE364A</title>
+<link rel="stylesheet" href="sd-kit/site.css">
 </head>
-<body>
-  <nav class="sd-nav">
-    <div class="sd-brand"><a href="index.html">Stanford EE364A (Convex Opt)</a></div>
-    <div>
-      <a href="index.html">Start</a>
-      <a href="experiments.html">Zero-GPU Lab</a>
-      <a href="sources.html">Evidence Ledger</a>
-      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
-    </div>
-  </nav>
-  
-  <header class="sd-hero">
-    <div class="sd-wrap">
-      <div class="sd-kicker">Provenance &amp; Audit Ledger</div>
-      <h1>Pinned Sources &amp; Review Gate</h1>
-      <p class="sd-lead">Official course URL: <a style="color:#f7c7a9" href="https://web.stanford.edu/class/ee364a/">https://web.stanford.edu/class/ee364a/</a></p>
-    </div>
-  </header>
-  <main class="sd-wrap"><section class="sd-section">
-    <table class="sd-table">
-      <thead><tr><th>Packet ID</th><th>Pinned Local Source</th><th>SHA-256</th><th>Review Status</th></tr></thead>
-      <tbody><tr><td>course_concept:ee364a-convex-local-global</td><td><code>raw-material/sources/ch04_convex_problems.txt</code></td><td><code>319a592a039c334e...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:dcp-disciplined-convex-programming</td><td><code>raw-material/sources/ch03_convex_functions.txt</code></td><td><code>9fcdc43f4f659f87...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:ee364a-kkt-complementary-slackness</td><td><code>raw-material/sources/ch05_duality_kkt.txt</code></td><td><code>ef5747c51c117a36...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:l1-regularization-and-sparse-recovery</td><td><code>raw-material/sources/ch06_approximation_and_fitting.txt</code></td><td><code>32002c0d39b8fcd1...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:ee364a-lagrange-duality-slater</td><td><code>raw-material/sources/ch05_duality_kkt.txt</code></td><td><code>ef5747c51c117a36...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:ee364a-log-barrier-interior-point</td><td><code>raw-material/sources/ch11_interior_point.txt</code></td><td><code>a00ef294cd70f2d6...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:ee364a-newton-vs-gradient</td><td><code>raw-material/sources/ch09_unconstrained_newton.txt</code></td><td><code>8f45edef3684428c...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:ee364a-separating-hyperplane</td><td><code>raw-material/sources/ch01_02_convex_sets.txt</code></td><td><code>c7bf0ccfc7fb09b3...</code></td><td>draft_awaiting_meaning_review</td></tr></tbody>
-    </table>
-  </section></main>
-
-  <footer class="sd-footer">
-    <div class="sd-wrap">
-      <strong>Stanford EE364A: Convex Optimization I (Stephen Boyd)</strong> · Source-pinned first-principles research lab.
-      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
-    </div>
-  </footer>
-  <script>
-    (function () {
-      var btn = document.getElementById("themeToggle");
-      var saved = localStorage.getItem("sd-theme");
-      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
-      btn.addEventListener("click", function () {
-        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", cur);
-        localStorage.setItem("sd-theme", cur);
-      });
-    })();
-  </script>
+<body class="sx-page">
+<main class="sx-wrap"><p class="sx-kicker">Stanford EE364A</p><h1 class="sx-h1">Sources</h1><p class="sx-lede">Source: The Stanford EE364A course pages, eight chapters of its textbook and short concept notes written from them, plus a small re-run of three ideas.</p><section aria-label="Notes"><ul class="sx-notes"><li>The material is textbook chapter text and short concept notes, not the lectures themselves; each lecture entry is a textbook chapter.</li><li>The four units are our grouping of neighbouring chapters; the course does not name them.</li><li>Numbers marked as a re-run come from a small deterministic problem written for this course, not from the lectures.</li><li>Numbers marked as a puzzle example come from the concept notes' own puzzles and are examples, not measurements.</li><li>Everyday pictures are analogies: each keeps the mechanism and drops detail.</li><li>The limits are named by the concept notes; the notes themselves are drafts a person has not yet reviewed.</li></ul></section><section aria-label="One bottom, no traps"><h2 class="sx-h2">Unit 1 · One bottom, no traps</h2><div class="sx-table-wrap"><table class="sx-table"><caption>One bottom, no traps</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>In a convex problem every local bottom is the global bottom: Starting points</td><td>5 starts</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>From 5 spread starting points, the convex bowl converges to 1 unique global minimum (x=2.0), while the non-convex ripple traps descent in 4 distinct local minima. (the re-run's first experiment)</td></tr>
+<tr><td>In a convex problem every local bottom is the global bottom: Stopping valleys, convex bowl</td><td>1 valleys</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>From 5 spread starting points, the convex bowl converges to 1 unique global minimum (x=2.0), while the non-convex ripple traps descent in 4 distinct local minima. (the re-run's first experiment)</td></tr>
+<tr><td>In a convex problem every local bottom is the global bottom: Stopping valleys, non-convex ripple</td><td>4 valleys</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>From 5 spread starting points, the convex bowl converges to 1 unique global minimum (x=2.0), while the non-convex ripple traps descent in 4 distinct local minima. (the re-run's first experiment)</td></tr>
+</tbody></table></div></section>
+<section aria-label="Reading and shaping a convex problem"><h2 class="sx-h2">Unit 2 · Reading and shaping a convex problem</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Reading and shaping a convex problem</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>The absolute-value penalty: sharp corners give exact zeros: Gene markers (puzzle example)</td><td>500 markers</td><td>From a concept note</td><td>analysis/why-ladder/l1-regularization-and-sparse-recovery.md</td><td>A genomics team has 500 gene markers and only 40 patient samples (the concept note's puzzle; example)</td></tr>
+<tr><td>The absolute-value penalty: sharp corners give exact zeros: Patient samples (puzzle example)</td><td>40 samples</td><td>From a concept note</td><td>analysis/why-ladder/l1-regularization-and-sparse-recovery.md</td><td>A genomics team has 500 gene markers and only 40 patient samples (the concept note's puzzle; example)</td></tr>
+<tr><td>The absolute-value penalty: sharp corners give exact zeros: Genes that drive the response (puzzle example)</td><td>5 genes</td><td>From a concept note</td><td>analysis/why-ladder/l1-regularization-and-sparse-recovery.md</td><td>knowing ~5 genes drive a drug response (the concept note's puzzle; about five; example)</td></tr>
+</tbody></table></div></section>
+<section aria-label="Prices and proofs"><h2 class="sx-h2">Unit 3 · Prices and proofs</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Prices and proofs</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>Dual prices give a floor under the cost: Cost of the plan found, ceiling</td><td>2 cost</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>Primal optimum is p*=2.00. A suboptimal price (lambda=0.5) certifies gap=1.125, while the KKT price (lambda*=2.0) hits g*=2.00 with gap=0.0000. (the re-run's second experiment)</td></tr>
+<tr><td>Dual prices give a floor under the cost: Floor at the matching price</td><td>2 cost</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>Primal optimum is p*=2.00. A suboptimal price (lambda=0.5) certifies gap=1.125, while the KKT price (lambda*=2.0) hits g*=2.00 with gap=0.0000. (price 2.0)</td></tr>
+<tr><td>Dual prices give a floor under the cost: Gap at price 0.5</td><td>1.125 cost</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>Primal optimum is p*=2.00. A suboptimal price (lambda=0.5) certifies gap=1.125, while the KKT price (lambda*=2.0) hits g*=2.00 with gap=0.0000. (the re-run's second experiment)</td></tr>
+<tr><td>Dual prices give a floor under the cost: Floor at price 0.5</td><td>0.875 cost</td><td>Our reading</td><td>experiments/results/summary.json</td><td>Primal optimum is p*=2.00. A suboptimal price (lambda=0.5) certifies gap=1.125, while the KKT price (lambda*=2.0) hits g*=2.00 with gap=0.0000. (best cost minus the gap at price 0.5)</td></tr>
+<tr><td>Walls you press on carry a price; walls you do not touch cost zero: Oven use (puzzle example)</td><td>100 %</td><td>From a concept note</td><td>analysis/why-ladder/kkt-complementary-slackness.md</td><td>80% warehouse use (slack) and 100% oven use (tight) (the concept note's puzzle; example)</td></tr>
+<tr><td>Walls you press on carry a price; walls you do not touch cost zero: Warehouse use (puzzle example)</td><td>80 %</td><td>From a concept note</td><td>analysis/why-ladder/kkt-complementary-slackness.md</td><td>80% warehouse use (slack) and 100% oven use (tight) (the concept note's puzzle; example)</td></tr>
+<tr><td>Walls you press on carry a price; walls you do not touch cost zero: Price of the wall you press on</td><td>2 price</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>Primal optimum is p*=2.00. A suboptimal price (lambda=0.5) certifies gap=1.125, while the KKT price (lambda*=2.0) hits g*=2.00 with gap=0.0000. (the re-run's price at the best point)</td></tr>
+</tbody></table></div></section>
+<section aria-label="Solving it"><h2 class="sx-h2">Unit 4 · Solving it</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Solving it</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>A curve-aware step goes down the valley floor: Plain steps in the puzzle (example)</td><td>10,000 steps</td><td>From a concept note</td><td>analysis/why-ladder/newton-curvature-vs-steepest-descent.md</td><td>takes 10,000 plain steps to converge (the concept note's puzzle; example)</td></tr>
+<tr><td>A curve-aware step goes down the valley floor: Curve-aware steps in the puzzle (example)</td><td>6 steps</td><td>From a concept note</td><td>analysis/why-ladder/newton-curvature-vs-steepest-descent.md</td><td>finish in 6 steps (the concept note's puzzle; example)</td></tr>
+<tr><td>A soft wall that shrinks along a path: Gap at barrier weight 1</td><td>1 gap</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>x*(t) = gap = 1.0000 (the re-run's third experiment)</td></tr>
+<tr><td>A soft wall that shrinks along a path: Gap at barrier weight 10</td><td>0.1 gap</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>x*(t) = gap = 0.1000 (the re-run's third experiment)</td></tr>
+<tr><td>A soft wall that shrinks along a path: Gap at barrier weight 100</td><td>0.01 gap</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>x*(t) = gap = 0.0100 (the re-run's third experiment)</td></tr>
+<tr><td>A soft wall that shrinks along a path: Gap at barrier weight 1000</td><td>0.001 gap</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>x*(t) = gap = 0.0010 (the re-run's third experiment)</td></tr>
+</tbody></table></div></section></main>
+<nav class="sx-nav" aria-label="Pages"><a href="index.html">Stanford EE364A</a></nav>
 </body>
 </html>
