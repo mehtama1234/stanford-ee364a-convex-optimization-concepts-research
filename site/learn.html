@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" data-theme="research-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stanford-ee364a-convex-optimization-concepts-research — Signal-Desk Active Learning Workbench</title>
+<style>
+  :root {
+    --page: #faf7f2; --paper: #ffffff; --sand: #f2ece3; --ink: #1f1916; --muted: #655952;
+    --line: #e2d8cc; --line-strong: #c8bbae; --rust: #b54726; --espresso: #2c221e;
+    --on-espresso: #faf7f2; --selected-fill: rgba(181, 71, 38, 0.10); --radius: 10px;
+    --font-display: Georgia, "Iowan Old Style", serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  [data-theme="research-dark"] {
+    color-scheme: dark;
+    --page: #151210; --paper: #1e1916; --sand: #27201c; --ink: #f4ede4; --muted: #b0a398;
+    --line: #342b26; --line-strong: #4d4038; --rust: #e07a54; --espresso: #f4c2a3;
+    --on-espresso: #1c1512; --selected-fill: rgba(224, 122, 84, 0.14);
+  }
+  [data-theme="pitch"] {
+    color-scheme: light;
+    --page: #ffffff; --paper: #ffffff; --sand: #f6f4f0; --ink: #111111; --muted: #57534e;
+    --line: #e5e0d8; --line-strong: #1f1916; --rust: #a63d1e; --espresso: #111111;
+    --on-espresso: #ffffff; --selected-fill: rgba(166, 61, 30, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--page); line-height: 1.55; }
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--sand); border-bottom: 1.5px solid var(--line-strong); padding: 12px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { font: 600 1.05rem/1.2 var(--font-display); }
+  .brand small { display: block; font: 500 0.78rem/1.2 var(--font-mono); color: var(--muted); }
+  .themes { display: inline-flex; border: 1.5px solid var(--line-strong); border-radius: 8px; overflow: hidden; background: var(--paper); }
+  .themes button { border: 0; border-inline-start: 1px solid var(--line); background: transparent; color: var(--muted); padding: 6px 10px; font: 600 12px/1 var(--font-body); cursor: pointer; }
+  .themes button:first-child { border-inline-start: 0; }
+  .themes button[aria-pressed="true"] { background: var(--espresso); color: var(--on-espresso); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 64px; display: flex; flex-direction: column; gap: 18px; }
+  .panel { background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .panel--accent { border-top: 4px solid var(--rust); }
+  .eyebrow { margin: 0; font: 600 11px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); }
+  h1 { margin: 6px 0 4px; font: 600 clamp(1.5rem, 2.5vw, 2rem)/1.2 var(--font-display); }
+  h2 { margin: 4px 0 8px; font: 600 1.2rem/1.25 var(--font-display); }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .between { justify-content: space-between; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--paper); color: var(--ink); font: 600 12px/1.1 var(--font-body); cursor: pointer; }
+  .pill[aria-pressed="true"] { background: var(--rust); border-color: var(--rust); color: #fff; }
+  .pill--tag { cursor: default; background: var(--sand); border-color: var(--line); font-family: var(--font-mono); font-size: 11px; }
+  input[type="search"] { flex: 1 1 220px; padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--line-strong); background: var(--page); color: var(--ink); font: inherit; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .tab { padding: 6px 12px; border-radius: 8px; border: 1.5px solid var(--line-strong); background: var(--sand); color: var(--ink); font: 600 12px/1.1 var(--font-body); cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--espresso); border-color: var(--espresso); color: var(--on-espresso); }
+  .ladder { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 10px 0 0; }
+  .ladder li { background: var(--page); border: 1px solid var(--line); border-top: 3px solid var(--rust); border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; }
+  .ladder b { display: block; font: 600 11px/1.2 var(--font-mono); text-transform: uppercase; color: var(--rust); margin-bottom: 4px; }
+  textarea { width: 100%; min-height: 76px; margin-top: 8px; padding: 10px; border: 1.5px solid var(--line-strong); border-radius: 8px; background: var(--page); color: var(--ink); font-family: inherit; }
+  .rubric { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+  .rubric > div { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--page); font-size: 0.9rem; }
+  .labs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; margin-top: 8px; }
+  .metric { padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); font: 500 11px/1.25 var(--font-mono); }
+  .metric b { display: block; font-size: 13px; color: var(--ink); margin-top: 2px; }
+  .bar { height: 8px; border-radius: 999px; background: var(--sand); overflow: hidden; margin-top: 8px; }
+  .bar > span { display: block; height: 100%; background: var(--rust); transition: width 180ms ease; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">stanford-ee364a-convex-optimization-concepts-research<small>Signal-Desk OS · First-Principles Active Learning Workbench</small></div>
+  <div class="themes" role="group" aria-label="Color theme">
+    <button type="button" data-set-theme="research-dark" aria-pressed="true">Dark</button>
+    <button type="button" data-set-theme="research" aria-pressed="false">Paper</button>
+    <button type="button" data-set-theme="pitch" aria-pressed="false">Pitch</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel panel--accent">
+    <p class="eyebrow">Generated 2026-12-09 · Recall-first MML &amp; 5-Rung Why-Ladder</p>
+    <h1>stanford-ee364a-convex-optimization-concepts-research — Active Learning Workbench</h1>
+    <div class="meta" id="summary-line">4 validated MML packets · 4 Zero-GPU labs · Press / to search</div>
+    <div class="bar" aria-label="Local mastery progress"><span id="mastery-bar" style="width:0%"></span></div>
+  </section>
+  <section class="panel">
+    <div class="row">
+      <input id="search" type="search" placeholder="Search concepts, plain answers, or mechanisms (press /)..." aria-label="Search concepts">
+      <div class="row" id="limit-pills"></div>
+    </div>
+  </section>
+  <div id="app"></div>
+  <section class="panel" id="labs-section" style="display:none">
+    <p class="eyebrow">Deterministic Zero-GPU verification labs</p>
+    <h2>Verified Simulation Results</h2>
+    <div class="labs-grid" id="labs-grid"></div>
+  </section>
+</main>
+<script>
+const DATA = {"domain_id": "stanford-ee364a-convex-optimization-concepts-research", "packets": [{"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:convex-local-implies-global", "kind": "domain_synthesis", "domain_id": "stanford-ee364a-convex-optimization-concepts-research", "title": "Why Every Local Minimum in a Convex Problem Is Guaranteed to Be Global", "question_and_purpose": "How can you be sure the bottom of the valley you found is the lowest point on the whole map?", "prior_understanding": "general_curious_reader", "everyday_words": ["bowl", "line", "downhill", "trap", "bottom"], "layer_1_plain_answer": "On a hilly map, walking downhill can leave you stuck in a small trap while a deeper valley sits over the ridge. Inside a single smooth bowl, a straight line to any lower spot always stays inside the bowl and heads downhill. Therefore, once every nearby step goes uphill, you are at the true bottom. If the map has even one second dimple or a forbidden wall cutting across the bowl, stopping downhill no longer proves you found the lowest point.", "why_ladder": {"what_changed": "Formulating both the feasible region and the objective function as convex sets and functions removes all non-global traps.", "why_it_helps": "Any straight line between a current point and a strictly better point stays feasible and slopes strictly downhill, so a point with no downhill neighbor cannot have any better point anywhere.", "why_that_matters": "Non-convex search can burn unbounded time checking exponentially many starting points without ever knowing if a better valley hides elsewhere.", "fundamental_limit": "boundary_constraint", "simple_picture": "Dropping a marble inside a single smooth cereal bowl: wherever it stops rolling is guaranteed to be the lowest point in the entire bowl.", "disproof_test": "Add a single non-convex bump or an excluded hole in the feasible floor, and a marble can stop at a false local bottom far above the true lowest point."}, "familiar_situation": {"example": "Pouring water into a single curved basin: the water settles at the unique lowest drain regardless of where you pour it.", "what_analogy_does_not_preserve": "A physical bowl is two-dimensional and easy to see, whereas real problems live in thousands of variables where proving bowl-shape requires algebra rather than sight."}, "concepts": [{"word": "bowl", "meaning": "A surface that curves upward so every chord lies above the surface."}, {"word": "line", "meaning": "A straight path between any two valid points that stays completely valid."}, {"word": "trap", "meaning": "A shallow false bottom where nearby steps go uphill even though a deeper spot exists."}], "relationships": ["Convexity of the feasible set keeps every connecting line segment feasible.", "Convexity of the objective forces any line toward a better point to slope downhill."], "mechanism": ["Verify the feasible region is a convex set.", "Verify the cost function is convex.", "Follow any downhill direction until no local downhill step exists, certifying global optimality."], "boundary": "Covers convex optimization problems from Boyd & Vandenberghe Ch. 4; discrete integer constraints break convexity.", "precise_terms": [{"term": "Convex set & convex function", "plain_anchor": "A region containing every straight segment between its points, and a bowl-shaped surface lying below every chord."}, {"term": "Global optimality certificate", "plain_anchor": "Proof that no feasible point anywhere can beat the current solution."}], "evidence": {"source": "research/deep-surveys/convex-local-implies-global.md", "inspection_scope": "selected_sections_read", "what_proof_does_not_establish": "Covers convex optimization problems from Boyd & Vandenberghe Ch. 4; discrete integer constraints break convexity.", "source_sha256": "d6cfd7235f393ad4c76604688be2c5c0042ebdce6b0c215ff3e177f6edab6dc9", "source_spans": ["raw-material/sources/ch04_convex_problems.txt: Section 4.2 Convex optimization problems"], "lab_script": "labs/lab01_convex_local_implies_global.py"}, "challenge": "Could a flat plateau still trick a solver into thinking it is at a different minimum? All points on a convex flat minimum share the exact same global minimum cost.", "transfer": {"scenario": "A power grid operator chooses generator outputs to minimize quadratic fuel cost subject to linear transmission limits. Why do two engineers starting from completely different initial schedules converge to the exact same minimum cost?", "question": "Why do both engineers reach the exact same minimum cost, and what change to the cost or constraints would break that guarantee?"}, "rubric": {"strong": "Shows that the objective is bowl-shaped and the linear limits keep every connecting line feasible, so any local optimum is globally optimal.", "partial": "Says the solver is reliable without citing convexity of both cost and feasible region.", "misconception": "Thinks running more random restarts is always necessary even for convex problems."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:kkt-complementary-slackness", "kind": "domain_synthesis", "domain_id": "stanford-ee364a-convex-optimization-concepts-research", "title": "Why Active Constraints Carry Price While Slack Constraints Cost Zero", "question_and_purpose": "When a project has ten limits, how do you know which limits are actually holding you back?", "prior_understanding": "general_curious_reader", "everyday_words": ["wall", "room", "push", "price", "zero"], "layer_1_plain_answer": "At the best feasible point, any limit with extra room left over does not hold you back, so its shadow price is zero. Only a wall you are pressed tightly against can exert a push to balance your downhill pull. Paying to move a wall you are not touching cannot improve the answer. If you move a tight wall far enough that you hit a different limit first, the old wall gains room and a new bottleneck takes over.", "why_ladder": {"what_changed": "The KKT optimality conditions pair stationarity of the penalized objective with complementary slackness: either a constraint is tight at the boundary or its multiplier is zero.", "why_it_helps": "Complementary slackness immediately identifies which limits actually bind the solution and quantifies the exact marginal cost savings from relaxing each tight limit.", "why_that_matters": "Resources with unused slack have zero marginal value at the optimum, preventing wasted spending on expanding non-bottleneck limits.", "fundamental_limit": "boundary_constraint", "simple_picture": "A marble resting against the left wall of a tilted box feels a push only from the left wall; the far right wall it never touches exerts zero force.", "disproof_test": "If a solver claims a constraint has a positive shadow price while the solution still has unused headroom away from that wall, the candidate violates optimality."}, "familiar_situation": {"example": "Expanding a highway lane before a narrow bridge does not speed up traffic because only the bridge bottleneck is tight.", "what_analogy_does_not_preserve": "Traffic has nonlinear congestion waves, whereas in convex optimization the exact rate of improvement per unit of wall movement equals the dual multiplier."}, "concepts": [{"word": "wall", "meaning": "An inequality constraint boundary limiting feasible choices."}, {"word": "room", "meaning": "Unused slack distance between the solution and a constraint wall."}, {"word": "price", "meaning": "The marginal cost reduction per unit of relaxing a tight wall."}], "relationships": ["Unused constraint room forces the corresponding dual price to zero.", "Positive dual price requires the solution to sit tightly on that constraint wall."], "mechanism": ["Check primal and dual feasibility of the candidate pair.", "Verify the combined Lagrangian gradient equals zero.", "Confirm each constraint either has zero slack or zero dual multiplier."], "boundary": "Necessary and sufficient for differentiable convex problems with strong duality; only necessary for non-convex smooth problems.", "precise_terms": [{"term": "Complementary slackness", "plain_anchor": "The rule that for every inequality limit, either unused slack is zero or its shadow price is zero."}, {"term": "KKT conditions", "plain_anchor": "The four algebraic checks (primal/dual feasibility, complementary slackness, zero combined slope) that certify optimality for convex problems."}], "evidence": {"source": "research/deep-surveys/kkt-complementary-slackness.md", "inspection_scope": "selected_sections_read", "what_proof_does_not_establish": "Necessary and sufficient for differentiable convex problems with strong duality; only necessary for non-convex smooth problems.", "source_sha256": "c130821de8757fa0745f8b07163f506525caa233a1af033dd33c037607348901", "source_spans": ["raw-material/sources/ch05_duality_kkt.txt: Section 5.5 Optimality conditions and KKT"], "lab_script": "labs/lab03_kkt_complementary_slackness.py"}, "challenge": "If a slack resource is offered at a tiny price, shouldn't we still buy a little? No: because the constraint is not binding at the optimum, relaxing it changes the optimal cost by zero.", "transfer": {"scenario": "A factory optimization shows 80% warehouse use (slack) and 100% oven use (tight). Management is offered a cheap warehouse expansion. Should they buy it?", "question": "Should management buy the cheap warehouse expansion, and which constraint actually governs marginal profit?"}, "rubric": {"strong": "Declines the warehouse expansion because slack constraints have zero shadow price, and directs budget to expanding oven capacity.", "partial": "Notes the oven is full without linking slackness to zero marginal value.", "misconception": "Assumes expanding any cheap resource always improves the optimal objective."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:lagrange-duality-and-slater", "kind": "domain_synthesis", "domain_id": "stanford-ee364a-convex-optimization-concepts-research", "title": "Why Dual Prices Certify How Close You Are to the True Optimum", "question_and_purpose": "How can a solver prove it is within 0.1% of the best possible answer without knowing the answer in advance?", "prior_understanding": "general_curious_reader", "everyday_words": ["floor", "ceiling", "price", "gap", "proof"], "layer_1_plain_answer": "Every valid plan you build gives a ceiling on the lowest possible cost. Turning hard limits into a non-negative price for breaking them builds a guaranteed floor below the true best cost. The gap between your ceiling and floor bounds your worst possible error, and when the gap hits zero you hold an exact proof. If the problem is not bowl-shaped or has no breathing room inside its limits, a permanent gap can remain between the best floor and the true answer.", "why_ladder": {"what_changed": "Lagrange duality relaxes hard constraints into non-negative prices and maximizes the resulting lower bound over all valid prices.", "why_it_helps": "Any feasible dual price vector produces a guaranteed lower bound on the true minimum cost, and under Slater's interior-point condition the best lower bound equals the exact minimum.", "why_that_matters": "Without a lower-bound certificate, an iterative solver cannot know whether stopping early leaves 0.01% or 50% cost on the table.", "fundamental_limit": "information", "simple_picture": "A buyer and a seller quoting prices until the seller's floor matches the buyer's ceiling—once both numbers meet, neither side needs to search further.", "disproof_test": "On a non-convex problem or a degenerate convex problem lacking a strictly feasible interior point, the dual ceiling can stay strictly below the true primal minimum."}, "familiar_situation": {"example": "Weighing a parcel on two scales—one always reads slightly high and one always reads slightly low—so when both needles read 4.0 kg you know the exact weight.", "what_analogy_does_not_preserve": "Scales measure passively, whereas the dual floor is actively pushed upward by tuning constraint prices to make the lower bound as tight as possible."}, "concepts": [{"word": "floor", "meaning": "A guaranteed lower bound on the best possible cost."}, {"word": "ceiling", "meaning": "The cost of any valid feasible plan."}, {"word": "gap", "meaning": "The distance between the current ceiling and dual floor."}], "relationships": ["Non-negative constraint prices turn constrained minimization into a lower-bound dual function.", "Slater interior feasibility closes the duality gap to zero for convex problems."], "mechanism": ["Add non-negative prices times constraint violations to the objective.", "Minimize the resulting Lagrangian over all unconstrained variables to get a lower bound.", "Tune prices upward to raise the floor until it meets the feasible primal ceiling."], "boundary": "Covers weak and strong duality from Boyd & Vandenberghe Ch. 5; non-convex problems generally exhibit a non-zero duality gap.", "precise_terms": [{"term": "Duality gap", "plain_anchor": "The difference between a feasible primal solution's cost and a feasible dual lower bound."}, {"term": "Slater's condition", "plain_anchor": "Existence of a strictly interior feasible point, which guarantees zero duality gap for convex problems."}], "evidence": {"source": "research/deep-surveys/lagrange-duality-and-slater.md", "inspection_scope": "selected_sections_read", "what_proof_does_not_establish": "Covers weak and strong duality from Boyd & Vandenberghe Ch. 5; non-convex problems generally exhibit a non-zero duality gap.", "source_sha256": "0fe470caf1a79835a3c52d6f0f4a086866ffe3e68ae5a606a0cc2aea310e38f7", "source_spans": ["raw-material/sources/ch05_duality_kkt.txt: Section 5.1–5.3 Lagrange dual function and Slater's condition"], "lab_script": "labs/lab02_lagrange_duality_and_slater.py"}, "challenge": "Why not just stop when step sizes get small? Small steps can happen far from the optimum on flat valleys, whereas the duality gap bounds true suboptimality.", "transfer": {"scenario": "A cloud router solves a bandwidth allocation problem and stops after 50 iterations. How can it report to an operator that its current routing plan is guaranteed within $2 of optimal?", "question": "How can the router prove its cost is within $2 of optimal without knowing the exact optimum?"}, "rubric": {"strong": "Computes both the feasible primal cost and a feasible dual lower bound, showing their difference is at most $2.", "partial": "Checks that the last iteration changed cost by less than $2, which does not guarantee closeness to the global optimum.", "misconception": "Confuses small step sizes with being close to the true optimum."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:log-barrier-interior-point", "kind": "domain_synthesis", "domain_id": "stanford-ee364a-convex-optimization-concepts-research", "title": "Why Smooth Barrier Walls Let Newton's Method Solve Hard-Constrained Problems", "question_and_purpose": "How can a smooth downhill solver respect hard walls without crashing into sharp corners?", "prior_understanding": "general_curious_reader", "everyday_words": ["wall", "cushion", "shrink", "path", "corner"], "layer_1_plain_answer": "Hard walls create sharp corners where smooth downhill steps stall. Instead, line every wall with a gentle push-back cushion that grows infinite right at the edge. Find the smooth center, then shrink the cushion step by step along a smooth path until you settle right into the exact winning corner. If you shrink the cushion all at once in a single jump, the surface becomes too sharp and smooth steps overshoot.", "why_ladder": {"what_changed": "Interior-point methods replace hard inequality walls with a smooth logarithmic barrier penalty weighted by 1/t and follow the central path as t increases.", "why_it_helps": "Each fixed-t subproblem is smooth and unconstrained inside the feasible interior, allowing fast Newton steps while guaranteeing a duality gap of exactly m/t.", "why_that_matters": "Hard inequality corners break smooth curvature methods, whereas a shrinking smooth barrier reaches the true boundary optimum in O(sqrt(m)) outer steps.", "fundamental_limit": "boundary_constraint", "simple_picture": "Guiding a ship into a narrow dock using soft rubber bumpers that gradually deflate as you pull closer, instead of slamming straight into the concrete pier.", "disproof_test": "If you jump t from 1 to 10^9 in one giant leap instead of stepping smoothly along the central path, Newton's local bowl approximation breaks down and stalls."}, "familiar_situation": {"example": "Parking a car by centering it in the lane first, then tightening closer to the curb as you slow down.", "what_analogy_does_not_preserve": "Parking uses visual feedback, whereas the logarithmic barrier gives an exact closed-form guarantee that the remaining optimality gap equals the number of walls divided by the sharpness weight."}, "concepts": [{"word": "cushion", "meaning": "A smooth penalty that grows toward infinity as you approach a wall."}, {"word": "shrink", "meaning": "Reducing the cushion weight 1/t step by step."}, {"word": "path", "meaning": "The smooth curve of interior solutions leading to the exact constrained optimum."}], "relationships": ["Logarithmic barrier terms convert hard inequality walls into smooth unconstrained subproblems.", "Increasing barrier sharpness t shrinks the certified duality gap at rate m/t."], "mechanism": ["Start at a strictly interior feasible point.", "Minimize t*f0(x) - sum log(-fi(x)) using Newton steps.", "Multiply t by mu > 1 and repeat until m/t falls below target tolerance."], "boundary": "Covers barrier interior-point methods for convex problems with strictly feasible interior points from Boyd & Vandenberghe Ch. 11.", "precise_terms": [{"term": "Logarithmic barrier", "plain_anchor": "A smooth penalty equal to -sum log(-f_i(x)) that repels iterates from inequality boundaries."}, {"term": "Central path", "plain_anchor": "The smooth curve of barrier-optimal interior points converging to the exact constrained optimum as t grows."}], "evidence": {"source": "research/deep-surveys/log-barrier-interior-point.md", "inspection_scope": "selected_sections_read", "what_proof_does_not_establish": "Covers barrier interior-point methods for convex problems with strictly feasible interior points from Boyd & Vandenberghe Ch. 11.", "source_sha256": "9535386d82e1b7a61b726d10873ed9d3a26f39769d1e3043f5eaa228429ff0a9", "source_spans": ["raw-material/sources/ch11_interior_point.txt: Section 11.2–11.3 Logarithmic barrier and central path"], "lab_script": "labs/lab04_log_barrier_interior_point.py"}, "challenge": "Why not set t to 10^9 immediately to avoid outer loops? A huge t creates near-vertical walls that break Newton's quadratic approximation and stall progress.", "transfer": {"scenario": "A portfolio optimizer must keep 500 asset weights non-negative while minimizing risk. Why does adding a shrinking log push-back term solve it reliably in ~30 Newton steps?", "question": "Why does shrinking a log push-back term solve the 500-asset portfolio reliably, and what happens if t jumps too fast?"}, "rubric": {"strong": "Explains that the shrinking log barrier converts hard corners into smooth interior subproblems with an exact m/t gap guarantee.", "partial": "Says the barrier keeps weights positive without explaining why shrinking it along a path converges to the true boundary optimum.", "misconception": "Thinks the barrier permanently biases the final answer away from zero weights."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}], "labs": [{"lab_id": "lab01_convex_local_implies_global", "topic": "Convex Local Implies Global", "fundamental_limit": "boundary_constraint", "metrics": {"starts_tested": 4, "convex_global_min": 1.0, "convex_final_spread": 4.8e-07, "nonconvex_best_min": -0.4053, "nonconvex_trapped_spread": 0.2991}, "takeaway": "All 4 distant starting points converge to the exact same global minimum on the convex bowl, whereas the non-convex landscape traps starts at different heights."}, {"lab_id": "lab02_lagrange_duality_and_slater", "topic": "Lagrange Duality & Slater's Condition", "fundamental_limit": "information", "metrics": {"initial_primal_upper": 9.0, "initial_dual_lower": 3.0, "initial_duality_gap": 6.0, "final_primal_upper": 4.0004, "final_dual_lower": 4.0, "final_duality_gap": 0.00040002}, "takeaway": "Primal feasibility provides an upper ceiling and dual prices provide a lower floor; under Slater's condition their gap closes to zero."}, {"lab_id": "lab03_kkt_complementary_slackness", "topic": "KKT & Complementary Slackness", "fundamental_limit": "boundary_constraint", "metrics": {"base_cost": 4.0, "oven_slack": 0.0, "oven_shadow_price": 2.0, "warehouse_slack": 5.0, "warehouse_shadow_price": 0.0, "cost_change_if_warehouse_plus1": 0.0, "cost_change_if_oven_plus1": -1.75}, "takeaway": "Relaxing the slack warehouse constraint yields zero cost reduction (lambda=0), while relaxing the active oven constraint lowers cost."}, {"lab_id": "lab04_log_barrier_interior_point", "topic": "Log-Barrier Interior-Point Method", "fundamental_limit": "boundary_constraint", "metrics": {"outer_steps": 8, "total_newton_iters": 65, "final_x": 6.1e-05, "certified_gap_m_over_t": 6.1e-05, "true_suboptimality": 6.1e-05}, "takeaway": "Following the smooth central path with a shrinking log barrier reaches the boundary optimum with exact certified gap m/t."}]};
+const STORE_KEY = "signal-desk.learn." + DATA.domain_id;
+const THEME_KEY = "signal-desk.theme.v1";
+const LIMITS = ["information","waiting_or_movement","feedback_or_delay","sample_support","boundary_constraint","incentive_or_proxy_gap"];
+let activeLimit = "all";
+let query = "";
+let mastery = {};
+try { mastery = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch { mastery = {}; }
+
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  document.querySelectorAll("[data-set-theme]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setTheme === t)));
+  try { localStorage.setItem(THEME_KEY, t); } catch {}
+}
+try { const saved = localStorage.getItem(THEME_KEY); if (saved) applyTheme(saved); } catch {}
+document.querySelectorAll("[data-set-theme]").forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.setTheme)));
+
+const searchEl = document.getElementById("search");
+searchEl.addEventListener("input", () => { query = searchEl.value.trim().toLowerCase(); render(); });
+window.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== searchEl && document.activeElement.tagName !== "TEXTAREA") {
+    e.preventDefault(); searchEl.focus();
+  }
+});
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+}
+
+function updateMasteryUI() {
+  const total = DATA.packets.length || 1;
+  const strong = Object.values(mastery).filter(v => v === "strong").length;
+  const graded = Object.keys(mastery).length;
+  document.getElementById("mastery-bar").style.width = Math.round((strong / total) * 100) + "%";
+  document.getElementById("summary-line").textContent =
+    `${DATA.packets.length} validated MML packets · ${DATA.labs.length} Zero-GPU labs · ${strong} strong / ${graded} self-graded`;
+}
+
+function renderLimitPills() {
+  const host = document.getElementById("limit-pills");
+  host.innerHTML = "";
+  const counts = {};
+  DATA.packets.forEach(p => { const l = (p.why_ladder || {}).fundamental_limit || "boundary_constraint"; counts[l] = (counts[l] || 0) + 1; });
+  const mk = (id, label) => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "pill"; btn.textContent = label;
+    btn.setAttribute("aria-pressed", String(activeLimit === id));
+    btn.onclick = () => { activeLimit = id; renderLimitPills(); render(); };
+    host.appendChild(btn);
+  };
+  mk("all", `All (${DATA.packets.length})`);
+  LIMITS.forEach(l => { if (counts[l]) mk(l, `${l.replace(/_/g," ")} (${counts[l]})`); });
+}
+
+function render() {
+  updateMasteryUI();
+  const app = document.getElementById("app");
+  app.innerHTML = "";
+  const list = DATA.packets.filter(p => {
+    const wl = p.why_ladder || {};
+    if (activeLimit !== "all" && wl.fundamental_limit !== activeLimit) return false;
+    if (!query) return true;
+    return [p.title, p.question_and_purpose, p.layer_1_plain_answer, wl.what_changed].join(" ").toLowerCase().includes(query);
+  });
+  if (!list.length) {
+    app.innerHTML = '<div class="panel">No matching validated MML packets.</div>';
+    return;
+  }
+  list.forEach((p, idx) => {
+    const wl = p.why_ladder || {};
+    const fam = p.familiar_situation || {};
+    const tr = p.transfer || {};
+    const rb = p.rubric || {};
+    const rev = p.revision_data || {};
+    const id = p.id || p.title || String(idx);
+    const card = document.createElement("article");
+    card.className = "panel";
+    card.style.marginBottom = "14px";
+    card.innerHTML = `
+      <div class="row between">
+        <div class="row">
+          <span class="pill pill--tag">${esc(wl.fundamental_limit || "limit")}</span>
+          <span class="pill pill--tag">${esc(rev.review_status || "draft_awaiting_meaning_review")}</span>
+          ${mastery[id] ? `<span class="pill pill--tag">Self-grade: ${esc(mastery[id])}</span>` : ""}
+        </div>
+        <span class="meta">#${idx + 1}</span>
+      </div>
+      <h2>${esc(p.title || p.id)}</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" class="tab" data-tab="l1" aria-selected="true">Layer 1 · Everyday Words &amp; 5-Rung Ladder</button>
+        <button type="button" role="tab" class="tab" data-tab="l2" aria-selected="false">Layer 2 · Analogy &amp; Transfer Check</button>
+        <button type="button" role="tab" class="tab" data-tab="l3" aria-selected="false">Layer 3 · Formal &amp; Provenance</button>
+      </div>
+      <div data-pane="l1">
+        <p><strong>Puzzle:</strong> ${esc(p.question_and_purpose || "")}</p>
+        <p>${esc(p.layer_1_plain_answer || "")}</p>
+        <ol class="ladder">
+          <li><b>1 · What changed</b>${esc(wl.what_changed || "")}</li>
+          <li><b>2 · Why it helps</b>${esc(wl.why_it_helps || "")}</li>
+          <li><b>3 · Why that matters</b>${esc(wl.why_that_matters || "")}</li>
+          <li><b>4 · Simple picture</b>${esc(wl.simple_picture || "")}</li>
+          <li><b>5 · Disproof test</b>${esc(wl.disproof_test || "")}</li>
+        </ol>
+      </div>
+      <div data-pane="l2" style="display:none">
+        <p><strong>Familiar analogy:</strong> ${esc(fam.example || "")}</p>
+        <p><strong>Where the analogy breaks:</strong> ${esc(fam.what_analogy_does_not_preserve || "")}</p>
+        <p><strong>Transfer scenario:</strong> ${esc(tr.scenario || "")}<br><em>${esc(tr.question || "")}</em></p>
+        <textarea placeholder="Write your plain-language transfer answer before revealing the rubric..."></textarea>
+        <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Reveal Strong / Partial / Misconception Rubric</summary>
+          <div class="rubric">
+            <div><strong>Strong:</strong> ${esc(rb.strong || "")}</div>
+            <div><strong>Partial:</strong> ${esc(rb.partial || "")}</div>
+            <div><strong>Misconception:</strong> ${esc(rb.misconception || "")}</div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <span class="meta">Self-grade:</span>
+            <button type="button" class="pill" data-grade="strong">Strong</button>
+            <button type="button" class="pill" data-grade="partial">Partial</button>
+            <button type="button" class="pill" data-grade="review">Review again</button>
+          </div>
+        </details>
+      </div>
+      <div data-pane="l3" style="display:none">
+        <p><strong>Precise terms:</strong> ${esc(JSON.stringify(p.precise_terms || []))}</p>
+        <p class="meta"><strong>Claims allowed:</strong> ${esc(rev.claims_allowed === true ? "true" : "false")}</p>
+      </div>`;
+    card.querySelectorAll(".tab").forEach(btn => {
+      btn.onclick = () => {
+        const t = btn.dataset.tab;
+        card.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+        card.querySelectorAll("[data-pane]").forEach(pane => { pane.style.display = pane.dataset.pane === t ? "" : "none"; });
+      };
+    });
+    card.querySelectorAll("[data-grade]").forEach(btn => {
+      btn.onclick = () => {
+        mastery[id] = btn.dataset.grade;
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(mastery)); } catch {}
+        render();
+      };
+    });
+    app.appendChild(card);
+  });
+}
+
+if (DATA.labs && DATA.labs.length) {
+  document.getElementById("labs-section").style.display = "";
+  const grid = document.getElementById("labs-grid");
+  DATA.labs.forEach(lab => {
+    const div = document.createElement("div");
+    div.className = "panel";
+    const metrics = Object.entries(lab.metrics || {}).slice(0, 6).map(([k, v]) =>
+      `<div class="metric">${esc(k.replace(/_/g," "))}<b>${esc(v)}</b></div>`).join("");
+    div.innerHTML = `<span class="pill pill--tag">${esc(lab.fundamental_limit || "lab")}</span><h3 style="margin:6px 0 4px">${esc(lab.topic || lab.lab_id)}</h3><div class="meta">${esc(lab.lab_id || "")}</div><div class="metric-grid">${metrics}</div>`;
+    grid.appendChild(div);
+  });
+}
+
+renderLimitPills();
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-12-09T16:17:28+00:00",
+  "labs_passed": 4,
+  "labs": [
+    {
+      "lab_id": "lab01_convex_local_implies_global",
+      "topic": "Convex Local Implies Global",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "starts_tested": 4,
+        "convex_global_min": 1.0,
+        "convex_final_spread": 4.8e-07,
+        "nonconvex_best_min": -0.4053,
+        "nonconvex_trapped_spread": 0.2991
+      },
+      "takeaway": "All 4 distant starting points converge to the exact same global minimum on the convex bowl, whereas the non-convex landscape traps starts at different heights."
+    },
+    {
+      "lab_id": "lab02_lagrange_duality_and_slater",
+      "topic": "Lagrange Duality & Slater's Condition",
+      "fundamental_limit": "information",
+      "metrics": {
+        "initial_primal_upper": 9.0,
+        "initial_dual_lower": 3.0,
+        "initial_duality_gap": 6.0,
+        "final_primal_upper": 4.0004,
+        "final_dual_lower": 4.0,
+        "final_duality_gap": 0.00040002
+      },
+      "takeaway": "Primal feasibility provides an upper ceiling and dual prices provide a lower floor; under Slater's condition their gap closes to zero."
+    },
+    {
+      "lab_id": "lab03_kkt_complementary_slackness",
+      "topic": "KKT & Complementary Slackness",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "base_cost": 4.0,
+        "oven_slack": 0.0,
+        "oven_shadow_price": 2.0,
+        "warehouse_slack": 5.0,
+        "warehouse_shadow_price": 0.0,
+        "cost_change_if_warehouse_plus1": 0.0,
+        "cost_change_if_oven_plus1": -1.75
+      },
+      "takeaway": "Relaxing the slack warehouse constraint yields zero cost reduction (lambda=0), while relaxing the active oven constraint lowers cost."
+    },
+    {
+      "lab_id": "lab04_log_barrier_interior_point",
+      "topic": "Log-Barrier Interior-Point Method",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "outer_steps": 8,
+        "total_newton_iters": 65,
+        "final_x": 6.1e-05,
+        "certified_gap_m_over_t": 6.1e-05,
+        "true_suboptimality": 6.1e-05
+      },
+      "takeaway": "Following the smooth central path with a shrinking log barrier reaches the boundary optimum with exact certified gap m/t."
+    }
+  ]
+}

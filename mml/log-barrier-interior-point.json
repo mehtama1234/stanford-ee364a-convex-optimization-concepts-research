@@ -1,0 +1,88 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:log-barrier-interior-point",
+  "kind": "domain_synthesis",
+  "domain_id": "stanford-ee364a-convex-optimization-concepts-research",
+  "title": "Why Smooth Barrier Walls Let Newton's Method Solve Hard-Constrained Problems",
+  "question_and_purpose": "How can a smooth downhill solver respect hard walls without crashing into sharp corners?",
+  "prior_understanding": "general_curious_reader",
+  "everyday_words": [
+    "wall",
+    "cushion",
+    "shrink",
+    "path",
+    "corner"
+  ],
+  "layer_1_plain_answer": "Hard walls create sharp corners where smooth downhill steps stall. Instead, line every wall with a gentle push-back cushion that grows infinite right at the edge. Find the smooth center, then shrink the cushion step by step along a smooth path until you settle right into the exact winning corner. If you shrink the cushion all at once in a single jump, the surface becomes too sharp and smooth steps overshoot.",
+  "why_ladder": {
+    "what_changed": "Interior-point methods replace hard inequality walls with a smooth logarithmic barrier penalty weighted by 1/t and follow the central path as t increases.",
+    "why_it_helps": "Each fixed-t subproblem is smooth and unconstrained inside the feasible interior, allowing fast Newton steps while guaranteeing a duality gap of exactly m/t.",
+    "why_that_matters": "Hard inequality corners break smooth curvature methods, whereas a shrinking smooth barrier reaches the true boundary optimum in O(sqrt(m)) outer steps.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Guiding a ship into a narrow dock using soft rubber bumpers that gradually deflate as you pull closer, instead of slamming straight into the concrete pier.",
+    "disproof_test": "If you jump t from 1 to 10^9 in one giant leap instead of stepping smoothly along the central path, Newton's local bowl approximation breaks down and stalls."
+  },
+  "familiar_situation": {
+    "example": "Parking a car by centering it in the lane first, then tightening closer to the curb as you slow down.",
+    "what_analogy_does_not_preserve": "Parking uses visual feedback, whereas the logarithmic barrier gives an exact closed-form guarantee that the remaining optimality gap equals the number of walls divided by the sharpness weight."
+  },
+  "concepts": [
+    {
+      "word": "cushion",
+      "meaning": "A smooth penalty that grows toward infinity as you approach a wall."
+    },
+    {
+      "word": "shrink",
+      "meaning": "Reducing the cushion weight 1/t step by step."
+    },
+    {
+      "word": "path",
+      "meaning": "The smooth curve of interior solutions leading to the exact constrained optimum."
+    }
+  ],
+  "relationships": [
+    "Logarithmic barrier terms convert hard inequality walls into smooth unconstrained subproblems.",
+    "Increasing barrier sharpness t shrinks the certified duality gap at rate m/t."
+  ],
+  "mechanism": [
+    "Start at a strictly interior feasible point.",
+    "Minimize t*f0(x) - sum log(-fi(x)) using Newton steps.",
+    "Multiply t by mu > 1 and repeat until m/t falls below target tolerance."
+  ],
+  "boundary": "Covers barrier interior-point methods for convex problems with strictly feasible interior points from Boyd & Vandenberghe Ch. 11.",
+  "precise_terms": [
+    {
+      "term": "Logarithmic barrier",
+      "plain_anchor": "A smooth penalty equal to -sum log(-f_i(x)) that repels iterates from inequality boundaries."
+    },
+    {
+      "term": "Central path",
+      "plain_anchor": "The smooth curve of barrier-optimal interior points converging to the exact constrained optimum as t grows."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/log-barrier-interior-point.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Covers barrier interior-point methods for convex problems with strictly feasible interior points from Boyd & Vandenberghe Ch. 11.",
+    "source_sha256": "9535386d82e1b7a61b726d10873ed9d3a26f39769d1e3043f5eaa228429ff0a9",
+    "source_spans": [
+      "raw-material/sources/ch11_interior_point.txt: Section 11.2–11.3 Logarithmic barrier and central path"
+    ],
+    "lab_script": "labs/lab04_log_barrier_interior_point.py"
+  },
+  "challenge": "Why not set t to 10^9 immediately to avoid outer loops? A huge t creates near-vertical walls that break Newton's quadratic approximation and stall progress.",
+  "transfer": {
+    "scenario": "A portfolio optimizer must keep 500 asset weights non-negative while minimizing risk. Why does adding a shrinking log push-back term solve it reliably in ~30 Newton steps?",
+    "question": "Why does shrinking a log push-back term solve the 500-asset portfolio reliably, and what happens if t jumps too fast?"
+  },
+  "rubric": {
+    "strong": "Explains that the shrinking log barrier converts hard corners into smooth interior subproblems with an exact m/t gap guarantee.",
+    "partial": "Says the barrier keeps weights positive without explaining why shrinking it along a path converges to the true boundary optimum.",
+    "misconception": "Thinks the barrier permanently biases the final answer away from zero weights."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

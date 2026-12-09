@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-01T00:23:13+00:00",
+  "generated_at": "2026-12-09T16:14:46+00:00",
   "domain_id": "stanford-ee364a-convex-optimization-concepts-research",
   "source_type": "course",
   "drive_subfolder": "stanford-ee364a-convex-optimization-concepts-research",
   "files_scanned": 19,
-  "new_files": 19,
+  "new_files": 0,
   "changed_files": 0,
-  "unchanged_files": 0,
+  "unchanged_files": 19,
   "existing_mml_packets": 0,
   "cluster_count": 2,
   "wave_size": 4,
@@ -23,7 +23,7 @@
     {
       "cluster": "raw-material",
       "file_count": 10,
-      "new_or_changed": 10,
+      "new_or_changed": 0,
       "total_kb": 381.9,
       "has_mml_packet": false,
       "needs_action": true,
@@ -50,7 +50,7 @@
     {
       "cluster": "analysis",
       "file_count": 9,
-      "new_or_changed": 9,
+      "new_or_changed": 0,
       "total_kb": 34.8,
       "has_mml_packet": false,
       "needs_action": true,

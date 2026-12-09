@@ -1,0 +1,88 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:convex-local-implies-global",
+  "kind": "domain_synthesis",
+  "domain_id": "stanford-ee364a-convex-optimization-concepts-research",
+  "title": "Why Every Local Minimum in a Convex Problem Is Guaranteed to Be Global",
+  "question_and_purpose": "How can you be sure the bottom of the valley you found is the lowest point on the whole map?",
+  "prior_understanding": "general_curious_reader",
+  "everyday_words": [
+    "bowl",
+    "line",
+    "downhill",
+    "trap",
+    "bottom"
+  ],
+  "layer_1_plain_answer": "On a hilly map, walking downhill can leave you stuck in a small trap while a deeper valley sits over the ridge. Inside a single smooth bowl, a straight line to any lower spot always stays inside the bowl and heads downhill. Therefore, once every nearby step goes uphill, you are at the true bottom. If the map has even one second dimple or a forbidden wall cutting across the bowl, stopping downhill no longer proves you found the lowest point.",
+  "why_ladder": {
+    "what_changed": "Formulating both the feasible region and the objective function as convex sets and functions removes all non-global traps.",
+    "why_it_helps": "Any straight line between a current point and a strictly better point stays feasible and slopes strictly downhill, so a point with no downhill neighbor cannot have any better point anywhere.",
+    "why_that_matters": "Non-convex search can burn unbounded time checking exponentially many starting points without ever knowing if a better valley hides elsewhere.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Dropping a marble inside a single smooth cereal bowl: wherever it stops rolling is guaranteed to be the lowest point in the entire bowl.",
+    "disproof_test": "Add a single non-convex bump or an excluded hole in the feasible floor, and a marble can stop at a false local bottom far above the true lowest point."
+  },
+  "familiar_situation": {
+    "example": "Pouring water into a single curved basin: the water settles at the unique lowest drain regardless of where you pour it.",
+    "what_analogy_does_not_preserve": "A physical bowl is two-dimensional and easy to see, whereas real problems live in thousands of variables where proving bowl-shape requires algebra rather than sight."
+  },
+  "concepts": [
+    {
+      "word": "bowl",
+      "meaning": "A surface that curves upward so every chord lies above the surface."
+    },
+    {
+      "word": "line",
+      "meaning": "A straight path between any two valid points that stays completely valid."
+    },
+    {
+      "word": "trap",
+      "meaning": "A shallow false bottom where nearby steps go uphill even though a deeper spot exists."
+    }
+  ],
+  "relationships": [
+    "Convexity of the feasible set keeps every connecting line segment feasible.",
+    "Convexity of the objective forces any line toward a better point to slope downhill."
+  ],
+  "mechanism": [
+    "Verify the feasible region is a convex set.",
+    "Verify the cost function is convex.",
+    "Follow any downhill direction until no local downhill step exists, certifying global optimality."
+  ],
+  "boundary": "Covers convex optimization problems from Boyd & Vandenberghe Ch. 4; discrete integer constraints break convexity.",
+  "precise_terms": [
+    {
+      "term": "Convex set & convex function",
+      "plain_anchor": "A region containing every straight segment between its points, and a bowl-shaped surface lying below every chord."
+    },
+    {
+      "term": "Global optimality certificate",
+      "plain_anchor": "Proof that no feasible point anywhere can beat the current solution."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/convex-local-implies-global.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Covers convex optimization problems from Boyd & Vandenberghe Ch. 4; discrete integer constraints break convexity.",
+    "source_sha256": "d6cfd7235f393ad4c76604688be2c5c0042ebdce6b0c215ff3e177f6edab6dc9",
+    "source_spans": [
+      "raw-material/sources/ch04_convex_problems.txt: Section 4.2 Convex optimization problems"
+    ],
+    "lab_script": "labs/lab01_convex_local_implies_global.py"
+  },
+  "challenge": "Could a flat plateau still trick a solver into thinking it is at a different minimum? All points on a convex flat minimum share the exact same global minimum cost.",
+  "transfer": {
+    "scenario": "A power grid operator chooses generator outputs to minimize quadratic fuel cost subject to linear transmission limits. Why do two engineers starting from completely different initial schedules converge to the exact same minimum cost?",
+    "question": "Why do both engineers reach the exact same minimum cost, and what change to the cost or constraints would break that guarantee?"
+  },
+  "rubric": {
+    "strong": "Shows that the objective is bowl-shaped and the linear limits keep every connecting line feasible, so any local optimum is globally optimal.",
+    "partial": "Says the solver is reliable without citing convexity of both cost and feasible region.",
+    "misconception": "Thinks running more random restarts is always necessary even for convex problems."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}
