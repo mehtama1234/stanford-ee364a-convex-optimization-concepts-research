@@ -5,64 +5,124 @@
     "convex-local-implies-global-clean-writeup.md": {
       "id": "1kH1MfKaCLVMyTPJsfgH6SKGtTJIaYClPs4P5OFgMqcU",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:40+00:00"
+      "updated_at": "2026-12-09T16:32:53+00:00"
     },
     "convex-local-implies-global-notebooklm-source.md": {
       "id": "1mrmnK_jpC1AcyQdHj34fzlgZuzuSmQhgY7oxH71C_y0",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:43+00:00"
+      "updated_at": "2026-12-09T16:32:55+00:00"
     },
     "kkt-complementary-slackness-clean-writeup.md": {
       "id": "1bC7CLPAjyzzqTKyQWIKo4jLwm4QgUmxjmvxRZaSbdCk",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:46+00:00"
+      "updated_at": "2026-12-09T16:33:04+00:00"
     },
     "kkt-complementary-slackness-notebooklm-source.md": {
       "id": "1MVWhM3O4_AHNvI8RsvPi97vvl4ZZtY-JsAkK7SRd6QQ",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:48+00:00"
+      "updated_at": "2026-12-09T16:33:06+00:00"
     },
     "lagrange-duality-and-slater-clean-writeup.md": {
       "id": "1wjjaMlqGw9v9F-9Np1Ka3JPN8LwIEKYyt8-VxNG5mfw",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:51+00:00"
+      "updated_at": "2026-12-09T16:33:13+00:00"
     },
     "lagrange-duality-and-slater-notebooklm-source.md": {
       "id": "1LfSRh8kgRIiIK0VTX4cCD8rBOXzSsxcu0D7APxf4IoY",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:55+00:00"
+      "updated_at": "2026-12-09T16:33:15+00:00"
     },
     "log-barrier-interior-point-clean-writeup.md": {
       "id": "1sivaDlLlMuDkkT9Bj0V4VnKy26k5ds6lk3QL3NC8_DY",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:58+00:00"
+      "updated_at": "2026-12-09T16:33:18+00:00"
     },
     "log-barrier-interior-point-notebooklm-source.md": {
       "id": "1SPTOgmZz4_7EE7N_39V8n67Gfi2uQIIBO0g1BSh50ZE",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:18:02+00:00"
+      "updated_at": "2026-12-09T16:33:20+00:00"
     },
     "convex-local-implies-global-podcast-prompt.txt": {
       "id": "1_lMTUFa11pRnKFzk2nUArsbTnLjCWArG",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:18:02+00:00"
+      "updated_at": "2026-12-09T16:33:30+00:00"
     },
     "kkt-complementary-slackness-podcast-prompt.txt": {
       "id": "1_DG4R0XbnUKjQ7FiQ1OqH2qjp59-rJQJ",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:18:03+00:00"
+      "updated_at": "2026-12-09T16:33:34+00:00"
     },
     "lagrange-duality-and-slater-podcast-prompt.txt": {
       "id": "1bxRsLn3kXgsd7k3qIB0LuMhlK4PiiVT4",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:18:04+00:00"
+      "updated_at": "2026-12-09T16:33:38+00:00"
     },
     "log-barrier-interior-point-podcast-prompt.txt": {
       "id": "1vSx2QWNeChTsIU7QeQlfyJs_rFdqT5x7",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:18:06+00:00"
+      "updated_at": "2026-12-09T16:33:38+00:00"
+    },
+    "dcp-disciplined-convex-programming-clean-writeup.md": {
+      "id": "1Gh2HZtdQdWV2YMaK05OCQQmHVTHHEeSSTRneX9Fu1yU",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:32:58+00:00"
+    },
+    "dcp-disciplined-convex-programming-notebooklm-source.md": {
+      "id": "16yoPm7WzZEx1Jak5g9gNV9Kw9H_l3tFDEZ0DP_hvV30",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:33:02+00:00"
+    },
+    "l1-regularization-and-sparse-recovery-clean-writeup.md": {
+      "id": "1PM4n1zQQy6dtSzxDk5TIyYEnWeJLqI4gtxhMEJMerk8",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:33:08+00:00"
+    },
+    "l1-regularization-and-sparse-recovery-notebooklm-source.md": {
+      "id": "13fAVWqdXk_9fN4l4Alk00nZ7JLCy3g80-HEG0X-DHIg",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:33:11+00:00"
+    },
+    "newton-curvature-vs-steepest-descent-clean-writeup.md": {
+      "id": "1Hjwimkymfexkndy5LudsnuVXJ895K1UfjL1Mia_yymc",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:33:22+00:00"
+    },
+    "newton-curvature-vs-steepest-descent-notebooklm-source.md": {
+      "id": "1hZczDjJ9Bw7L7JEHVfIIKHMLQwWXILoMSyX_mImTrJ8",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:33:25+00:00"
+    },
+    "separating-hyperplane-geometry-clean-writeup.md": {
+      "id": "1pnsorX8Eriq85TVpGj8EwpzdmLCWHUFfNKPwY3kQ-uY",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:33:26+00:00"
+    },
+    "separating-hyperplane-geometry-notebooklm-source.md": {
+      "id": "19BCTGeNReJuYaOAEBj867zUcN-t2bnGAnqhPAwLlYIU",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:33:29+00:00"
+    },
+    "dcp-disciplined-convex-programming-podcast-prompt.txt": {
+      "id": "1oPf6v8pEPSBustqcz5W3qYXqp0E_kkO4",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:33:33+00:00"
+    },
+    "l1-regularization-and-sparse-recovery-podcast-prompt.txt": {
+      "id": "1FxJqNqeIruCu7G81fdo9XYGglkMUob1f",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:33:37+00:00"
+    },
+    "newton-curvature-vs-steepest-descent-podcast-prompt.txt": {
+      "id": "15aOblVkiqZ7udHBc60qANRqR-O0MP-gL",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:33:39+00:00"
+    },
+    "separating-hyperplane-geometry-podcast-prompt.txt": {
+      "id": "1PbFX1gWpZtANtmdOS9_YmEoBQvmtkUNa",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:33:40+00:00"
     }
   },
   "subfolder_url": "https://drive.google.com/drive/folders/1AwVppNgIJTt18YzuPHQMbQ6LlTYN3IWl",
-  "updated_at": "2026-12-09T16:18:06+00:00"
+  "updated_at": "2026-12-09T16:33:40+00:00"
 }

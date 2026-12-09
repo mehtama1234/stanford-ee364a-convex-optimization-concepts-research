@@ -1,0 +1,88 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:l1-regularization-and-sparse-recovery",
+  "kind": "domain_synthesis",
+  "domain_id": "stanford-ee364a-convex-optimization-concepts-research",
+  "title": "Why Sharp Corners in Absolute-Size Penalties Turn Useless Weights to Exact Zero",
+  "question_and_purpose": "Why does penalizing the plain size of weights turn useless features to exact zero, while penalizing squared weights leaves tiny leftovers everywhere?",
+  "prior_understanding": "general_curious_reader",
+  "everyday_words": [
+    "corner",
+    "zero",
+    "flat",
+    "tiny",
+    "clean"
+  ],
+  "layer_1_plain_answer": "Squaring a tiny number makes the slope almost flat, so a squared penalty stops pushing once a weight gets small and leaves clutter everywhere. A plain size penalty keeps a steady pull all the way to zero, creating a sharp corner where clean zero weights win. However, if the true signal spreads across every feature, forcing zeros throws away real clues.",
+  "why_ladder": {
+    "what_changed": "Replacing squared Euclidean penalties with absolute-value penalties keeps the optimization problem convex while introducing sharp coordinate-axis corners that drive irrelevant weights to exact zero.",
+    "why_it_helps": "Unlike squared error—whose slope vanishes near zero—the constant unit slope of the absolute-value penalty pulls weak variables all the way to zero and resists single-outlier distortion.",
+    "why_that_matters": "When true signals are sparse and measurements are limited, absolute-value penalties concentrate data on the few active features while remaining globally solvable.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Pressing a flat ruler against a diamond versus a circle: the ruler almost always touches a sharp corner of the diamond where one coordinate is zero, whereas it touches a smooth circle almost anywhere.",
+    "disproof_test": "If squared-weight regression produced the same rate of exact zero weights as absolute-weight regression on sparse underdetermined data, or if the absolute-value penalty were non-convex, the corner-geometry explanation would fail."
+  },
+  "familiar_situation": {
+    "example": "Charging a flat per-bag fee for every extra suitcase (so you drop half-empty bags to zero) versus charging by squared weight (which encourages splitting gear into many tiny bags).",
+    "what_analogy_does_not_preserve": "A discrete per-suitcase fee is non-convex counting, whereas the absolute-value sum is its tightest convex envelope—yielding exact zeros via corner geometry while keeping global optimality tractable."
+  },
+  "concepts": [
+    {
+      "word": "corner",
+      "meaning": "A sharp point on a diamond-shaped budget where one or more weights equal exact zero."
+    },
+    {
+      "word": "flat",
+      "meaning": "A vanishing slope near zero that stops pushing tiny weights down."
+    },
+    {
+      "word": "clean",
+      "meaning": "Keeping only the few active features while setting irrelevant ones to exact zero."
+    }
+  ],
+  "relationships": [
+    "Constant nonzero subgradient slope near zero drives weak coefficients to exact zero.",
+    "Convexity of the absolute-value norm preserves a single global optimum even when measurements are fewer than features."
+  ],
+  "mechanism": [
+    "Formulate the data-fit loss plus a weighted sum of absolute weight values.",
+    "Shrink each coordinate via soft-thresholding toward zero.",
+    "Drop coordinates whose data correlation falls below the penalty threshold to exact zero."
+  ],
+  "boundary": "Covers sparse convex fitting from Boyd & Vandenberghe Ch. 6; highly correlated features can cause arbitrary selection within a correlated group, and nonzero weights experience shrinkage bias.",
+  "precise_terms": [
+    {
+      "term": "l1-norm penalty (Lasso)",
+      "plain_anchor": "Summing absolute values of weights to induce exact zeros via sharp-corner convex geometry."
+    },
+    {
+      "term": "Soft-thresholding",
+      "plain_anchor": "Pulling every weight toward zero by a constant step and snapping small ones to exact zero."
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/l1-regularization-and-sparse-recovery.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Covers sparse convex fitting from Boyd & Vandenberghe Ch. 6; correlated predictors may split or swap selection and amplitudes are biased toward zero.",
+    "source_sha256": "5160eb485fa0ae05f3475bc099145d1c0207082c190193fb35d9e47e0ae60e59",
+    "source_spans": [
+      "raw-material/sources/ch06_approximation_and_fitting.txt: Section 6.1-6.3 Penalty functions, l1 sparse solutions, Huber penalty (Slides 197-228)"
+    ],
+    "lab_script": "labs/lab06_l1_regularization_and_sparse_recovery.py"
+  },
+  "challenge": "Could you just fit a squared-penalty model and round tiny weights to zero afterward? Post-hoc rounding ignores joint feature trade-offs and fails to concentrate signal onto the sparse support during fitting.",
+  "transfer": {
+    "scenario": "A genomics team has 500 gene markers and only 40 patient samples, knowing about 5 genes drive a drug response. They fit a squared-penalty model and get 500 nonzero weights that fail to isolate the 5 genes.",
+    "question": "What convex change fixes this, and what happens if the penalty weight is raised too high?"
+  },
+  "rubric": {
+    "strong": "Recommends switching to an absolute-value (l1) penalty, explains the non-vanishing slope and diamond-corner geometry producing exact zeros while staying convex, and warns that too large a penalty collapses all weights to zero.",
+    "partial": "Recommends l1 regularization for sparsity without explaining why l2 leaves tiny nonzero weights or the over-regularization collapse.",
+    "misconception": "Thinks rounding small l2 weights after training is equivalent to solving the l1 convex problem."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

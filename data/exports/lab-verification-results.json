@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T16:17:28+00:00",
-  "labs_passed": 4,
+  "generated_at": "2026-12-09T16:32:43+00:00",
+  "labs_passed": 8,
   "labs": [
     {
       "lab_id": "lab01_convex_local_implies_global",
@@ -56,6 +56,184 @@
         "true_suboptimality": 6.1e-05
       },
       "takeaway": "Following the smooth central path with a shrinking log barrier reaches the boundary optimum with exact certified gap m/t."
+    },
+    {
+      "lab_id": "lab05_dcp_disciplined_convex_programming",
+      "topic": "Disciplined Convex Programming (DCP)",
+      "fundamental_limit": "information",
+      "metrics": {
+        "unrewritten_sqrt_sum_squares": "unknown",
+        "rewritten_norm2": "convex",
+        "crossover_c_threshold": 0.0,
+        "false_negative_at_c_0_5": true,
+        "sweep_summary": [
+          {
+            "c": -2.0,
+            "dcp": "convex",
+            "true_convex_x1": true
+          },
+          {
+            "c": -0.5,
+            "dcp": "convex",
+            "true_convex_x1": true
+          },
+          {
+            "c": 0.0,
+            "dcp": "convex",
+            "true_convex_x1": true
+          },
+          {
+            "c": 0.5,
+            "dcp": "unknown",
+            "true_convex_x1": true
+          },
+          {
+            "c": 2.0,
+            "dcp": "unknown",
+            "true_convex_x1": true
+          },
+          {
+            "c": 10.0,
+            "dcp": "unknown",
+            "true_convex_x1": false
+          }
+        ]
+      },
+      "takeaway": "DCP rejects sqrt(x^2 + y^2) as unknown curvature while certifying norm2(x, y), and the c-sweep pinpoints c > 0 as the exact sufficient-not-necessary boundary."
+    },
+    {
+      "lab_id": "lab06_l1_regularization_and_sparse_recovery",
+      "topic": "L1 Regularization and Sparse Recovery",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "measurements_m": 16,
+        "features_n": 20,
+        "true_nonzeros": 3,
+        "ridge_exact_zeros": 0,
+        "lasso_exact_zeros_at_0_3": 17,
+        "support_exact_match": true,
+        "lam_max_collapse_threshold": 3.7523,
+        "sweep_summary": [
+          {
+            "lam": 0.01,
+            "nonzeros": 9,
+            "exact_zeros": 11,
+            "support_recovered": false
+          },
+          {
+            "lam": 0.1,
+            "nonzeros": 3,
+            "exact_zeros": 17,
+            "support_recovered": true
+          },
+          {
+            "lam": 0.3,
+            "nonzeros": 3,
+            "exact_zeros": 17,
+            "support_recovered": true
+          },
+          {
+            "lam": 0.8,
+            "nonzeros": 3,
+            "exact_zeros": 17,
+            "support_recovered": true
+          },
+          {
+            "lam": 2.0,
+            "nonzeros": 1,
+            "exact_zeros": 19,
+            "support_recovered": false
+          },
+          {
+            "lam": 4.2523,
+            "nonzeros": 0,
+            "exact_zeros": 20,
+            "support_recovered": false
+          }
+        ]
+      },
+      "takeaway": "L1 (Lasso) recovers the exact 3-feature support from 12 measurements with 17 exact zeros while L2 leaves 0 exact zeros, and sweeping lambda maps the crossover from under-regularized clutter to total zero-collapse above lam_max."
+    },
+    {
+      "lab_id": "lab07_newton_curvature_vs_steepest_descent",
+      "topic": "Newton Curvature vs. Steepest Descent",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "gd_steps_kappa_1": 3,
+        "gd_steps_kappa_100": 411,
+        "gd_stalled_at_kappa_5000": true,
+        "newton_max_steps_across_all_kappa": 4,
+        "sweep_summary": [
+          {
+            "kappa": 1.0,
+            "gd_steps": 3,
+            "gd_converged_in_500": true,
+            "newton_steps": 4,
+            "newton_converged": true
+          },
+          {
+            "kappa": 10.0,
+            "gd_steps": 32,
+            "gd_converged_in_500": true,
+            "newton_steps": 4,
+            "newton_converged": true
+          },
+          {
+            "kappa": 100.0,
+            "gd_steps": 411,
+            "gd_converged_in_500": true,
+            "newton_steps": 4,
+            "newton_converged": true
+          },
+          {
+            "kappa": 5000.0,
+            "gd_steps": 500,
+            "gd_converged_in_500": false,
+            "newton_steps": 4,
+            "newton_converged": true
+          }
+        ]
+      },
+      "takeaway": "Steepest descent stalls past the 500-step budget at condition number 5000, while curvature-preconditioned Newton finishes in <= 8 steps across every condition number."
+    },
+    {
+      "lab_id": "lab08_separating_hyperplane_geometry",
+      "topic": "Separating Hyperplane Geometry",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "strict_margin_at_d_3_0": 0.5,
+        "crossover_touch_distance": 2.0,
+        "overlap_margin_at_d_1_5": -0.25,
+        "nonconvex_c_shape_min_dist": 2.0,
+        "nonconvex_c_shape_separable": false,
+        "sweep_summary": [
+          {
+            "center_distance": 3.0,
+            "strictly_separable": true,
+            "touching_only": false,
+            "margin": 0.5
+          },
+          {
+            "center_distance": 2.2,
+            "strictly_separable": true,
+            "touching_only": false,
+            "margin": 0.1
+          },
+          {
+            "center_distance": 2.0,
+            "strictly_separable": false,
+            "touching_only": true,
+            "margin": 0.0
+          },
+          {
+            "center_distance": 1.5,
+            "strictly_separable": false,
+            "touching_only": false,
+            "margin": -0.25
+          }
+        ]
+      },
+      "takeaway": "Disjoint unit disks admit a strict separating hyperplane for d > 2.0, touch at d = 2.0, and overlap for d < 2.0, whereas a disjoint non-convex C-shape wrapping the origin has zero linear separators."
     }
   ]
 }
