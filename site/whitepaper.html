@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convex Geometry Turns Optimality and Curvature Into Exact Certificates — Whitepaper</title>
+  <style>
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  }
+    :root {
+      --bg: #f4ede1;
+      --surface: #fbf8f2;
+      --surface-alt: #ece4d5;
+      --line: #dccfba;
+      --ink: #211a16;
+      --muted: #54493f;
+      --line-strong: #8f7d69;
+      --espresso: #3a2e26;
+      --sand: #e3b98f;
+      --accent: #9b4019;
+      --rust: #9b4019;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Inter Tight', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --bg-paper: var(--bg);
+      --bg-surface: var(--surface-alt);
+      --bg-card: var(--surface);
+      --ink-primary: var(--ink);
+      --ink-heading: var(--espresso);
+      --ink-muted: var(--muted);
+      --accent-copper: var(--accent);
+      --accent-terracotta: var(--rust);
+      --accent-teal: var(--line-strong);
+      --border-warm: var(--line);
+      --border-strong: var(--line-strong);
+      --font-serif: var(--font-display);
+      --font-sans: var(--font-body);
+    }
+    h1 em, h2 em, h3 em { font-style: italic; color: #9b4019; }
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { margin: 0; padding: 0; background-color: var(--bg-paper); }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(244, 237, 225, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 0.75rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .topbar-brand {
+      font-family: var(--font-mono); font-size: 0.78rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--ink-muted); font-weight: 600;
+    }
+    .topbar-actions { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+    .btn-print {
+      font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600;
+      color: #f4ede1; background-color: var(--ink-heading);
+      border: 1px solid var(--ink-heading); padding: 0.42rem 0.9rem;
+      border-radius: 6px; cursor: pointer; transition: background-color 0.15s ease;
+    }
+    .btn-print:hover { background-color: var(--accent-copper); border-color: var(--accent-copper); }
+    .btn-link {
+      font-family: var(--font-sans); font-size: 0.82rem; font-weight: 500;
+      color: var(--ink-heading); text-decoration: none;
+      padding: 0.4rem 0.75rem; border: 1px solid var(--border-strong);
+      border-radius: 6px; background: var(--bg-surface);
+    }
+    .btn-link:hover { border-color: var(--accent-copper); color: var(--accent-copper); }
+    .container { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.75rem 5rem; }
+    .hero { border-bottom: 2px solid var(--ink-heading); padding-bottom: 2rem; margin-bottom: 2.25rem; }
+    .kicker {
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent-copper); margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-family: var(--font-serif); font-size: clamp(2.1rem, 4vw, 3rem);
+      line-height: 1.12; font-weight: 700; color: var(--ink-heading);
+      margin: 0 0 1rem 0; letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.48;
+      color: var(--ink-muted); margin: 0 0 1.4rem 0; max-width: 780px;
+    }
+    .meta-strip {
+      display: flex; flex-wrap: wrap; gap: 0.65rem 1.5rem;
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+      background: var(--bg-surface); border: 1px solid var(--border-warm);
+      border-radius: 8px; padding: 0.75rem 1rem;
+    }
+    .meta-strip strong { color: var(--ink-heading); }
+    .abstract-box {
+      background: var(--bg-surface); border-left: 4px solid var(--accent-copper);
+      padding: 1.25rem 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2.25rem;
+    }
+    .abstract-box h2 {
+      font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--accent-copper);
+      margin: 0 0 0.5rem 0; border: none; padding: 0;
+    }
+    .abstract-box p { margin: 0; font-size: 0.98rem; color: var(--ink-primary); }
+    .toc {
+      background: var(--bg-card); border: 1px solid var(--border-warm);
+      border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 2.75rem;
+    }
+    .toc-title {
+      font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--ink-muted); margin: 0 0 0.75rem 0; font-weight: 600;
+    }
+    .toc-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.45rem 1.5rem; list-style: none; padding: 0; margin: 0; font-size: 0.9rem;
+    }
+    .toc-grid a { color: var(--ink-heading); text-decoration: none; border-bottom: 1px solid transparent; }
+    .toc-grid a:hover { color: var(--accent-copper); border-bottom-color: var(--accent-copper); }
+    h2 {
+      font-family: var(--font-serif); font-size: 1.75rem; line-height: 1.22;
+      color: var(--ink-heading); margin: 3rem 0 1rem 0;
+      padding-bottom: 0.45rem; border-bottom: 1px solid var(--border-strong);
+    }
+    h3 {
+      font-family: var(--font-serif); font-size: 1.32rem; line-height: 1.28;
+      color: var(--ink-heading); margin: 1.8rem 0 0.65rem 0;
+    }
+    p { margin: 0 0 1rem 0; }
+    code {
+      font-family: var(--font-mono); font-size: 0.86em; background: var(--bg-surface);
+      padding: 0.12em 0.36em; border-radius: 4px; color: var(--ink-heading);
+      border: 1px solid var(--border-warm);
+    }
+    .limit-badge {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.74rem;
+      font-weight: 600; padding: 0.18rem 0.55rem; border-radius: 999px;
+      background: #f4ede1; color: var(--accent-copper); border: 1px solid #8f7d69;
+      vertical-align: middle; margin-left: 0.35rem;
+    }
+    .limit-badge.teal { background: #ece4d5; color: var(--ink-muted); border-color: #8f7d69; }
+    .metric-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.85rem; margin: 1.25rem 0 1.75rem;
+    }
+    .metric-card {
+      background: var(--bg-card); border: 1px solid var(--border-warm);
+      border-top: 3px solid var(--accent-copper); border-radius: 8px; padding: 0.9rem 1rem;
+    }
+    .metric-card.teal { border-top-color: var(--accent-teal); }
+    .metric-val {
+      font-family: var(--font-mono); font-size: 1.32rem; font-weight: 700;
+      color: var(--ink-heading); line-height: 1.2;
+    }
+    .metric-label { font-size: 0.8rem; color: var(--ink-muted); margin-top: 0.25rem; }
+    figure.visual-block {
+      margin: 1.75rem 0 2.25rem; background: var(--bg-card);
+      border: 1px solid var(--border-strong); border-radius: 12px;
+      overflow: hidden; box-shadow: 0 2px 10px rgba(33, 26, 22, 0.04);
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    .visual-header {
+      background: var(--bg-surface); border-bottom: 1px solid var(--border-warm);
+      padding: 0.75rem 1.25rem; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .visual-tag {
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent-copper);
+    }
+    .visual-tag.teal { color: var(--ink-muted); }
+    .visual-title {
+      font-family: var(--font-serif); font-size: 1.08rem; font-weight: 600;
+      color: var(--ink-heading); margin: 0;
+    }
+    .visual-media { padding: 1rem 1.25rem 0.75rem; background: #fbf8f2; text-align: center; }
+    .visual-media svg { width: 100%; height: auto; display: block; }
+    figcaption.callout-panel {
+      padding: 1rem 1.25rem 1.25rem; background: var(--bg-paper);
+      border-top: 1px solid var(--border-warm);
+    }
+    .callout-lead {
+      font-size: 0.92rem; color: var(--ink-heading); font-weight: 600; margin-bottom: 0.65rem;
+    }
+    .callout-list {
+      margin: 0; padding: 0; list-style: none;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.6rem 1.15rem;
+    }
+    .callout-list li {
+      font-size: 0.87rem; line-height: 1.5; color: var(--ink-primary);
+      display: flex; gap: 0.55rem; align-items: flex-start;
+    }
+    .num-pill {
+      flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+      width: 1.35rem; height: 1.35rem; border-radius: 50%;
+      background: var(--accent-copper); color: #f4ede1;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; margin-top: 0.1rem;
+    }
+    .num-pill.teal { background: var(--accent-teal); }
+    .causal-note {
+      background: #f4ede1; border-left: 3px solid var(--accent-teal);
+      padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0;
+      margin: 1rem 0 1.5rem; font-size: 0.93rem; break-inside: avoid;
+    }
+    .causal-note strong { color: var(--espresso); }
+    .table-wrap {
+      overflow-x: auto; margin: 1.5rem 0 2.5rem;
+      border: 1px solid var(--border-strong); border-radius: 10px;
+      background: var(--bg-card); break-inside: avoid;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th {
+      background: var(--bg-surface); color: var(--ink-heading);
+      font-family: var(--font-mono); font-size: 0.75rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      text-align: left; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--border-strong);
+    }
+    td { padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--border-warm); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    footer {
+      margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-strong);
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .sd-ico { flex-shrink: 0; vertical-align: middle; }
+    h2.with-ico, h3.with-ico { display: inline-flex; align-items: center; gap: 9px; }
+    @media print {
+      @page { size: letter; margin: 0.6in 0.65in; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      html, body { font-size: 10.5pt; background: #fbf8f2; }
+      .topbar { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      figure.visual-block, .metric-row, .causal-note, .abstract-box, .toc, .table-wrap {
+        break-inside: avoid; page-break-inside: avoid;
+      }
+      h2, h3 { break-after: avoid; page-break-after: avoid; }
+      .visual-block { box-shadow: none; border-color: #8f7d69; }
+      a { color: var(--ink-heading); text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">Stanford EE364A · Convex Optimization</div>
+    <div class="topbar-actions">
+      <a class="btn-link" href="index.html">Portal</a>
+      <a class="btn-link" href="deck.html">Deck</a>
+      <a class="btn-link" href="learn.html">Study Cards</a>
+      <button type="button" class="btn-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="kicker">First-Principles Optimization Whitepaper · 8 Mechanisms · 8 Labs</div>
+      <h1>Convex Geometry Turns <em>Global Optimality, Gap Certificates,</em> and Curvature Into Exact Guarantees</h1>
+      <p class="subtitle">Why convex solvers guarantee global answers, measure exact distance from the unknown optimum, and converge in four steps on stretched valleys—while all three collapse when convexity or interiority breaks.</p>
+      <div class="meta-strip">
+        <span><strong>Source Anchor:</strong> Boyd &amp; Vandenberghe Ch. 2–11 + 8 surveys + <code>labs/lab01</code>–<code>lab08</code></span>
+        <span><strong>Review Status:</strong> <code>draft_awaiting_meaning_review</code></span>
+        <span><strong>Gate:</strong> <code>claims_allowed: false</code></span>
+      </div>
+    </section>
+
+    <section class="abstract-box">
+      <h2 class="with-ico"><svg class="sd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke="#3a2e26"/></svg><span>Why Convexity Replaces Guesswork With Finite Certificates</span></h2>
+      <p>Across Chapters 2 through 11 of Boyd &amp; Vandenberghe's <em>Convex Optimization</em>, eight core mechanisms show how convex structure replaces heuristic search with checkable certificates. Each mechanism removes or tightens one of four fundamental limits: <code>boundary_constraint</code>, <code>information</code>, <code>sample_support</code>, or <code>waiting_or_movement</code>.</p>
+    </section>
+
+    <nav class="toc">
+      <div class="toc-title">Causal Roadmap: Mechanisms, Limits, and Measured Thresholds</div>
+      <ol class="toc-grid">
+        <li><a href="#sec-1">1. Convex Local Minima Are Global; Disjoint Convex Sets Separate Cleanly</a></li>
+        <li><a href="#sec-2">2. Lagrange Duality, KKT Slackness, and Log-Barriers Certify Optimality</a></li>
+        <li><a href="#sec-3">3. DCP Verifies Convexity in Linear Time; L1 Corners Recover Exact Sparse Support</a></li>
+        <li><a href="#sec-4">4. Newton Curvature Finishes in 4 Steps Where Steepest Descent Stalls at 500</a></li>
+      </ol>
+    </nav>
+
+    <section id="sec-1">
+      <h2 class="with-ico"><svg class="sd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8" stroke="#3a2e26"/></svg><span>1. Convex Local Minima Are Global; Disjoint Convex Sets Separate Cleanly <span class="limit-badge">boundary_constraint</span></span></h2>
+      <p>When both cost and allowed set are convex, any straight line between two valid points stays valid and never bows upward above the chord. In <code>lab01</code>, 4 distant starts converge to <code>1.0</code> (spread <code>4.8e-07</code>) on a convex bowl, whereas a non-convex landscape traps starts at spread <code>0.2991</code>.</p>
+      <p>For any two nonempty disjoint convex sets, a flat separating hyperplane <code>a^T x <= b <= a^T y</code> exists. In <code>lab08</code>, two unit disks separate strictly at center distance <code>d = 3.0</code> (margin <code>0.5</code>) and <code>d = 2.2</code> (<code>0.1</code>), touch at <code>d = 2.0</code> (<code>0.0</code>), and overlap at <code>d = 1.5</code> (<code>-0.25</code>)—while a disjoint non-convex C-shape admits <code>0</code> linear separators.</p>
+      <div class="metric-row">
+        <div class="metric-card teal"><div class="metric-val">4.8e-07</div><div class="metric-label">4-start convex bowl spread</div></div>
+        <div class="metric-card"><div class="metric-val">0.2991</div><div class="metric-label">Non-convex trapped spread</div></div>
+        <div class="metric-card"><div class="metric-val">d &gt; 2.0</div><div class="metric-label">Strict unit-disk separation</div></div>
+        <div class="metric-card"><div class="metric-val">0</div><div class="metric-label">Linear separators for C-shape</div></div>
+      </div>
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">2.5D Convex Geometry · lab01 &amp; lab08</span>
+          <p class="visual-title">Convex Bowl Global Convergence vs. Non-Convex Trap &amp; Separating Plane</p>
+        </div>
+        <div class="visual-media">
+<svg viewBox="0 0 620 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Convex Guarantee vs. Non-Convex Breakdown">
+<rect x="0" y="0" width="620" height="270" fill="#fbf8f2"/>
+<text x="310" y="22" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">Convex Guarantee vs. Non-Convex Breakdown</text>
+<rect x="16" y="34" width="274" height="222" rx="8" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+<text x="153" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#54493f">Non-Convex Trap</text>
+<rect x="330" y="34" width="274" height="222" rx="8" fill="#f4ede1" stroke="#9b4019" stroke-width="1.4"/>
+<text x="467" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Convex Geometry</text>
+<path d="M 296 141 L 322 141" stroke="#211a16" stroke-width="2.2"/>
+<polygon points="326,141 318,136 318,146" fill="#211a16"/>
+<g><polygon points="61,96 153,120 153,135 61,111" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,120 245,96 245,111 153,135" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,72 245,96 153,120 61,96" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="153" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">Spread 0.2991</text><text x="153" y="107" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">4 starts get stuck</text></g>
+<g><polygon points="61,158 153,182 153,197 61,173" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,182 245,158 245,173 153,197" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,134 245,158 153,182 61,158" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="153" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">0 Separators</text><text x="153" y="169" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">C-shape blocks planes</text></g>
+<g><polygon points="375,96 467,120 467,135 375,111" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,120 559,96 559,111 467,135" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,72 559,96 467,120 375,96" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="467" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Spread 4.8e-07</text><text x="467" y="107" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">All 4 starts hit 1.0</text></g>
+<g><polygon points="375,158 467,182 467,197 375,173" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,182 559,158 559,173 467,197" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,134 559,158 467,182 375,158" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="467" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Linear Witness</text><text x="467" y="169" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Strict margin d &gt; 2.0</text></g>
+</svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Why Chord Geometry Gives Global Witnesses:</div>
+          <ol class="callout-list">
+            <li><span class="num-pill teal">1</span><span><strong>Global Convergence (4.8e-07):</strong> No local dips can exist when chords never dip below the surface.</span></li>
+            <li><span class="num-pill">2</span><span><strong>Linear Separation:</strong> Disjoint convex sets always admit a hyperplane; non-convex C-shapes do not.</span></li>
+          </ol>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="sec-2">
+      <h2 class="with-ico"><svg class="sd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8" stroke="#3a2e26"/></svg><span>2. Lagrange Duality, KKT Slackness, and Log-Barriers Certify Optimality <span class="limit-badge teal">information</span></span></h2>
+      <p>Primal choices upper-bound <code>p*</code> and dual prices lower-bound <code>p*</code>. Under convexity and Slater's strictly interior point, strong duality closes the gap: in <code>lab02</code>, the gap drops from <code>6.0</code> (<code>9.0 - 3.0</code>) to <code>0.00040002</code> (<code>4.0004 - 4.0</code>). By KKT complementary slackness (<code>lab03</code>), a slack warehouse (<code>5.0</code>, price <code>0.0</code>) gives <code>0.0</code> cost change on <code>+1</code>, while a tight oven (<code>0.0</code>, price <code>2.0</code>) lowers cost by <code>1.75</code>.</p>
+      <p>Log-barrier interior-point methods (<code>lab04</code>) replace hard walls with <code>-sum log(-f_i(x))</code> and follow the central path. In <code>lab04</code>, <code>8</code> outer steps (<code>65</code> Newton iters) reach <code>final_x = 6.1e-05</code> with exact certified duality gap <code>m/t = 6.1e-05</code>.</p>
+      <div class="metric-row">
+        <div class="metric-card teal"><div class="metric-val">6.0 -&gt; 4e-4</div><div class="metric-label">Slater duality gap closure (lab02)</div></div>
+        <div class="metric-card"><div class="metric-val">0.0 vs -1.75</div><div class="metric-label">Cost change: slack vs. tight (lab03)</div></div>
+        <div class="metric-card teal"><div class="metric-val">6.1e-05</div><div class="metric-label">Exact certified gap m/t (lab04)</div></div>
+      </div>
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag teal">2.5D Central Path · lab02, lab03 &amp; lab04</span>
+          <p class="visual-title">Primal Ceiling, Dual Floor, and Log-Barrier Gap m/t Convergence</p>
+        </div>
+        <div class="visual-media">
+<svg viewBox="0 0 520 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Duality &amp; Interior-Point Certificate Stack">
+<rect x="0" y="0" width="520" height="235" fill="#fbf8f2"/>
+<text x="260" y="24" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">Duality &amp; Interior-Point Certificate Stack</text>
+<g><polygon points="90,66 220,100 220,118 90,84" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="220,100 350,66 350,84 220,118" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="220,32 350,66 220,100 90,66" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="220" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">Primal Upper Bound</text><text x="220" y="77" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">9.0 -&gt; 4.0004</text></g>
+<line x1="352" y1="66" x2="373" y2="66" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="385" cy="66" r="10" fill="#3a2e26"/>
+<text x="385" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">1</text>
+<g><polygon points="90,109 220,143 220,161 90,127" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="220,143 350,109 350,127 220,161" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="220,75 350,109 220,143 90,109" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="220" y="107" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Certified Gap m/t</text><text x="220" y="120" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">8 outer steps -&gt; 6.1e-05</text></g>
+<line x1="352" y1="109" x2="373" y2="109" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="385" cy="109" r="10" fill="#9b4019"/>
+<text x="385" y="113" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">2</text>
+<g><polygon points="90,152 220,186 220,204 90,170" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="220,186 350,152 350,170 220,204" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="220,118 350,152 220,186 90,152" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="220" y="150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Dual Lower Bound</text><text x="220" y="163" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">3.0 -&gt; 4.0 (Slater)</text></g>
+<line x1="352" y1="152" x2="373" y2="152" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="385" cy="152" r="10" fill="#9b4019"/>
+<text x="385" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">3</text>
+</svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">How Dual Certificates Replace Blind Stopping Rules:</div>
+          <ol class="callout-list">
+            <li><span class="num-pill teal">1</span><span><strong>Closing Duality Gap:</strong> Primal and dual bounds bracket p* from 6.0 down to 0.00040002.</span></li>
+            <li><span class="num-pill teal">2</span><span><strong>Exact Barrier Gap (m/t):</strong> Each interior-point outer step certifies true suboptimality at 6.1e-05.</span></li>
+          </ol>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="sec-3">
+      <h2 class="with-ico"><svg class="sd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8" stroke="#3a2e26"/></svg><span>3. DCP Verifies Convexity in Linear Time; L1 Corners Recover Exact Sparse Support <span class="limit-badge teal">sample_support</span></span></h2>
+      <p>Disciplined Convex Programming (<code>lab05</code>) verifies convexity in linear time using sufficient composition rules—rejecting <code>sqrt(x^2 + y^2)</code> as <code>unknown</code> while certifying <code>norm2(x, y)</code> as <code>convex</code>, and marking <code>c > 0</code> in <code>x^2 + c*sqrt(x)</code> as the false-negative boundary before true non-convexity at <code>c = 10.0</code>.</p>
+      <p>Replacing <code>L2</code> (<code>u^2</code>) with <code>L1</code> (<code>|u|</code>) keeps constant slope <code>+-1</code> all the way to zero (<code>lab06</code>). From <code>16</code> measurements and <code>20</code> features (<code>3</code> true nonzeros), Ridge leaves <code>0</code> exact zeros while Lasso (<code>lam = 0.3</code>) yields <code>17</code> exact zeros and exact support match, collapsing to <code>0</code> nonzeros above <code>lam_max = 3.7523</code>.</p>
+      <div class="metric-row">
+        <div class="metric-card teal"><div class="metric-val">norm2(x,y)</div><div class="metric-label">Certified convex by DCP (lab05)</div></div>
+        <div class="metric-card teal"><div class="metric-val">17 / 20</div><div class="metric-label">Exact Lasso zeros (vs 0 Ridge)</div></div>
+        <div class="metric-card"><div class="metric-val">3.7523</div><div class="metric-label">lam_max zero-collapse threshold</div></div>
+      </div>
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag teal">Inline Bar Comparison · lab06</span>
+          <p class="visual-title">Sparse Recovery From 16 Measurements &amp; 20 Features: Lasso (17 Zeros) vs. Ridge (0 Zeros)</p>
+        </div>
+        <div class="visual-media">
+<svg viewBox="0 0 760 164" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Exact Zero Coordinates Recovered (Out of 17 True Zeros)">
+<rect x="0" y="0" width="760" height="164" fill="#fbf8f2"/>
+<text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="700" fill="#3a2e26">Exact Zero Coordinates Recovered (Out of 17 True Zeros)</text>
+<text x="20" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Source: lab06 (16 measurements, 20 features, 3 true nonzeros)</text>
+<text x="208" y="74" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Ridge L2 Penalty</text>
+<rect x="220" y="58" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="58" width="6.0" height="24" rx="4" fill="#8f7d69"/>
+<text x="234.0" y="74" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8f7d69">0 exact zeros  [1]</text>
+<text x="208" y="116" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Lasso L1 Penalty (lam=0.3)</text>
+<rect x="220" y="100" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="100" width="344.2" height="24" rx="4" fill="#9b4019"/>
+<text x="572.2" y="116" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#9b4019">17 exact zeros (Exact support)  [2]</text>
+</svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Why Constant Slope +-1 Snaps Weak Features to Exact Zero:</div>
+          <ol class="callout-list">
+            <li><span class="num-pill">1</span><span><strong>Ridge Fades Near Zero:</strong> L2 slope 2u vanishes near zero, leaving 0 exact zeros.</span></li>
+            <li><span class="num-pill teal">2</span><span><strong>Lasso Exact Support (17/17):</strong> Constant +-1 slope recovers the exact 3-feature support below lam_max=3.7523.</span></li>
+          </ol>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="sec-4">
+      <h2 class="with-ico"><svg class="sd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8" stroke="#3a2e26"/></svg><span>4. Newton Curvature Finishes in 4 Steps Where Steepest Descent Stalls at 500 <span class="limit-badge">waiting_or_movement</span></span></h2>
+      <p>Steepest descent steps along <code>-grad f(x)</code>, zig-zagging across narrow stretched valleys (<code>kappa >> 1</code>) at iteration counts linear in <code>kappa</code>. Newton's method preconditions by <code>-Hessian^-1</code>, making steps invariant to linear coordinate stretching.</p>
+      <p>In <code>lab07</code>, steepest descent climbs from <code>3</code> steps (<code>kappa = 1</code>) to <code>32</code> (<code>kappa = 10</code>), <code>411</code> (<code>kappa = 100</code>), and stalls at the <code>500</code>-step cap (<code>kappa = 5000</code>), whereas Newton finishes in <code>4</code> steps at every tested condition number—trading off against <code>O(n^3)</code> dense matrix solves at massive dimension <code>n</code>.</p>
+      <div class="metric-row">
+        <div class="metric-card"><div class="metric-val">3 -&gt; 500+</div><div class="metric-label">Steepest descent steps (kappa 1-&gt;5000)</div></div>
+        <div class="metric-card teal"><div class="metric-val">4 steps</div><div class="metric-label">Newton steps at every kappa</div></div>
+        <div class="metric-card"><div class="metric-val">O(n^3)</div><div class="metric-label">Dense Hessian crossover boundary</div></div>
+      </div>
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">Condition-Number Curve · lab07</span>
+          <p class="visual-title">Iteration Count vs. Valley Stretch (kappa): Steepest Descent (500 Cap) vs. Newton (4 Steps)</p>
+        </div>
+        <div class="visual-media">
+<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Iterations to Converge Across Condition Number (kappa)">
+<rect x="0" y="0" width="640" height="250" fill="#fbf8f2"/>
+<text x="20" y="24" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">Iterations to Converge Across Condition Number (kappa)</text>
+<line x1="62" y1="46" x2="62" y2="212" stroke="#8f7d69" stroke-width="1.2"/>
+<line x1="62" y1="212" x2="616" y2="212" stroke="#8f7d69" stroke-width="1.2"/>
+<text x="339" y="242" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Condition Number (kappa)</text>
+<text x="14" y="129" text-anchor="middle" transform="rotate(-90 14 129)" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Iterations</text>
+<polyline points="62.0,212.0 72.0,202.3 171.9,75.7 616.0,46.0" fill="none" stroke="#9b4019" stroke-width="2.4"/>
+<circle cx="62.0" cy="212.0" r="3.5" fill="#9b4019"/>
+<circle cx="72.0" cy="202.3" r="3.5" fill="#9b4019"/>
+<circle cx="171.9" cy="75.7" r="3.5" fill="#9b4019"/>
+<circle cx="616.0" cy="46.0" r="3.5" fill="#9b4019"/>
+<text x="610.0" y="40.0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#9b4019">Steepest Descent</text>
+<polyline points="62.0,211.7 72.0,211.7 171.9,211.7 616.0,211.7" fill="none" stroke="#54493f" stroke-width="2.4"/>
+<circle cx="62.0" cy="211.7" r="3.5" fill="#54493f"/>
+<circle cx="72.0" cy="211.7" r="3.5" fill="#54493f"/>
+<circle cx="171.9" cy="211.7" r="3.5" fill="#54493f"/>
+<circle cx="616.0" cy="211.7" r="3.5" fill="#54493f"/>
+<text x="610.0" y="205.7" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#54493f">Newton Method</text>
+</svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Invariance to Coordinate Stretching vs. Matrix Inversion Cost:</div>
+          <ol class="callout-list">
+            <li><span class="num-pill teal">1</span><span><strong>4 Steps at Every kappa:</strong> Inverse-Hessian preconditioning removes valley zig-zagging completely.</span></li>
+            <li><span class="num-pill">2</span><span><strong>O(n^3) Dimension Limit:</strong> At massive n, cheap O(n) first-order steps eventually beat dense solves.</span></li>
+          </ol>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="sec-matrix">
+      <h2 class="with-ico"><svg class="sd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16" stroke="#9b4019"/></svg><span>Eight Verified Experiments Across Stanford EE364A</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Experiment</th><th>Mechanism</th><th>Fundamental Limit</th><th>Verified Result</th></tr></thead>
+          <tbody>
+            <tr><td><code>lab01</code></td><td>Local Implies Global</td><td><code>boundary_constraint</code></td><td>Convex spread <code>4.8e-07</code> vs. non-convex trapped <code>0.2991</code></td></tr>
+            <tr><td><code>lab02</code></td><td>Lagrange Duality &amp; Slater</td><td><code>information</code></td><td>Gap closes <code>6.0</code> (<code>9-3</code>) -> <code>0.00040002</code> (<code>4.0004-4</code>)</td></tr>
+            <tr><td><code>lab03</code></td><td>KKT Complementary Slackness</td><td><code>boundary_constraint</code></td><td>Slack <code>5.0</code> (<code>0.0</code> change) vs. tight <code>0.0</code> (<code>-1.75</code> change)</td></tr>
+            <tr><td><code>lab04</code></td><td>Log-Barrier Interior Point</td><td><code>boundary_constraint</code></td><td><code>8</code> outer steps (<code>65</code> Newton) -> gap <code>m/t = 6.1e-05</code></td></tr>
+            <tr><td><code>lab05</code></td><td>Disciplined Convex Prog</td><td><code>information</code></td><td>Rejects <code>sqrt(x^2+y^2)</code>, certifies <code>norm2(x,y)</code>; <code>c > 0</code> boundary</td></tr>
+            <tr><td><code>lab06</code></td><td>L1 Sparse Recovery</td><td><code>sample_support</code></td><td>Lasso <code>17</code> exact zeros (exact 3-support) vs. Ridge <code>0</code></td></tr>
+            <tr><td><code>lab07</code></td><td>Newton vs Steepest Descent</td><td><code>waiting_or_movement</code></td><td>Steepest <code>3 -> 411 -> 500</code> cap vs. Newton <code>4</code> steps all <code>kappa</code></td></tr>
+            <tr><td><code>lab08</code></td><td>Separating Hyperplanes</td><td><code>boundary_constraint</code></td><td>Disks separate <code>d>2.0</code>; non-convex C-shape has <code>0</code> separators</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="causal-note">
+        <strong>Observable Falsification Boundaries:</strong>
+        <ul style="margin:0.4rem 0 0 1.2rem;padding:0;">
+        <li>If distant starts on a strictly convex bowl trapped at different local minima, the chord-convexity proof would be falsified.</li>
+        <li>If a constraint with positive slack (f_i < 0) carried a nonzero shadow price at optimality, KKT slackness would be falsified.</li>
+        <li>If Newton iteration counts scaled linearly with condition number kappa on a smooth quadratic valley, affine invariance would be falsified.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span>Stanford EE364A · Convex Optimization · Grounded in <code>docs/WHITEPAPER.md</code></span>
+      <span>Provenance: <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eight Convex Mechanisms Replace Guesswork With Certificates — EE364A Deck</title>
+<style>
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  }
+  :root {
+    --bg: #f4ede1;
+    --surface: #fbf8f2;
+    --surface-alt: #ece4d5;
+    --line: #dccfba;
+    --ink: #211a16;
+    --muted: #54493f;
+    --line-strong: #8f7d69;
+    --espresso: #3a2e26;
+    --umber: #3a2e26;
+    --sand: #e3b98f;
+    --accent: #9b4019;
+    --rust: #9b4019;
+    --copper: #9b4019;
+    --teal: #8f7d69;
+    --accent-soft: rgba(155, 64, 25, 0.10);
+    --teal-soft: rgba(143, 125, 105, 0.10);
+    --umber-soft: rgba(58, 46, 38, 0.08);
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter Tight', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  h1 em, h2 em, h3 em { font-style: italic; color: #9b4019; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font-body); height: 100%;
+  }
+  .deck-chrome {
+    position: fixed; top: 0; left: 0; right: 0; height: 52px;
+    background: var(--surface-alt); border-bottom: 1.5px solid var(--line-strong);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; z-index: 40; gap: 12px;
+  }
+  .chrome-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .chrome-brand { font: 700 0.95rem/1.1 var(--font-display); color: var(--espresso); white-space: nowrap; }
+  .chrome-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chrome-links a {
+    font: 600 12px/1 var(--font-body); color: var(--muted); text-decoration: none;
+    padding: 5px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface);
+  }
+  .chrome-links a:hover { color: var(--accent); border-color: var(--accent); }
+  .chrome-controls { display: flex; align-items: center; gap: 8px; }
+  .btn {
+    border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--espresso);
+    font: 600 12px/1 var(--font-body); padding: 7px 11px; border-radius: 7px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { background: var(--espresso); color: var(--bg); border-color: var(--espresso); }
+  .slide-counter {
+    font: 600 12px/1 var(--font-mono); color: var(--espresso);
+    padding: 0 6px; min-width: 68px; text-align: center;
+  }
+  .progress-track { position: fixed; top: 52px; left: 0; right: 0; height: 3px; background: var(--line); z-index: 40; }
+  .progress-fill { height: 100%; background: var(--accent); width: 10%; transition: width 180ms ease; }
+  .stage {
+    padding: 68px 24px 24px; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .slide {
+    display: none; width: 100%; max-width: 1200px; min-height: 620px;
+    background: var(--surface); border: 1.5px solid var(--line-strong);
+    border-top: 5px solid var(--accent); border-radius: 12px;
+    padding: 28px 34px 24px; box-shadow: 0 10px 30px rgba(33, 26, 22, 0.06);
+    flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .slide.active { display: flex; }
+  .slide-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px;
+  }
+  .eyebrow {
+    font: 700 11px/1.2 var(--font-mono); text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--copper); margin: 0 0 5px;
+  }
+  .slide h1, .slide h2 { margin: 0; font-family: var(--font-display); color: var(--espresso); line-height: 1.18; }
+  .slide h1 { font-size: clamp(1.7rem, 2.7vw, 2.3rem); }
+  .slide h2 { font-size: clamp(1.3rem, 2.0vw, 1.7rem); }
+  .dek { margin: 6px 0 0; color: var(--muted); font-size: 0.96rem; line-height: 1.45; max-width: 78ch; }
+  .limit-pill {
+    font: 700 11px/1 var(--font-mono); text-transform: uppercase; padding: 6px 10px;
+    border-radius: 999px; border: 1.5px solid var(--teal);
+    background: var(--teal-soft); color: var(--muted); white-space: nowrap;
+  }
+  .limit-pill--copper { border-color: var(--copper); background: var(--accent-soft); color: var(--copper); }
+  .limit-pill--umber { border-color: var(--umber); background: var(--umber-soft); color: var(--umber); }
+  .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; align-items: start; flex: 1; }
+  .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; flex: 1; }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 14px 16px; }
+  .card--accent { border-left: 4px solid var(--accent); }
+  .card--teal { border-left: 4px solid var(--teal); }
+  .card--umber { border-left: 4px solid var(--umber); }
+  .card h3 { margin: 0 0 6px; font: 700 0.95rem/1.25 var(--font-display); color: var(--espresso); }
+  .card p, .card li { margin: 0; font-size: 0.88rem; line-height: 1.48; color: var(--ink); }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .card li + li { margin-top: 5px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .kpi { background: var(--surface-alt); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; }
+  .kpi span { display: block; font: 600 10.5px/1.2 var(--font-mono); text-transform: uppercase; color: var(--muted); }
+  .kpi strong { display: block; margin-top: 4px; font: 700 1.15rem/1.15 var(--font-mono); color: var(--espresso); }
+  .kpi strong.teal { color: var(--muted); }
+  .kpi strong.copper { color: var(--copper); }
+  .visual-box {
+    background: var(--surface-alt); border: 1.5px solid var(--line-strong);
+    border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .visual-box svg {
+    width: 100%; height: auto; display: block; background: #fbf8f2;
+    border: 1px solid var(--line); border-radius: 6px;
+  }
+  .callout-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .callout-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.82rem; line-height: 1.4; color: var(--ink); }
+  .cnum {
+    flex: 0 0 20px; height: 20px; border-radius: 999px; background: var(--espresso);
+    color: var(--bg); font: 700 11px/20px var(--font-mono); text-align: center;
+  }
+  .cnum--teal { background: var(--teal); }
+  .cnum--copper { background: var(--accent); }
+  .xr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .xr-card { background: var(--bg); border: 1px solid var(--line-strong); border-top: 3.5px solid var(--teal); border-radius: 8px; padding: 12px 14px; }
+  .xr-card.copper { border-top-color: var(--accent); }
+  .xr-card.umber { border-top-color: var(--umber); }
+  .xr-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .xr-top code { font: 700 11.5px/1.2 var(--font-mono); color: var(--espresso); background: var(--surface-alt); padding: 3px 6px; border-radius: 4px; }
+  .xr-count { font: 700 12px/1 var(--font-mono); color: var(--copper); }
+  .xr-bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+  .xr-bar > span { display: block; height: 100%; background: var(--accent); }
+  .slide-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--line); padding-top: 10px;
+    font: 500 11.5px/1.2 var(--font-mono); color: var(--muted);
+  }
+  .overview-overlay {
+    display: none; position: fixed; inset: 55px 0 0 0;
+    background: rgba(244, 237, 225, 0.97); z-index: 35; padding: 24px; overflow-y: auto;
+  }
+  .overview-overlay.open { display: block; }
+  .overview-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .ov-card {
+    background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 9px;
+    padding: 12px 14px; cursor: pointer; text-align: left;
+  }
+  .ov-card:hover, .ov-card.current { border-color: var(--accent); box-shadow: 0 4px 12px rgba(155, 64, 25, 0.14); }
+  .ov-card small { font: 700 10.5px/1 var(--font-mono); color: var(--copper); text-transform: uppercase; }
+  .ov-card h4 { margin: 5px 0 4px; font: 700 0.95rem/1.25 var(--font-display); color: var(--espresso); }
+  .ov-card p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+  .notes-drawer {
+    display: none; position: fixed; left: 20px; right: 20px; bottom: 14px;
+    max-width: 1200px; margin: 0 auto; background: var(--espresso); color: var(--bg);
+    border-radius: 10px; padding: 14px 18px; z-index: 45; box-shadow: 0 10px 30px rgba(33,26,22,0.28);
+  }
+  .notes-drawer.open { display: block; }
+  .notes-drawer header {
+    display: flex; justify-content: space-between; align-items: center;
+    font: 700 11px/1 var(--font-mono); text-transform: uppercase; color: #f4ede1; margin-bottom: 6px;
+  }
+  .notes-drawer p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+  @media (max-width: 900px) {
+    .grid-2, .grid-2-eq, .xr-grid { grid-template-columns: 1fr; }
+    .slide { padding: 18px; min-height: auto; }
+  }
+  @media print {
+    @page { size: landscape; margin: 0.4in; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { background: #fbf8f2; height: auto; }
+    .deck-chrome, .progress-track, .overview-overlay, .notes-drawer { display: none !important; }
+    .stage { padding: 0; display: block; min-height: 0; }
+    .slide {
+      display: flex !important; box-shadow: none; border: 1.5px solid #8f7d69;
+      min-height: 6.7in; max-width: none; margin: 0;
+      break-inside: avoid; page-break-inside: avoid; page-break-after: always; break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+  }
+  .sd-ico { flex-shrink: 0; vertical-align: middle; }
+  h2.with-ico, h3.with-ico { display: inline-flex; align-items: center; gap: 9px; }
+</style>
+</head>
+<body>
+<header class="deck-chrome">
+  <div class="chrome-left">
+    <span class="chrome-brand">Stanford EE364A · Executive Deck</span>
+    <nav class="chrome-links" aria-label="Course pages">
+      <a href="index.html">Portal</a>
+      <a href="learn.html">Study Cards</a>
+      <a href="whitepaper.html">Whitepaper</a>
+    </nav>
+  </div>
+  <div class="chrome-controls">
+    <button type="button" class="btn" id="btn-prev" title="Previous (ArrowLeft)">&larr; Prev</button>
+    <span class="slide-counter" id="slide-counter">1 / 5</span>
+    <button type="button" class="btn" id="btn-next" title="Next (ArrowRight / Space)">Next &rarr;</button>
+    <button type="button" class="btn" id="btn-grid" title="All Frames Grid (G)">Grid (G)</button>
+    <button type="button" class="btn" id="btn-notes" title="Speaker Notes (N)">Notes (N)</button>
+    <button type="button" class="btn" onclick="window.print()" title="Export 1 frame per page">Print / Save PDF</button>
+  </div>
+</header>
+<div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+<main class="stage" id="deck-stage">
+  <section class="slide active" data-title="Convex Geometry Replaces Guesswork With Certificates" data-notes="Introduce the 8 EE364A mechanisms and their 4 fundamental limits.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Core Thesis · Stanford EE364A</p>
+        <h1>Eight Convex Mechanisms Replace Guesswork With <em>Exact Certificates</em></h1>
+        <p class="dek">Why convex solvers guarantee global answers, measure exact stopping gaps, and finish stretched valleys in 4 steps—until convexity or interiority breaks.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">8 Mechanisms · 8 Labs</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Four Guarantees Verified Across Boyd &amp;amp; Vandenberghe</h3>
+          <ul>
+            <li><strong>Global &amp; Linear Witness (<code>lab01</code>, <code>lab08</code>):</strong> Convex starts hit <strong>4.8e-07</strong> spread; disjoint convex sets always separate.</li>
+            <li><strong>Exact Stopping Gaps (<code>lab02</code>–<code>lab04</code>):</strong> Slater closes gap to <strong>4e-4</strong>; log-barrier certifies <strong>m/t = 6.1e-05</strong>.</li>
+            <li><strong>Sparsity &amp; Curvature (<code>lab05</code>–<code>lab07</code>):</strong> Lasso recovers <strong>17</strong> exact zeros; Newton takes <strong>4 steps</strong> at <strong>kappa=5000</strong>.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Convex Spread</span><strong class="teal">4.8e-07</strong></div>
+          <div class="kpi"><span>Barrier Gap m/t</span><strong class="teal">6.1e-05</strong></div>
+          <div class="kpi"><span>Lasso Zeros</span><strong class="teal">17 / 17</strong></div>
+          <div class="kpi"><span>Newton Steps</span><strong class="copper">4 (all kappa)</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 540 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Convex Geometry Guarantees Across Eight Mechanisms">
+<rect x="0" y="0" width="540" height="285" fill="#fbf8f2"/>
+<text x="270" y="24" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">Convex Geometry Guarantees Across Eight Mechanisms</text>
+<g><polygon points="100,66 230,100 230,118 100,84" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,100 360,66 360,84 230,118" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,32 360,66 230,100 100,66" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="230" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Local = Global &amp; Hyperplanes</text><text x="230" y="77" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">4.8e-07 spread; 0 non-convex sep</text></g>
+<line x1="362" y1="66" x2="383" y2="66" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="395" cy="66" r="10" fill="#9b4019"/>
+<text x="395" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">1</text>
+<g><polygon points="100,111 230,145 230,163 100,129" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="230,145 360,111 360,129 230,163" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="230,77 360,111 230,145 100,111" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="230" y="109" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">Duality &amp; KKT Slackness</text><text x="230" y="122" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Gap 6.0 -&gt; 4e-4; tight price 2.0</text></g>
+<line x1="362" y1="111" x2="383" y2="111" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="395" cy="111" r="10" fill="#3a2e26"/>
+<text x="395" y="115" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">2</text>
+<g><polygon points="100,156 230,190 230,208 100,174" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,190 360,156 360,174 230,208" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,122 360,156 230,190 100,156" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="230" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Log-Barrier &amp; DCP</text><text x="230" y="167" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Gap m/t = 6.1e-05; linear-time AST</text></g>
+<line x1="362" y1="156" x2="383" y2="156" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="395" cy="156" r="10" fill="#9b4019"/>
+<text x="395" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">3</text>
+<g><polygon points="100,201 230,235 230,253 100,219" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,235 360,201 360,219 230,253" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,167 360,201 230,235 100,201" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="230" y="199" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">L1 Sparse &amp; Newton</text><text x="230" y="212" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">17 exact zeros; 4 steps vs 500</text></g>
+<line x1="362" y1="201" x2="383" y2="201" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="395" cy="201" r="10" fill="#9b4019"/>
+<text x="395" y="205" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">4</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Convexity turns local optimality and disjointness into global witnesses.</span></li>
+          <li><span class="cnum cnum--teal">2</span><span>Duality and log-barriers bracket unknown optima with exact gaps.</span></li>
+          <li><span class="cnum cnum--copper">3</span><span>L1 corners and inverse-Hessian preconditioning beat L2 and steepest descent.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford EE364A · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>1 / 5 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Convex Local Minima Are Global; Disjoint Convex Sets Separate Cleanly" data-notes="Why Chord Geometry Gives Global Witnesses:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Geometry Cluster 01 · boundary_constraint</p>
+        <h2>Convex Local Minima Are Global; Disjoint Convex Sets Separate Cleanly</h2>
+        <p class="dek">When both cost and allowed set are convex, any straight line between two valid points stays valid and never bows upward above the chord. In lab01, 4 distant starts converge to 1.0 (spread 4.8e-07) on a convex bowl, whereas a non-convex landscape traps starts at spread 0.2991.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">boundary_constraint</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Mechanism &amp; Lab Certificate</h3>
+          <ul>
+            <li>When both cost and allowed set are convex, any straight line between two valid points stays valid and never bows upward above the chord. In <code>lab01</code>, 4 distant starts converge to <code>1.0</code> (spread <code>4.8e-07</code>) on a convex bowl, whereas a non-convex landscape traps starts at spread <code>0.2991</code>.</li>
+            <li>For any two nonempty disjoint convex sets, a flat separating hyperplane <code>a^T x <= b <= a^T y</code> exists. In <code>lab08</code>, two unit disks separate strictly at center distance <code>d = 3.0</code> (margin <code>0.5</code>) and <code>d = 2.2</code> (<code>0.1</code>), touch at <code>d = 2.0</code> (<code>0.0</code>), and overlap at <code>d = 1.5</code> (<code>-0.25</code>)—while a disjoint non-convex C-shape admits <code>0</code> linear separators.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>4-start convex bowl spread</span><strong class="teal">4.8e-07</strong></div>
+          <div class="kpi"><span>Non-convex trapped spread</span><strong class="copper">0.2991</strong></div>
+          <div class="kpi"><span>Strict unit-disk separation</span><strong class="copper">d &gt; 2.0</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 620 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Convex Guarantee vs. Non-Convex Breakdown">
+<rect x="0" y="0" width="620" height="270" fill="#fbf8f2"/>
+<text x="310" y="22" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">Convex Guarantee vs. Non-Convex Breakdown</text>
+<rect x="16" y="34" width="274" height="222" rx="8" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+<text x="153" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#54493f">Non-Convex Trap</text>
+<rect x="330" y="34" width="274" height="222" rx="8" fill="#f4ede1" stroke="#9b4019" stroke-width="1.4"/>
+<text x="467" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Convex Geometry</text>
+<path d="M 296 141 L 322 141" stroke="#211a16" stroke-width="2.2"/>
+<polygon points="326,141 318,136 318,146" fill="#211a16"/>
+<g><polygon points="61,96 153,120 153,135 61,111" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,120 245,96 245,111 153,135" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,72 245,96 153,120 61,96" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="153" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">Spread 0.2991</text><text x="153" y="107" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">4 starts get stuck</text></g>
+<g><polygon points="61,158 153,182 153,197 61,173" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,182 245,158 245,173 153,197" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,134 245,158 153,182 61,158" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="153" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">0 Separators</text><text x="153" y="169" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">C-shape blocks planes</text></g>
+<g><polygon points="375,96 467,120 467,135 375,111" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,120 559,96 559,111 467,135" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,72 559,96 467,120 375,96" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="467" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Spread 4.8e-07</text><text x="467" y="107" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">All 4 starts hit 1.0</text></g>
+<g><polygon points="375,158 467,182 467,197 375,173" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,182 559,158 559,173 467,197" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,134 559,158 467,182 375,158" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="467" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Linear Witness</text><text x="467" y="169" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Strict margin d &gt; 2.0</text></g>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--teal">1</span><span>Global Convergence (4.8e-07): No local dips can exist when chords never dip below the surface.</span></li>
+          <li><span class="cnum cnum--copper">2</span><span>Linear Separation: Disjoint convex sets always admit a hyperplane; non-convex C-shapes do not.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford EE364A · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>2 / 5 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Lagrange Duality, KKT Slackness, and Log-Barriers Certify Optimality" data-notes="How Dual Certificates Replace Blind Stopping Rules:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Geometry Cluster 02 · information</p>
+        <h2>Lagrange Duality, KKT Slackness, and Log-Barriers Certify Optimality</h2>
+        <p class="dek">Primal choices upper-bound p* and dual prices lower-bound p*. Under convexity and Slater&#x27;s strictly interior point, strong duality closes the gap: in lab02, the gap drops from 6.0 (9.0 - 3.0) to 0.00040002 (4.0004 - 4.0). By KKT complementary slackness (lab03), a slack warehouse (5.0, price 0.0) gives 0.0 cost change on +1, while a tight oven (0.0, price 2.0) lowers cost by 1.75.</p>
+      </div>
+      <span class="limit-pill">information</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Mechanism &amp; Lab Certificate</h3>
+          <ul>
+            <li>Primal choices upper-bound <code>p*</code> and dual prices lower-bound <code>p*</code>. Under convexity and Slater's strictly interior point, strong duality closes the gap: in <code>lab02</code>, the gap drops from <code>6.0</code> (<code>9.0 - 3.0</code>) to <code>0.00040002</code> (<code>4.0004 - 4.0</code>). By KKT complementary slackness (<code>lab03</code>), a slack warehouse (<code>5.0</code>, price <code>0.0</code>) gives <code>0.0</code> cost change on <code>+1</code>, while a tight oven (<code>0.0</code>, price <code>2.0</code>) lowers cost by <code>1.75</code>.</li>
+            <li>Log-barrier interior-point methods (<code>lab04</code>) replace hard walls with <code>-sum log(-f_i(x))</code> and follow the central path. In <code>lab04</code>, <code>8</code> outer steps (<code>65</code> Newton iters) reach <code>final_x = 6.1e-05</code> with exact certified duality gap <code>m/t = 6.1e-05</code>.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Slater duality gap closure (lab02)</span><strong class="teal">6.0 -&gt; 4e-4</strong></div>
+          <div class="kpi"><span>Cost change: slack vs. tight (lab03)</span><strong class="copper">0.0 vs -1.75</strong></div>
+          <div class="kpi"><span>Exact certified gap m/t (lab04)</span><strong class="teal">6.1e-05</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 520 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Duality &amp; Interior-Point Certificate Stack">
+<rect x="0" y="0" width="520" height="235" fill="#fbf8f2"/>
+<text x="260" y="24" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">Duality &amp; Interior-Point Certificate Stack</text>
+<g><polygon points="90,66 220,100 220,118 90,84" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="220,100 350,66 350,84 220,118" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="220,32 350,66 220,100 90,66" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="220" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">Primal Upper Bound</text><text x="220" y="77" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">9.0 -&gt; 4.0004</text></g>
+<line x1="352" y1="66" x2="373" y2="66" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="385" cy="66" r="10" fill="#3a2e26"/>
+<text x="385" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">1</text>
+<g><polygon points="90,109 220,143 220,161 90,127" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="220,143 350,109 350,127 220,161" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="220,75 350,109 220,143 90,109" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="220" y="107" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Certified Gap m/t</text><text x="220" y="120" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">8 outer steps -&gt; 6.1e-05</text></g>
+<line x1="352" y1="109" x2="373" y2="109" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="385" cy="109" r="10" fill="#9b4019"/>
+<text x="385" y="113" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">2</text>
+<g><polygon points="90,152 220,186 220,204 90,170" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="220,186 350,152 350,170 220,204" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="220,118 350,152 220,186 90,152" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="220" y="150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Dual Lower Bound</text><text x="220" y="163" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">3.0 -&gt; 4.0 (Slater)</text></g>
+<line x1="352" y1="152" x2="373" y2="152" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="385" cy="152" r="10" fill="#9b4019"/>
+<text x="385" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">3</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--teal">1</span><span>Closing Duality Gap: Primal and dual bounds bracket p* from 6.0 down to 0.00040002.</span></li>
+          <li><span class="cnum cnum--teal">2</span><span>Exact Barrier Gap (m/t): Each interior-point outer step certifies true suboptimality at 6.1e-05.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford EE364A · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>3 / 5 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="DCP Verifies Convexity in Linear Time; L1 Corners Recover Exact Sparse Support" data-notes="Why Constant Slope +-1 Snaps Weak Features to Exact Zero:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Geometry Cluster 03 · sample_support</p>
+        <h2>DCP Verifies Convexity in Linear Time; L1 Corners Recover Exact Sparse Support</h2>
+        <p class="dek">Disciplined Convex Programming (lab05) verifies convexity in linear time using sufficient composition rules—rejecting sqrt(x^2 + y^2) as unknown while certifying norm2(x, y) as convex, and marking c &gt; 0 in x^2 + c*sqrt(x) as the false-negative boundary before true non-convexity at c = 10.0.</p>
+      </div>
+      <span class="limit-pill">sample_support</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Mechanism &amp; Lab Certificate</h3>
+          <ul>
+            <li>Disciplined Convex Programming (<code>lab05</code>) verifies convexity in linear time using sufficient composition rules—rejecting <code>sqrt(x^2 + y^2)</code> as <code>unknown</code> while certifying <code>norm2(x, y)</code> as <code>convex</code>, and marking <code>c > 0</code> in <code>x^2 + c*sqrt(x)</code> as the false-negative boundary before true non-convexity at <code>c = 10.0</code>.</li>
+            <li>Replacing <code>L2</code> (<code>u^2</code>) with <code>L1</code> (<code>|u|</code>) keeps constant slope <code>+-1</code> all the way to zero (<code>lab06</code>). From <code>16</code> measurements and <code>20</code> features (<code>3</code> true nonzeros), Ridge leaves <code>0</code> exact zeros while Lasso (<code>lam = 0.3</code>) yields <code>17</code> exact zeros and exact support match, collapsing to <code>0</code> nonzeros above <code>lam_max = 3.7523</code>.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Certified convex by DCP (lab05)</span><strong class="teal">norm2(x,y)</strong></div>
+          <div class="kpi"><span>Exact Lasso zeros (vs 0 Ridge)</span><strong class="teal">17 / 20</strong></div>
+          <div class="kpi"><span>lam_max zero-collapse threshold</span><strong class="copper">3.7523</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 760 164" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Exact Zero Coordinates Recovered (Out of 17 True Zeros)">
+<rect x="0" y="0" width="760" height="164" fill="#fbf8f2"/>
+<text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="700" fill="#3a2e26">Exact Zero Coordinates Recovered (Out of 17 True Zeros)</text>
+<text x="20" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Source: lab06 (16 measurements, 20 features, 3 true nonzeros)</text>
+<text x="208" y="74" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Ridge L2 Penalty</text>
+<rect x="220" y="58" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="58" width="6.0" height="24" rx="4" fill="#8f7d69"/>
+<text x="234.0" y="74" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8f7d69">0 exact zeros  [1]</text>
+<text x="208" y="116" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Lasso L1 Penalty (lam=0.3)</text>
+<rect x="220" y="100" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="100" width="344.2" height="24" rx="4" fill="#9b4019"/>
+<text x="572.2" y="116" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#9b4019">17 exact zeros (Exact support)  [2]</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Ridge Fades Near Zero: L2 slope 2u vanishes near zero, leaving 0 exact zeros.</span></li>
+          <li><span class="cnum cnum--teal">2</span><span>Lasso Exact Support (17/17): Constant +-1 slope recovers the exact 3-feature support below lam_max=3.7523.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford EE364A · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>4 / 5 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Newton Curvature Finishes in 4 Steps Where Steepest Descent Stalls at 500" data-notes="Invariance to Coordinate Stretching vs. Matrix Inversion Cost:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Geometry Cluster 04 · waiting_or_movement</p>
+        <h2>Newton Curvature Finishes in 4 Steps Where Steepest Descent Stalls at 500</h2>
+        <p class="dek">Steepest descent steps along -grad f(x), zig-zagging across narrow stretched valleys (kappa &gt;&gt; 1) at iteration counts linear in kappa. Newton&#x27;s method preconditions by -Hessian^-1, making steps invariant to linear coordinate stretching.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">waiting_or_movement</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Mechanism &amp; Lab Certificate</h3>
+          <ul>
+            <li>Steepest descent steps along <code>-grad f(x)</code>, zig-zagging across narrow stretched valleys (<code>kappa >> 1</code>) at iteration counts linear in <code>kappa</code>. Newton's method preconditions by <code>-Hessian^-1</code>, making steps invariant to linear coordinate stretching.</li>
+            <li>In <code>lab07</code>, steepest descent climbs from <code>3</code> steps (<code>kappa = 1</code>) to <code>32</code> (<code>kappa = 10</code>), <code>411</code> (<code>kappa = 100</code>), and stalls at the <code>500</code>-step cap (<code>kappa = 5000</code>), whereas Newton finishes in <code>4</code> steps at every tested condition number—trading off against <code>O(n^3)</code> dense matrix solves at massive dimension <code>n</code>.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Steepest descent steps (kappa 1-&gt;5000)</span><strong class="copper">3 -&gt; 500+</strong></div>
+          <div class="kpi"><span>Newton steps at every kappa</span><strong class="teal">4 steps</strong></div>
+          <div class="kpi"><span>Dense Hessian crossover boundary</span><strong class="copper">O(n^3)</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Iterations to Converge Across Condition Number (kappa)">
+<rect x="0" y="0" width="640" height="250" fill="#fbf8f2"/>
+<text x="20" y="24" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">Iterations to Converge Across Condition Number (kappa)</text>
+<line x1="62" y1="46" x2="62" y2="212" stroke="#8f7d69" stroke-width="1.2"/>
+<line x1="62" y1="212" x2="616" y2="212" stroke="#8f7d69" stroke-width="1.2"/>
+<text x="339" y="242" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Condition Number (kappa)</text>
+<text x="14" y="129" text-anchor="middle" transform="rotate(-90 14 129)" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Iterations</text>
+<polyline points="62.0,212.0 72.0,202.3 171.9,75.7 616.0,46.0" fill="none" stroke="#9b4019" stroke-width="2.4"/>
+<circle cx="62.0" cy="212.0" r="3.5" fill="#9b4019"/>
+<circle cx="72.0" cy="202.3" r="3.5" fill="#9b4019"/>
+<circle cx="171.9" cy="75.7" r="3.5" fill="#9b4019"/>
+<circle cx="616.0" cy="46.0" r="3.5" fill="#9b4019"/>
+<text x="610.0" y="40.0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#9b4019">Steepest Descent</text>
+<polyline points="62.0,211.7 72.0,211.7 171.9,211.7 616.0,211.7" fill="none" stroke="#54493f" stroke-width="2.4"/>
+<circle cx="62.0" cy="211.7" r="3.5" fill="#54493f"/>
+<circle cx="72.0" cy="211.7" r="3.5" fill="#54493f"/>
+<circle cx="171.9" cy="211.7" r="3.5" fill="#54493f"/>
+<circle cx="616.0" cy="211.7" r="3.5" fill="#54493f"/>
+<text x="610.0" y="205.7" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#54493f">Newton Method</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--teal">1</span><span>4 Steps at Every kappa: Inverse-Hessian preconditioning removes valley zig-zagging completely.</span></li>
+          <li><span class="cnum cnum--copper">2</span><span>O(n^3) Dimension Limit: At massive n, cheap O(n) first-order steps eventually beat dense solves.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford EE364A · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>5 / 5 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+</main>
+
+<div class="overview-overlay" id="overview-overlay" aria-label="All frames grid">
+  <div class="overview-grid" id="overview-grid"></div>
+</div>
+
+<aside class="notes-drawer" id="notes-drawer" aria-label="Speaker notes">
+  <header>
+    <span id="notes-title">Speaker Notes</span>
+    <button type="button" class="btn" id="btn-close-notes" style="padding:4px 8px;">Close (N)</button>
+  </header>
+  <p id="notes-body"></p>
+</aside>
+
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let current = 0;
+  const counterEl = document.getElementById('slide-counter');
+  const fillEl = document.getElementById('progress-fill');
+  const overviewOverlay = document.getElementById('overview-overlay');
+  const overviewGrid = document.getElementById('overview-grid');
+  const notesDrawer = document.getElementById('notes-drawer');
+  const notesTitle = document.getElementById('notes-title');
+  const notesBody = document.getElementById('notes-body');
+  const btnGrid = document.getElementById('btn-grid');
+  const btnNotes = document.getElementById('btn-notes');
+
+  function buildOverview() {
+    overviewGrid.innerHTML = '';
+    slides.forEach((s, idx) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ov-card' + (idx === current ? ' current' : '');
+      const eyebrow = s.querySelector('.eyebrow')?.textContent || `Frame ${idx + 1}`;
+      const title = s.dataset.title || `Frame ${idx + 1}`;
+      const dek = s.querySelector('.dek')?.textContent || '';
+      card.innerHTML = `<small>${String(idx + 1).padStart(2, '0')} · ${eyebrow.split('·')[0]}</small><h4>${title}</h4><p>${dek.slice(0, 95)}${dek.length > 95 ? '…' : ''}</p>`;
+      card.addEventListener('click', () => { goTo(idx); toggleGrid(false); });
+      overviewGrid.appendChild(card);
+    });
+  }
+
+  function goTo(index) {
+    current = Math.max(0, Math.min(total - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counterEl.textContent = `${current + 1} / ${total}`;
+    fillEl.style.width = `${((current + 1) / total) * 100}%`;
+    notesTitle.textContent = `Speaker Notes · ${current + 1} / ${total} (${slides[current].dataset.title || ''})`;
+    notesBody.textContent = slides[current].dataset.notes || '';
+    history.replaceState(null, '', `#slide-${current + 1}`);
+    if (overviewOverlay.classList.contains('open')) buildOverview();
+  }
+
+  function toggleGrid(force) {
+    const open = typeof force === 'boolean' ? force : !overviewOverlay.classList.contains('open');
+    overviewOverlay.classList.toggle('open', open);
+    btnGrid.classList.toggle('active', open);
+    if (open) buildOverview();
+  }
+
+  function toggleNotes(force) {
+    const open = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
+    notesDrawer.classList.toggle('open', open);
+    btnNotes.classList.toggle('active', open);
+  }
+
+  document.getElementById('btn-prev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('btn-next').addEventListener('click', () => goTo(current + 1));
+  btnGrid.addEventListener('click', () => toggleGrid());
+  btnNotes.addEventListener('click', () => toggleNotes());
+  document.getElementById('btn-close-notes').addEventListener('click', () => toggleNotes(false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+    else if (e.key === 'Home') { goTo(0); }
+    else if (e.key === 'End') { goTo(total - 1); }
+    else if (e.key === 'g' || e.key === 'G') { toggleGrid(); }
+    else if (e.key === 'n' || e.key === 'N') { toggleNotes(); }
+    else if (e.key === 'Escape') { toggleGrid(false); toggleNotes(false); }
+  });
+
+  const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+  if (hashMatch) {
+    const idx = parseInt(hashMatch[1], 10) - 1;
+    if (!Number.isNaN(idx)) goTo(idx);
+  } else { goTo(0); }
+})();
+</script>
+</body>
+</html>
