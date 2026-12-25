@@ -1,16 +1,24 @@
 {
   "files": {
-    "earlier-index.html": "49f16dc00c1255adec2509281e3bf254465d7e3cc3072285a71d805d8c574346",
-    "earlier-sources.html": "986d2a6f5180b42a73ce1fa80ddb60c2125a4bf453220bbe811b5c6fb5d4697e",
-    "experiments.html": "a21b3f7a5689f70f233ee8729d622a84e31e173d17e9dce5bdc080b806fb1c00",
-    "packet-convex-local-implies-global.html": "be6e7507adcd0ed367bc460c2cd5e6105bef3a31dc5bd230cabef3ff2ec7872e",
-    "packet-dcp-disciplined-convex-programming.html": "d37675252773bc3f69142cf57d0b4cc9e064879a0befd48bda824d6a9a010a3b",
-    "packet-kkt-complementary-slackness.html": "fecfed717692f6f3bb0d80a2f41aced1f8071d7d9c80d1850a6afecffe0ada1d",
-    "packet-l1-regularization-and-sparse-recovery.html": "524d3de74c2c8b64176f02e263cf22ffb29565d8a7a7fb0581e23830181e6490",
-    "packet-lagrange-duality-and-slater.html": "d5be9a06fe342bf2e9a85ef5a947830a9df77e5d40feb6b050d1d5e8430c57db",
-    "packet-log-barrier-interior-point.html": "f4e77ceccee39f013a5bcb0729288a8f5d9277538c801ee2efeb571ffcf03cc3",
-    "packet-newton-curvature-vs-steepest-descent.html": "d0d9851a9e05dd31ff30926ce86f802486a3af7b18257700728159ffc651bf7e",
-    "packet-separating-hyperplane-geometry.html": "32ffe46a2ac01027bc8e5244c69918b981b59b230ee9d75980e543e91c0ced5c",
-    "reader.css": "8f93542a2dbec9e5918fa3e70fadcbccf3dc567144299d2aa50d0d5a3fdb962f"
+    "earlier-index.html": "95c1b2915e1fd1aaa15f71ac0abd9b6aa41e11562bbc487070b3aea1a34b93dd",
+    "earlier-sources.html": "417e25790960ac0e542bdf5d526d04031ff576cbdf6647f91990d7e08bcaf4ea",
+    "experiments.html": "786009f83e2b762e7236dba95914ed746db1da39d35d26128911711bdd237f28",
+    "index.html": "f39f8e4ba4deac87978043a758cd0607f436086e4d0fd990be42312eb84c5747",
+    "learn.html": "2d58e7f8be81945bc481bccf3ad361d770f6258a269587faa1e80b2371d9987e",
+    "packet-convex-local-implies-global.html": "b0498e40d9e6707c40bb0ef60e28c8725148a0cb85e51138f450bfcce80ee658",
+    "packet-dcp-disciplined-convex-programming.html": "29a38053539f338c587531febc10183776199ce0f1399c60e6f69993fc38044d",
+    "packet-kkt-complementary-slackness.html": "15ce8a0a7dcc337516ebfdfeecea4d4c22e96addca17ba39a96c33e4ac7ae3bf",
+    "packet-l1-regularization-and-sparse-recovery.html": "27b8a374f3d440ffa0957ad975c656a17b4adbe06bc06526f7ec20cf053a6bec",
+    "packet-lagrange-duality-and-slater.html": "acc4f374b56cc6dd7d2b003be3ca1588415984acf9c18a2d1e8ee58c71e9fff8",
+    "packet-log-barrier-interior-point.html": "95018176572316b4cc98a0de016ac307a1a08b35fabf2f47335963b4ced91989",
+    "packet-newton-curvature-vs-steepest-descent.html": "92082fe501496d83d82782d5bb749312da55617c867a06b654d69eab1eb35fc2",
+    "packet-separating-hyperplane-geometry.html": "265b06a0a4acccb1e67c4635c635e1fccf23887e5f053be1a12cbda1b295c55c",
+    "reader.css": "fdba59f5e62350ceea0e86e1e8ba8f24c681e04fae250b33034db669bc95c710",
+    "site.json": "0fb9f8a2282eb44da9760d5a57efe0e1c1c895b52298e661590f514fecefaa9b",
+    "sources.html": "7cdfda57b81512ed17e1997d842dc80d547b3dd5f2f23cc0f495bd250596f392",
+    "unit-1.html": "821018f8b9d85f6f8a33e256faf856bbffee6d6a54b64f7b9280a990ed491f87",
+    "unit-2.html": "6c05a94835d9727514cc734ed347af4e1824f521660a668aaa97c633b74e02a1",
+    "unit-3.html": "f90393d518d69c759a5a02a67b8143cb3b2654d9f2351823f12d1f8bfd223fec",
+    "unit-4.html": "f2a56be7f002e10c7cc4a6c35ea608d0677f134a215d98436c60117220bf3bae"
   }
 }

@@ -1,6 +1,6 @@
 # Unused Constraint Slack Forces Its Shadow Price to Zero at Any Optimal Point
 
-- **Domain:** `stanford-ee364a-convex-optimization-concepts-research`
+- **Course:** Stanford EE364A — Convex Optimization
 - **Primary Source:** `raw-material/sources/ch05_duality_kkt.txt` (SHA-256: `ef5747c51c117a36f862eb599282729ae3d9aa170c7274f8c39442d0bbae24a8`, `inspection_scope: selected_sections_read`)
 - **Promoted Why-Ladder:** `analysis/why-ladder/kkt-complementary-slackness.json`
 - **Fundamental Limit:** `boundary_constraint`

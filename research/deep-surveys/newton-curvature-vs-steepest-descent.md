@@ -1,6 +1,6 @@
 # Inverse Hessian Preconditioning Eliminates Steepness-Driven Zig-Zagging Regardless of Valley Stretch
 
-- **Domain:** `stanford-ee364a-convex-optimization-concepts-research`
+- **Course:** Stanford EE364A — Convex Optimization
 - **Primary Source:** `raw-material/sources/ch09_unconstrained_newton.txt` (SHA-256: `8f45edef3684428ce612eaae9330708e0f20d550b39e9afde63d451e7b62b71b`, `inspection_scope: selected_sections_read`)
 - **Promoted Why-Ladder:** `analysis/why-ladder/newton-curvature-vs-steepest-descent.json`
 - **Fundamental Limit:** `waiting_or_movement`

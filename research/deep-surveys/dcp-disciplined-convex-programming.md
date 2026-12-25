@@ -1,6 +1,6 @@
 # Syntax-Tree Composition Rules Certify Convexity in Linear Time by Trading Completeness for Speed
 
-- **Domain:** `stanford-ee364a-convex-optimization-concepts-research`
+- **Course:** Stanford EE364A — Convex Optimization
 - **Primary Source:** `raw-material/sources/ch03_convex_functions.txt` (SHA-256: `9fcdc43f4f659f877bc61a1b2adc58e4b19f0293cf02ad688ae4219ac4eb860e`, `inspection_scope: selected_sections_read`)
 - **Promoted Why-Ladder:** `analysis/why-ladder/dcp-disciplined-convex-programming.json`
 - **Fundamental Limit:** `information`

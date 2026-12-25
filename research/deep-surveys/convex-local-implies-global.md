@@ -1,6 +1,6 @@
 # Every Local Minimum Is Global When Both Objective and Feasible Set Are Convex
 
-- **Domain:** `stanford-ee364a-convex-optimization-concepts-research`
+- **Course:** Stanford EE364A — Convex Optimization
 - **Primary Source:** `raw-material/sources/ch04_convex_problems.txt` (SHA-256: `319a592a039c334e3660fc81c1078fcbae6f002742079ad1b22a6a9696549fa6`, `inspection_scope: selected_sections_read`)
 - **Promoted Why-Ladder:** `analysis/why-ladder/convex-local-implies-global.json`
 - **Fundamental Limit:** `boundary_constraint`

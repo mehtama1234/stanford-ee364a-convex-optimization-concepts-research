@@ -1,6 +1,6 @@
 # Dual Prices Turn Any Valid Choice and Any Price Vector Into a Provable Cost Window
 
-- **Domain:** `stanford-ee364a-convex-optimization-concepts-research`
+- **Course:** Stanford EE364A — Convex Optimization
 - **Primary Source:** `raw-material/sources/ch05_duality_kkt.txt` (SHA-256: `ef5747c51c117a36f862eb599282729ae3d9aa170c7274f8c39442d0bbae24a8`, `inspection_scope: selected_sections_read`)
 - **Promoted Why-Ladder:** `analysis/why-ladder/lagrange-duality-and-slater.json`
 - **Fundamental Limit:** `information`

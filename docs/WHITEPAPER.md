@@ -1,6 +1,6 @@
 # Convex Geometry Turns Global Optimality, Gap Certificates, and Fast Curvature Steps Into Exact Guarantees
 
-- **Repository:** `stanford-ee364a-convex-optimization-concepts-research`
+- **Course:** Stanford EE364A — Convex Optimization (Boyd & Vandenberghe)
 - **Grounding:** 8 Deep Surveys (`research/deep-surveys/*.md`) and 8 Deterministic Verification Labs (`labs/lab01`–`labs/lab08`, `data/exports/lab-verification-results.json`)
 - **Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 

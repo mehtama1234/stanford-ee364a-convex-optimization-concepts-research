@@ -1,6 +1,6 @@
 # Convexity Turns Disjoint Set Geometry Into a Single Flat Separating Wall Certificate
 
-- **Domain:** `stanford-ee364a-convex-optimization-concepts-research`
+- **Course:** Stanford EE364A — Convex Optimization
 - **Primary Source:** `raw-material/sources/ch01_02_convex_sets.txt` (SHA-256: `c7bf0ccfc7fb09b38fe745c9654a7b0ac011c85ef7c40920e8290cf36917a19b`, `inspection_scope: selected_sections_read`)
 - **Promoted Why-Ladder:** `analysis/why-ladder/separating-hyperplane-geometry.json`
 - **Fundamental Limit:** `boundary_constraint`

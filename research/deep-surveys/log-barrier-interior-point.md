@@ -1,6 +1,6 @@
 # Smooth Logarithmic Barriers Follow an Interior Path With an Exact Gap Certificate
 
-- **Domain:** `stanford-ee364a-convex-optimization-concepts-research`
+- **Course:** Stanford EE364A — Convex Optimization
 - **Primary Source:** `raw-material/sources/ch11_interior_point.txt` (SHA-256: `a00ef294cd70f2d6b315781bd5bd1c46c2f965a98ba8cd2e2c693c7379c148bb`, `inspection_scope: selected_sections_read`)
 - **Promoted Why-Ladder:** `analysis/why-ladder/log-barrier-interior-point.json`
 - **Fundamental Limit:** `boundary_constraint`

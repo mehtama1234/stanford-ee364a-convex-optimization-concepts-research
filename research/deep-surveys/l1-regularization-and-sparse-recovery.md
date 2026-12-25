@@ -1,6 +1,6 @@
 # Sharp Corners and Constant Slope Near Zero Let L1 Penalties Recover Sparse Support Exactly
 
-- **Domain:** `stanford-ee364a-convex-optimization-concepts-research`
+- **Course:** Stanford EE364A — Convex Optimization
 - **Primary Source:** `raw-material/sources/ch06_approximation_and_fitting.txt` (SHA-256: `32002c0d39b8fcd1c1e9f29f1930fcc7e124172836db0fd9da621b815663ed1e`, `inspection_scope: selected_sections_read`)
 - **Promoted Why-Ladder:** `analysis/why-ladder/l1-regularization-and-sparse-recovery.json`
 - **Fundamental Limit:** `sample_support`
