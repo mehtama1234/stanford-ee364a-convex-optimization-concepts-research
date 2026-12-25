@@ -1,7 +1,7 @@
 # Convex Geometry Turns Global Optimality, Gap Certificates, and Fast Curvature Steps Into Exact Guarantees
 
 - **Course:** Stanford EE364A — Convex Optimization (Boyd & Vandenberghe)
-- **Grounding:** 8 Deep Surveys (`research/deep-surveys/*.md`) and 8 Deterministic Verification Labs (`labs/lab01`–`labs/lab08`, `data/exports/lab-verification-results.json`)
+- **Grounding:** Deep-survey notes (`research/deep-surveys/*.md`) and deterministic verification experiments (`labs/lab01`–`labs/lab08`, `data/exports/lab-verification-results.json`)
 - **Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 
 **Why can a solver guarantee global optimality, measure its exact distance from the unknown best answer, and converge in four steps on stretched valleys—while all three guarantees collapse the moment convexity or strict interiority breaks?**
