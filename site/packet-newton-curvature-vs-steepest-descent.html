@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Why Curvature-Aware Newton Steps Stop Zig-Zagging in Narrow Valleys — Stanford EE364A (Convex Opt)</title>
-  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/palette.css">
 <style id="s2s-house-kit">
 @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
@@ -60,7 +60,7 @@
     <section class="sd-section">
       <h2>5-Rung Why-Ladder</h2>
       <div class="sd-box">
-        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Newton&#x27;s method preconditions the steepest-descent direction by the inverse local curvature matrix (Hessian) instead of stepping directly along the raw negative slope.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Newton&#x27;s method preconditions the steepest-descent direction by the inverse local curvature matrix instead of stepping directly along the raw negative slope.</p></div>
         <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Rescaling each axis by its local curvature turns an elongated canyon into a round bowl, eliminating slow wall-to-wall zig-zagging and achieving quadratic convergence near the bottom.</p></div>
         <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (waiting_or_movement)</div><p>First-order descent slows down linearly with the condition number of the valley, whereas Newton&#x27;s method is affine-invariant and finishes in a handful of steps regardless of axis scaling.</p></div>
         <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Walking straight down the floor of a steep narrow ravine instead of bouncing back and forth from the left cliff wall to the right cliff wall.</p></div>

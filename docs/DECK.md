@@ -65,7 +65,7 @@
 ---
 
 ## Newton Curvature vs. Steepest Descent (`lab07`)
-- **Thesis:** Inverse Hessian preconditioning removes valley-stretch zig-zagging across every condition number.
+- **Thesis:** Rescaling steps by inverse local curvature removes valley-stretch zig-zagging across every condition number.
 - **Mechanism:** Multiplying $-\nabla f(x)$ by $\nabla^2 f(x)^{-1}$ makes steps invariant to linear coordinate stretching.
 - **Evidence (`lab07`):** Steepest descent grows from `3` steps (`kappa = 1`) to `411` (`kappa = 100`) and stalls at `500` (`kappa = 5000`); Newton finishes in `4` steps across all `kappa`.
-- **Limit & Disproof:** `waiting_or_movement` — dense $O(n^3)$ Hessian solves lose to cheap $O(n)$ steps when dimension $n$ grows very large.
+- **Limit & Disproof:** `waiting_or_movement` — dense $O(n^3)$ curvature-matrix solves lose to cheap $O(n)$ steps when dimension $n$ grows very large.

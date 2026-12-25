@@ -8,7 +8,7 @@
     "sha256": "8f45edef3684428ce612eaae9330708e0f20d550b39e9afde63d451e7b62b71b"
   },
   "why_ladder": {
-    "what_changed": "Newton's method preconditions the steepest-descent direction by the inverse local curvature matrix (Hessian) instead of stepping directly along the raw negative slope.",
+    "what_changed": "Newton's method preconditions the steepest-descent direction by the inverse local curvature matrix instead of stepping directly along the raw negative slope.",
     "why_it_helps": "Rescaling each axis by its local curvature turns an elongated canyon into a round bowl, eliminating slow wall-to-wall zig-zagging and achieving quadratic convergence near the bottom.",
     "why_that_matters": "First-order descent slows down linearly with the condition number of the valley, whereas Newton's method is affine-invariant and finishes in a handful of steps regardless of axis scaling.",
     "fundamental_limit": "waiting_or_movement",

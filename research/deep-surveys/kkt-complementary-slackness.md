@@ -9,7 +9,7 @@
 **Why does expanding a resource limit with unused room leave the minimum cost completely unchanged, while expanding a tight limit immediately lowers cost?**
 
 ## 1. Core Mechanism & First-Principles Structure
-In Chapter 5 (Section 5.5, *Optimality conditions* and KKT) of Boyd & Vandenberghe's *Convex Optimization*, when strong duality holds for smooth functions, any optimal primal-dual pair $(x^\star, \lambda^\star, \nu^\star)$ must satisfy four Karush-Kuhn-Tucker (KKT) rules: primal validity, dual nonnegativity ($\lambda^\star \succeq 0$), zero gradient of the Lagrangian ($\nabla_x L(x^\star, \lambda^\star, \nu^\star) = 0$), and complementary slackness:
+In Chapter 5 (Section 5.5, *Optimality conditions* and KKT) of Boyd & Vandenberghe's *Convex Optimization*, when strong duality holds for smooth functions, any optimal primal-dual pair $(x^\star, \lambda^\star, \nu^\star)$ must satisfy four Karush-Kuhn-Tucker (KKT) rules: primal validity, dual nonnegativity ($\lambda^\star \succeq 0$), zero gradient of the penalty-weighted objective ($\nabla_x L(x^\star, \lambda^\star, \nu^\star) = 0$), and complementary slackness:
 $$\lambda_i^\star f_i(x^\star) = 0, \quad i = 1, \dots, m.$$
 
 Because strong duality forces the sum $\sum_{i=1}^m \lambda_i^\star f_i(x^\star)$ to equal zero and every single term $\lambda_i^\star f_i(x^\star)$ is nonpositive, each individual product must vanish. If an inequality rule has unused room ($f_i(x^\star) < 0$), its shadow price $\lambda_i^\star$ must be $0$. Only tight rules that sit right on the wall ($f_i(x^\star) = 0$) can carry a positive shadow price $\lambda_i^\star > 0$, which equals the rate at which relaxing that wall lowers the optimal cost.
